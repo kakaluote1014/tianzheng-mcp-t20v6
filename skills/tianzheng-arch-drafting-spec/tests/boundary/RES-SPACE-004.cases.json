@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-SPACE-004",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.4(1)",
+  "description": "新建住宅电梯设置门槛（4层/9m、12层/33m）与担架兼容轿厢核心尺寸测试集",
+  "cases": [
+    {
+      "case_id": "RES-SPACE-004-B01",
+      "category": "boundary",
+      "name": "新建 3 层且最高入户层高 9000mm 未设电梯（不触发电梯门槛，通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "max_entry_floor": 3, "max_entry_floor_height_mm": 9000,
+        "elevator_count_per_unit": 0
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "ELEVATOR_NOT_REQUIRED_AND_NONE_PROVIDED",
+      "rationale": "最高入户层 3 层且高度 9000mm <= 9000mm，未触发 4 层 / >9m 门槛，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-004-P01",
+      "category": "positive",
+      "name": "新建 4 层设 1 台宽轿厢（门净宽 900、1600x1500、按钮高 1000mm，通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "max_entry_floor": 4, "max_entry_floor_height_mm": 9300,
+        "elevator_count_per_unit": 1,
+        "compliant_car": {
+          "car_type": "wide", "door_clear_width_mm": 900,
+          "long_side_mm": 1600, "short_side_mm": 1500,
+          "emergency_button_center_height_mm": 1000
+        }
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "ELEVATOR_COUNT_AND_CAR_OK",
+      "rationale": "4 层设 1 台且满足宽轿厢及按钮高度下限，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-004-P02",
+      "category": "positive",
+      "name": "新建 12 层设 2 台，至少 1 台满足深轿厢（1100x2100、门净宽 900mm，通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "max_entry_floor": 12, "max_entry_floor_height_mm": 33500,
+        "elevator_count_per_unit": 2,
+        "compliant_car": {
+          "car_type": "deep", "door_clear_width_mm": 900,
+          "width_mm": 1100, "depth_mm": 2100,
+          "emergency_button_center_height_mm": 950
+        }
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "ELEVATOR_COUNT_AND_CAR_OK",
+      "rationale": "12 层设 2 台且满足深轿厢全部尺寸指标，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-004-B02",
+      "category": "boundary",
+      "name": "新建 3 层但最高入户层高 9001mm（超 9m）未设电梯（不通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "max_entry_floor": 3, "max_entry_floor_height_mm": 9001,
+        "elevator_count_per_unit": 0
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "ELEVATOR_COUNT_BELOW_MIN_1",
+      "rationale": "即使仅 3 层，只要最高入户层高 > 9m 即须设 >=1 台电梯，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-004-N01",
+      "category": "negative",
+      "name": "新建 12 层单元仅设 1 台电梯（不通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "max_entry_floor": 12, "max_entry_floor_height_mm": 33000,
+        "elevator_count_per_unit": 1,
+        "compliant_car": {
+          "car_type": "deep", "door_clear_width_mm": 900,
+          "width_mm": 1100, "depth_mm": 2100,
+          "emergency_button_center_height_mm": 950
+        }
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "ELEVATOR_COUNT_BELOW_MIN_2",
+      "rationale": "12 层及以上每单元至少设 2 台电梯，仅设 1 台判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-004-N02",
+      "category": "negative",
+      "name": "新建 6 层设 1 台但深轿厢深度仅 1900mm < 2100mm（不通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "max_entry_floor": 6, "max_entry_floor_height_mm": 15000,
+        "elevator_count_per_unit": 1,
+        "compliant_car": {
+          "car_type": "deep", "door_clear_width_mm": 900,
+          "width_mm": 1100, "depth_mm": 1900,
+          "emergency_button_center_height_mm": 950
+        }
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "STRETCHER_CAR_DIMENSIONS_FAIL",
+      "rationale": "深轿厢深度 1900mm < 2100mm，无法容纳担架，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-004-E01",
+      "category": "out_of_scope",
+      "name": "既有住宅加装电梯（适用 §4.2.5，不适用本新建条款）",
+      "input": {
+        "building": "residential", "project_type": "existing_renovation",
+        "max_entry_floor": 6, "max_entry_floor_height_mm": 15000,
+        "elevator_count_per_unit": 1
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_EXISTING_RENOVATION",
+      "rationale": "既有加装电梯适用 §4.2.5，本规则判 N/A。"
+    },
+    {
+      "case_id": "RES-SPACE-004-R01",
+      "category": "missing_evidence",
+      "name": "新建 8 层已设 1 台电梯但仅画井道未附轿厢内净尺寸与门净宽（缺证）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "max_entry_floor": 8, "max_entry_floor_height_mm": 21000,
+        "elevator_count_per_unit": 1,
+        "compliant_car": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_CAR_DIMENSIONS_EVIDENCE",
+      "rationale": "仅井道尺寸无法证明担架轿厢内净尺寸与门净宽合规，返回 REVIEW。"
+    }
+  ]
+}

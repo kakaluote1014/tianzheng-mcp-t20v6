@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "ACC-TOILET-001",
+  "canonical_clause_id": "GB 55019-2021@2021#3.2.2",
+  "description": "GB 55019-2021 无障碍厕所/厕位门净宽、Φ1.50m 回转空间、外开/推拉门与安全抓杆测试集",
+  "cases": [
+    {
+      "case_id": "ACC-TOILET-001-B01",
+      "category": "boundary",
+      "name": "新建独立无障碍厕所 4.00m²、外开门净宽 900mm、Φ1500 回转空间、Ø35 抓杆距墙 40mm 且具跌倒可用呼叫（边界通过）",
+      "input": {
+        "is_accessible_toilet_or_stall": true,
+        "facility_type": "independent_accessible_toilet",
+        "project_type": "new",
+        "area_m2": 4.0,
+        "door_clear_width_mm": 900,
+        "door_open_type": "outward_hinged",
+        "door_emergency_openable_from_outside": true,
+        "turning_circle_diameter_mm": 1500,
+        "grab_bars_both_sides_compliant": true,
+        "grab_bar_diameter_mm": 35,
+        "grab_bar_wall_clearance_mm": 40,
+        "has_emergency_call_reachable_seated_and_floor": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "INDEPENDENT_ACCESSIBLE_TOILET_COMPLIANT",
+      "rationale": "全项参数恰好踩在 §3.2.3、§2.5.4(1)、§3.1.7–3.1.8 下限边界，PASS。"
+    },
+    {
+      "case_id": "ACC-TOILET-001-B02",
+      "category": "boundary",
+      "name": "既有改造公厕无障碍厕位 1800×1500mm，外开门净宽 800mm、Φ1500 回转、两侧抓杆 Ø30 距墙 40mm（改造边界通过）",
+      "input": {
+        "is_accessible_toilet_or_stall": true,
+        "facility_type": "accessible_stall",
+        "project_type": "retrofit",
+        "stall_length_mm": 1800,
+        "stall_width_mm": 1500,
+        "door_clear_width_mm": 800,
+        "door_open_type": "outward_hinged",
+        "door_emergency_openable_from_outside": true,
+        "turning_circle_diameter_mm": 1500,
+        "grab_bars_both_sides_compliant": true,
+        "grab_bar_diameter_mm": 30,
+        "grab_bar_wall_clearance_mm": 40,
+        "has_emergency_call_reachable_seated_and_floor": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RETROFIT_ACCESSIBLE_STALL_OK",
+      "rationale": "既有改造满足 §2.5.4(1) >=800mm 与 §3.2.2 >=1800×1500mm，PASS。"
+    },
+    {
+      "case_id": "ACC-TOILET-001-N01",
+      "category": "negative",
+      "name": "新建独立无障碍厕所采用向内开启平开门且面积仅 3.60m²（违反 §3.2.3(1)(3)）",
+      "input": {
+        "is_accessible_toilet_or_stall": true,
+        "facility_type": "independent_accessible_toilet",
+        "project_type": "new",
+        "area_m2": 3.6,
+        "door_clear_width_mm": 900,
+        "door_open_type": "inward_hinged",
+        "door_emergency_openable_from_outside": true,
+        "turning_circle_diameter_mm": 1500,
+        "grab_bars_both_sides_compliant": true,
+        "grab_bar_diameter_mm": 35,
+        "grab_bar_wall_clearance_mm": 45,
+        "has_emergency_call_reachable_seated_and_floor": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "INDEPENDENT_TOILET_AREA_OR_INWARD_DOOR_FAIL",
+      "rationale": "独立无障碍厕所面积 <4.00m² 且严禁内开门，判 FAIL。"
+    },
+    {
+      "case_id": "ACC-TOILET-001-N02",
+      "category": "negative",
+      "name": "新建无障碍厕位门开启净宽仅 800mm（未达新建 >=900mm 要求，不通过）",
+      "input": {
+        "is_accessible_toilet_or_stall": true,
+        "facility_type": "accessible_stall",
+        "project_type": "new",
+        "stall_length_mm": 2000,
+        "stall_width_mm": 1500,
+        "door_clear_width_mm": 800,
+        "door_open_type": "outward_hinged",
+        "door_emergency_openable_from_outside": true,
+        "turning_circle_diameter_mm": 1500,
+        "grab_bars_both_sides_compliant": true,
+        "grab_bar_diameter_mm": 35,
+        "grab_bar_wall_clearance_mm": 45,
+        "has_emergency_call_reachable_seated_and_floor": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "NEW_ACCESSIBLE_TOILET_DOOR_LT_900",
+      "rationale": "GB 55019-2021 §2.5.4(1) 强制新建建筑无障碍手动门开启净宽 >=900mm，800mm 判 FAIL。"
+    },
+    {
+      "case_id": "ACC-TOILET-001-N03",
+      "category": "negative",
+      "name": "无障碍厕所抓杆距墙净距仅 30mm 且未设跌倒地面可用救助呼叫装置（违反 §3.1.7(2) & §3.1.8(6)）",
+      "input": {
+        "is_accessible_toilet_or_stall": true,
+        "facility_type": "independent_accessible_toilet",
+        "project_type": "new",
+        "area_m2": 4.2,
+        "door_clear_width_mm": 950,
+        "door_open_type": "horizontal_sliding",
+        "door_emergency_openable_from_outside": true,
+        "turning_circle_diameter_mm": 1500,
+        "grab_bars_both_sides_compliant": true,
+        "grab_bar_diameter_mm": 35,
+        "grab_bar_wall_clearance_mm": 30,
+        "has_emergency_call_reachable_seated_and_floor": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "GRAB_BAR_CLEARANCE_OR_EMERGENCY_CALL_FAIL",
+      "rationale": "抓杆距墙 30mm < 40mm 且缺跌倒可用呼叫装置，判 FAIL。"
+    },
+    {
+      "case_id": "ACC-TOILET-001-E01",
+      "category": "out_of_scope",
+      "name": "公共卫生间内的普通非无障碍蹲便隔间（归口 CIV-DOOR-002，不适用）",
+      "input": {
+        "is_accessible_toilet_or_stall": false,
+        "stall_length_mm": 1200,
+        "stall_width_mm": 900
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "NOT_ACCESSIBLE_TOILET",
+      "rationale": "普通厕位隔间由 CIV-DOOR-002 核验，本无障碍规则判 N/A。"
+    },
+    {
+      "case_id": "ACC-TOILET-001-R01",
+      "category": "missing_evidence",
+      "name": "平面标注了 4.2m² 独立无障碍厕所但缺失两侧安全抓杆直径与距墙净距详图参数（缺证）",
+      "input": {
+        "is_accessible_toilet_or_stall": true,
+        "facility_type": "independent_accessible_toilet",
+        "project_type": "new",
+        "area_m2": 4.2,
+        "door_clear_width_mm": 950,
+        "door_open_type": "outward_hinged",
+        "door_emergency_openable_from_outside": true,
+        "turning_circle_diameter_mm": 1500,
+        "grab_bars_both_sides_compliant": true,
+        "grab_bar_diameter_mm": null,
+        "grab_bar_wall_clearance_mm": null,
+        "has_emergency_call_reachable_seated_and_floor": true
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_GRAB_BAR_DETAIL_SPECS",
+      "rationale": "缺少安全抓杆直径与距墙净距参数，返回 REVIEW。"
+    }
+  ]
+}

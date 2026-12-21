@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-LANE-001",
+  "title": "消防车道净宽/净高（>=4.0m）、障碍物禁区、坡度、距外墙距离与尽头式回车场尺寸（18J811-1 §7.1.8–7.1.9）",
+  "status_note": "待补 GB 55037-2022 原件核销现行强条",
+  "canonical_clause_id": "18J811-1@2018#7.1.8",
+  "canonical_clause_ids": [
+    "18J811-1@2018#7.1.8(1)",
+    "18J811-1@2018#7.1.8(2)",
+    "18J811-1@2018#7.1.8(3)",
+    "18J811-1@2018#7.1.8(4)",
+    "18J811-1@2018#7.1.8(5)",
+    "18J811-1@2018#7.1.9"
+  ],
+  "clause_card_ref": "data/clauses/atlas_18j811_1_2018_7_1_8_and_7_1_9.json",
+  "source": {
+    "source_id": "atlas_18j811_1",
+    "doc_code": "18J811-1",
+    "underlying_standard_code": "GB 50016-2014(2018)",
+    "version": "2018",
+    "clause": "§7.1.8（第1–3款原强条）、§7.1.9",
+    "pdf_pages": [
+      203,
+      204
+    ],
+    "atlas_pages": [
+      "7-6",
+      "7-7"
+    ],
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory_in_2018_original": true,
+  "category": "总图与灭火救援 / 消防车道 / 净宽净高、坡度与回车场",
+  "scope": {
+    "requires_fire_lane": true,
+    "lane_types": [
+      "loop_fire_lane",
+      "dead_end_fire_lane",
+      "through_building_portal_lane"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "所有需设置消防车道的民用及工业建设场地：车道净宽 >=4.0m、净空高度 >=4.0m、无妨碍消防车操作的树木/架空管线、距外墙宜 >=5.0m、坡度宜 <=8%、环形车道至少 2 处连通、尽头式回车场 >=12×12m（高层 >=15×15m、重型车 >=18×18m）及重型消防车承载力",
+    "out_of_scope": [
+      "small_building_no_fire_lane_required（经总图核定无需设消防车道的小型低层单体，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "utilizing_municipal_or_plant_roads（§7.1.9 第3段：消防车道可利用城乡/厂区道路，但须满足通行、转弯与停靠要求）"
+  ],
+  "measurement": {
+    "unit": "m_and_percent",
+    "min_clear_width_m": 4.0,
+    "min_clear_height_m": 4.0,
+    "recommended_min_distance_to_wall_m": 5.0,
+    "recommended_max_slope_pct": 8.0,
+    "loop_min_connections": 2,
+    "dead_end_turnaround_min_side_m": {
+      "general": 12.0,
+      "high_rise": 15.0,
+      "heavy_fire_truck": 18.0
+    },
+    "cad_model_conversion": "总平面图常用 1:500/1:1000 比例按 m 标注，若在建筑 1:1 mm 模型空间则 4.0m=4000mm、5.0m=5000mm、12m=12000mm、15m=15000mm、18m=18000mm。"
+  },
+  "evidence_required": [
+    "requires_fire_lane",
+    "lane_type",
+    "clear_width_m",
+    "clear_height_m",
+    "has_obstacles_between_lane_and_wall",
+    "distance_to_wall_m",
+    "slope_pct",
+    "heavy_truck_load_bearing",
+    "loop_connection_count_if_loop",
+    "turnaround_side_x_m_and_y_m_if_dead_end",
+    "turnaround_class_if_dead_end"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 requires_fire_lane == false -> N/A",
+    "step_2_evidence": "若 clear_width_m / clear_height_m / has_obstacles_between_lane_and_wall / slope_pct / heavy_truck_load_bearing 任一缺失，或环形缺 loop_connection_count，或尽头式缺回车场长宽/类别 -> REVIEW",
+    "step_3_thresholds": "clear_width_m < 4.0 或 clear_height_m < 4.0 或 has_obstacles_between_lane_and_wall == true 或 slope_pct > 8.0 或 (distance_to_wall_m != null 且 distance_to_wall_m < 5.0 且非穿过建筑门洞) 或 heavy_truck_load_bearing == false -> FAIL；环形 lane_type=='loop_fire_lane' 且 loop_connection_count < 2 -> FAIL；尽头式按类别校验 min(side_x, side_y) >= 12/15/18m，否则 FAIL；全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁把 18J811-1 附表参考转弯半径（9m/12m/16~20m）冒充 §7.1.8(2) 法定条文原文硬编码",
+      "严禁把消防车道中心线距建筑外墙 5m 误算为车道边缘距建筑外墙 5m（原文为“靠建筑外墙一侧的边缘距离建筑外墙不宜小于5m”）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_against_current_mandatory_codes",
+    "missing_local_sources": [],
+    "note": "已对照本地官方原件 GB 55037-2022.pdf（p.14-15）核销完毕，现行覆写差异已登记。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§3.4.1-3.4.5"
+        ],
+        "pdf_pages": [
+          14,
+          15
+        ],
+        "printed_pages": [
+          10,
+          11
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §3.4.3 取消住宅及公建环形消防车道强条（住宅至少沿 1 条长边、公建至少沿 2 条长边）；§3.4.5(4) 将坡度由宜 <=8% 改为强制不应大于 10%；§3.4.5(6) 将尽头式回车场触发门槛明确为长度 >40m 且去数值化；4.0m 净宽净高与 12/15/18m 回车场留存 GB 50016 工程支撑；§3.4.5(7) 新增禁设架空高压电线"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "document.readback"
+    ],
+    "gap_note": "总平面消防车道净宽、穿过建筑门洞净高、纵坡、树木障碍及回车场多段线均超出当前单体建筑平面工具集，需总图解析器补充。"
+  },
+  "tests_ref": "tests/boundary/FIRE-LANE-001.cases.json"
+}

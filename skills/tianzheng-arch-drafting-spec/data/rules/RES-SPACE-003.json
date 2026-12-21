@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-SPACE-003",
+  "title": "住宅公共走廊净宽、净高与封闭外廊可开启窗扇",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.1(1)",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#4.2.1(1)",
+    "GB 55038-2025@2025#4.2.1(2)"
+  ],
+  "clause_card_ref": "data/clauses/gb55038_2025_4_2_1.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.2.1 第1款、第2款",
+    "pdf_pages": [
+      14
+    ],
+    "printed_pages": [
+      11
+    ],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 公共空间 / 公共走廊",
+  "scope": {
+    "building": "residential",
+    "space_type": "public_corridor"
+  },
+  "scope_notes": {
+    "applies_to": "住宅建筑公共走廊（含内走道与封闭外廊）",
+    "out_of_scope": [
+      "interior_unit_corridor（套内过道适用 GB 55038-2025 §4.1.13，本规则判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "non_enclosed_corridor_no_operable_window_required（第2款可开启窗扇仅针对“封闭外廊”触发，内走廊与开敞外廊不触发第2款）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "metrics": {
+      "corridor_clear_width_mm": "公共走廊两侧墙面/突出物之间最小通行净宽 >= 1200mm",
+      "corridor_clear_height_mm": "公共走廊地面完成面至顶棚/梁底/管线最下缘最小净高 >= 2200mm",
+      "operable_window_provided": "当 corridor_type == 'enclosed_exterior_corridor' 时必须设置可开启窗扇"
+    },
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（1.20m = 1200mm，2.20m = 2200mm）。"
+  },
+  "thresholds": {
+    "clear_width_min_mm": 1200,
+    "clear_height_min_mm": 2200
+  },
+  "evidence_required": [
+    "corridor_type",
+    "corridor_clear_width_mm",
+    "corridor_clear_height_mm",
+    "operable_window_provided_if_enclosed_exterior"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 space_type != 'public_corridor' -> N/A",
+    "step_2_evidence": "若 corridor_type / corridor_clear_width_mm / corridor_clear_height_mm 任一缺失 -> REVIEW",
+    "step_3_dimensions": "若 corridor_clear_width_mm < 1200 或 corridor_clear_height_mm < 2200 -> FAIL",
+    "step_4_enclosed_exterior": "若 corridor_type == 'enclosed_exterior_corridor'：缺失 operable_window_provided -> REVIEW；若 == false -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁沿用旧规范 GB 50352-2019 §6.3.3 走道 2.00m 最低净高或旧防火规范 1.10m 住宅走道宽度替代 GB 55038-2025 公共走廊 1.20m 净宽 / 2.20m 净高强条",
+      "严禁以轴线间距替代扣除墙厚及管井/消火栓突出物后的走廊净宽"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022（p.38）已核销（GB 55038 1.20m/2.20m 满足且更严，外开门不减净宽已登记）；仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§7.1.4(3)",
+          "§7.1.5",
+          "§7.1.7"
+        ],
+        "pdf_pages": [
+          38
+        ],
+        "printed_pages": [
+          34
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §7.1.4(3) 疏散走道净宽 >=1.10m、§7.1.5 净高 >=2.10m（GB 55038-2025 公共走廊 1.20m / 2.20m 更严）；§7.1.7 补充开向疏散走道的门完全开启后不得减少走道有效净宽"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "wall.create",
+      "space.create",
+      "document.readback"
+    ],
+    "gap_note": "平面墙体间距可估算毛宽，但净高（梁底/管线吊顶）与外廊封闭可开启窗扇属性须由剖面与门窗立面证据提供。"
+  },
+  "tests_ref": "tests/boundary/RES-SPACE-003.cases.json"
+}

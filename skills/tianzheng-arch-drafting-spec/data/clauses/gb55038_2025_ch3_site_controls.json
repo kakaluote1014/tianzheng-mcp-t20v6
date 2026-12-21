@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 55038-2025@2025#3.1.1",
+  "related_canonical_ids": [
+    "GB 55038-2025@2025#3.1.2",
+    "GB 55038-2025@2025#3.2.2",
+    "GB 55038-2025@2025#3.2.5",
+    "GB 55038-2025@2025#3.2.6"
+  ],
+  "source_id": "gb55038_2025",
+  "standard_code": "GB 55038-2025",
+  "version": "2025",
+  "standard_title": "住宅项目规范",
+  "effective_date": "2025-05-01",
+  "mandatory": true,
+  "is_bold_in_original": true,
+  "chapter": "3",
+  "chapter_title": "居住环境",
+  "section": "3.1 / 3.2",
+  "section_title": "空间环境 / 场地与道路",
+  "clause": "3.1.1（表 3.1.1-1、表 3.1.1-2）、3.1.2（表 3.1.2）、3.2.2、3.2.5、3.2.6（表 3.2.6）",
+  "source_file": {
+    "relative_path": "住宅项目规范.pdf",
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "size_bytes": 3724937,
+    "total_pdf_pages": 26,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [8, 9, 10, 11],
+    "printed_pages": [5, 6, 7, 8],
+    "page_offset_formula": "printed_page = pdf_page - 3",
+    "cross_page_break": "§3.1.1 及表 3.1.1-1 在 p.8（印刷页 5）；表 3.1.1-2、§3.1.2 及表 3.1.2 在 p.9（印刷页 6）；§3.2.2 与 §3.2.5 在 p.10（印刷页 7）；§3.2.6 及表 3.2.6 在 p.11（印刷页 8）"
+  },
+  "verified_clauses": {
+    "3.1.1": "住宅项目应为居民提供宜居的居住生活环境，其居住街坊的空间环境控制指标应符合表3.1.1-1的规定。当住宅建筑采用低层或多层高密度布局方式时，其居住街坊的空间环境控制指标应符合表3.1.1-2的规定。",
+    "3.1.2": "住宅建筑间距应按表3.1.2规定的日照标准进行控制。旧区改建项目内新建住宅建筑日照标准不应低于大寒日日照时数1h。",
+    "3.2.2": "居住街坊内应设集中绿地，并应符合下列规定：\n1 新区建设项目人均集中绿地面积不应小于0.50m²，旧区改建项目人均集中绿地面积不应小于0.35m²；\n2 集中绿地宽度不应小于8m；\n3 集中绿地中，在标准的建筑日照阴影线范围之外的绿地面积占比不应小于1/3，并应设老年人和儿童活动场地。",
+    "3.2.5": "住宅项目场地竖向设计应有利于雨水径流的控制和雨水的资源化利用，并应满足防洪排涝的要求。场地地面排水设计坡度不应小于0.2%。",
+    "3.2.6": "住宅建筑高度大于10m时，外墙面至道路边缘的最小距离，应符合表3.2.6的规定。"
+  },
+  "verified_tables": {
+    "表 3.1.1-1_max_height_m": {
+      "低层(1~3层)": 18,
+      "多层Ⅰ类(4~6层)": 27,
+      "多层Ⅱ类(7~9层)": 36,
+      "高层Ⅰ类(10~17层)": 54,
+      "高层Ⅱ类(18~26层)": 80
+    },
+    "表 3.1.1-2_high_density_max_height_m": {
+      "低层(1~3层)": 11,
+      "多层Ⅰ类(4~6层)": 20
+    },
+    "表 3.1.2_sunlight": {
+      "I_II_III_VII_pop_ge_50w": {"day": "大寒日", "min_hours": 2, "window": "8:00-16:00"},
+      "I_II_III_VII_pop_lt_50w": {"day": "大寒日", "min_hours": 3, "window": "8:00-16:00"},
+      "IV_pop_ge_50w": {"day": "大寒日", "min_hours": 3, "window": "8:00-16:00"},
+      "IV_pop_lt_50w": {"day": "冬至日", "min_hours": 1, "window": "9:00-15:00"},
+      "V_VI_any_pop": {"day": "冬至日", "min_hours": 1, "window": "9:00-15:00"},
+      "footnote": "注：底层窗台面是指距室内地坪0.9m高的外墙位置。"
+    },
+    "表 3.2.6_setback_m": {
+      "facing_no_public_entrance": {"urban_road_redline": 3.0, "internal_road_edge": 2.0},
+      "facing_with_public_entrance": {"urban_road_redline": 5.0, "internal_road_edge": 2.5},
+      "gable_facing_road": {"urban_road_redline": 2.0, "internal_road_edge": 1.5},
+      "footnotes": ["注：1 城镇道路的边缘是指道路红线；", "2 附属道路的边缘是指路面边线。"]
+    }
+  },
+  "rule_ids": ["RES-SITE-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI render of PDF p.8-11 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb55038_residential_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["逐字与全部表格数值、附注完全一致，仅半全角标点与空格格式规范化差异"]
+    },
+    "cross_standard_conflict_status": "verified_mandatory_national_code",
+    "cross_standard_missing_sources": []
+  }
+}

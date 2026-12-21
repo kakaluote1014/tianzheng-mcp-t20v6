@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-ENTRANCE-002",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.7(2)",
+  "description": "住宅公共出入口外门通行净宽（总净宽 >=1100mm，双扇门至少一扇 >=800mm）测试集",
+  "cases": [
+    {
+      "case_id": "RES-ENTRANCE-002-B01",
+      "category": "boundary",
+      "name": "单扇公共外门实测净宽恰好 1100mm（下限通过）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "door_role": "exterior_door",
+        "leaf_count": 1,
+        "clear_width_source_type": "verified_clear_width",
+        "total_clear_width_mm": 1100,
+        "max_single_leaf_clear_width_mm": 1100
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "EXTERIOR_DOOR_CLEAR_WIDTH_OK",
+      "rationale": "单扇外门实测通行净宽 1100mm >= 1100mm，命中闭区间下限 PASS。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-002-P01",
+      "category": "positive",
+      "name": "双扇子母公共外门总净宽 1400mm 且主扇净宽 800mm（通过）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "door_role": "exterior_door",
+        "leaf_count": 2,
+        "clear_width_source_type": "verified_clear_width",
+        "total_clear_width_mm": 1400,
+        "max_single_leaf_clear_width_mm": 800
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "EXTERIOR_DOOR_CLEAR_WIDTH_OK",
+      "rationale": "双扇外门总净宽 1400mm >= 1100mm 且至少 1 扇净宽 800mm >= 800mm，PASS。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-002-B02",
+      "category": "boundary",
+      "name": "单扇公共外门实测净宽 1099mm（低 1mm 不通过）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "door_role": "exterior_door",
+        "leaf_count": 1,
+        "clear_width_source_type": "verified_clear_width",
+        "total_clear_width_mm": 1099,
+        "max_single_leaf_clear_width_mm": 1099
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "TOTAL_CLEAR_WIDTH_BELOW_1100",
+      "rationale": "公共外门实测总净宽 1099mm < 1100mm，违反 GB 55038-2025@2025#4.2.7(2)。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-002-N01",
+      "category": "negative",
+      "name": "双扇等宽公共外门总净宽 1400mm 但单扇净宽仅 700mm（不通过）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "door_role": "exterior_door",
+        "leaf_count": 2,
+        "clear_width_source_type": "verified_clear_width",
+        "total_clear_width_mm": 1400,
+        "max_single_leaf_clear_width_mm": 700
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "DOUBLE_LEAF_SINGLE_LEAF_BELOW_800",
+      "rationale": "双扇外门虽总净宽达 1400mm，但单扇最大净宽 700mm < 800mm，判 FAIL。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-002-E01",
+      "category": "out_of_scope",
+      "name": "普通住宅套内户门（不适用公共外门条款）",
+      "input": {
+        "building": "residential",
+        "entrance": "unit_entry_door",
+        "door_role": "unit_entry_door",
+        "leaf_count": 1,
+        "clear_width_source_type": "verified_clear_width",
+        "total_clear_width_mm": 900
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_PUBLIC_EXTERIOR_DOOR",
+      "rationale": "套内户门由 RES-DOOR-001（§4.1.14）规制，本规则判 N/A。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-002-E02",
+      "category": "out_of_scope",
+      "name": "非住宅办公楼公共外门（超出 GB 55038-2025 范围）",
+      "input": {
+        "building": "office",
+        "entrance": "public",
+        "door_role": "exterior_door",
+        "leaf_count": 2,
+        "clear_width_source_type": "verified_clear_width",
+        "total_clear_width_mm": 1800,
+        "max_single_leaf_clear_width_mm": 900
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_RESIDENTIAL",
+      "rationale": "办公建筑超出 GB 55038-2025 适用范围，判 N/A。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-002-R01",
+      "category": "non_normative_guard",
+      "name": "仅有 DXF 组码 40 名义洞口宽 1100mm、缺实测通行净宽",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "door_role": "exterior_door",
+        "leaf_count": 1,
+        "clear_width_source_type": "nominal_opening_width_only",
+        "nominal_opening_width_mm": 1100,
+        "total_clear_width_mm": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_VERIFIED_CLEAR_WIDTH",
+      "rationale": "严禁拿名义门洞口宽替代扣除门框门扇后的实测净宽，必须返回 REVIEW。"
+    }
+  ]
+}

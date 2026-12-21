@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-DOOR-001",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.14",
+  "description": "住宅户门（新建/改造）与套内卧室/厨房/卫生间门通行净宽测试集",
+  "cases": [
+    {
+      "case_id": "RES-DOOR-001-B01",
+      "category": "boundary",
+      "name": "新建住宅户门实测通行净宽恰好 900mm（下限通过）",
+      "input": {
+        "building": "residential",
+        "door_location": "unit_entry_door",
+        "project_type": "new_build",
+        "clear_width_source_type": "verified_clear_width",
+        "clear_opening_width_mm": 900
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RES_DOOR_CLEAR_WIDTH_OK",
+      "rationale": "新建住宅户门实测净宽 900mm >= 900mm，PASS。"
+    },
+    {
+      "case_id": "RES-DOOR-001-P01",
+      "category": "positive",
+      "name": "既有住宅改造户门实测通行净宽恰好 800mm（改造分档通过）",
+      "input": {
+        "building": "residential",
+        "door_location": "unit_entry_door",
+        "project_type": "existing_renovation",
+        "clear_width_source_type": "verified_clear_width",
+        "clear_opening_width_mm": 800
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RES_DOOR_CLEAR_WIDTH_OK",
+      "rationale": "既有住宅建筑改造户门净宽 800mm >= 800mm，PASS。"
+    },
+    {
+      "case_id": "RES-DOOR-001-P02",
+      "category": "positive",
+      "name": "厨房门实测通行净宽 700mm 且预留无障碍改造条件（通过）",
+      "input": {
+        "building": "residential",
+        "door_location": "kitchen_door",
+        "project_type": "new_build",
+        "clear_width_source_type": "verified_clear_width",
+        "clear_opening_width_mm": 700,
+        "accessibility_retrofit_provision": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RES_DOOR_CLEAR_WIDTH_OK",
+      "rationale": "厨房门净宽 700mm >= 700mm 且满足预留无障碍改造条件，PASS。"
+    },
+    {
+      "case_id": "RES-DOOR-001-B02",
+      "category": "boundary",
+      "name": "新建住宅户门实测净宽 899mm（低 1mm 不通过）",
+      "input": {
+        "building": "residential",
+        "door_location": "unit_entry_door",
+        "project_type": "new_build",
+        "clear_width_source_type": "verified_clear_width",
+        "clear_opening_width_mm": 899
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "CLEAR_WIDTH_BELOW_THRESHOLD",
+      "rationale": "新建住宅户门净宽 899mm < 900mm，判 FAIL。"
+    },
+    {
+      "case_id": "RES-DOOR-001-N01",
+      "category": "negative",
+      "name": "卫生间门净宽 700mm 但未预留无障碍改造条件（不通过）",
+      "input": {
+        "building": "residential",
+        "door_location": "bathroom_door",
+        "project_type": "new_build",
+        "clear_width_source_type": "verified_clear_width",
+        "clear_opening_width_mm": 700,
+        "accessibility_retrofit_provision": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_ACCESSIBILITY_RETROFIT_PROVISION",
+      "rationale": "§4.1.14 要求厨卫门净宽 >= 0.70m 且“并应预留无障碍改造的条件”，未预留判 FAIL。"
+    },
+    {
+      "case_id": "RES-DOOR-001-E01",
+      "category": "out_of_scope",
+      "name": "住宅公共出入口外门（不适用套内门条款）",
+      "input": {
+        "building": "residential",
+        "door_location": "public_entrance_exterior_door",
+        "clear_width_source_type": "verified_clear_width",
+        "clear_opening_width_mm": 1200
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_DOOR_LOCATION",
+      "rationale": "公共出入口外门适用 RES-ENTRANCE-002（§4.2.7(2)），本规则判 N/A。"
+    },
+    {
+      "case_id": "RES-DOOR-001-R01",
+      "category": "non_normative_guard",
+      "name": "新建户门仅给 M0921 名义洞口宽 900mm、缺实测通行净宽",
+      "input": {
+        "building": "residential",
+        "door_location": "unit_entry_door",
+        "project_type": "new_build",
+        "clear_width_source_type": "nominal_opening_width_only",
+        "nominal_opening_width_mm": 900,
+        "clear_opening_width_mm": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_VERIFIED_CLEAR_WIDTH",
+      "rationale": "900mm 洞口宽绝不等于 900mm 通行净宽，缺实测净宽必须返 REVIEW。"
+    },
+    {
+      "case_id": "RES-DOOR-001-R02",
+      "category": "missing_evidence",
+      "name": "户门未说明新建还是既有改造（缺 project_type）",
+      "input": {
+        "building": "residential",
+        "door_location": "unit_entry_door",
+        "project_type": null,
+        "clear_width_source_type": "verified_clear_width",
+        "clear_opening_width_mm": 850
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_PROJECT_TYPE",
+      "rationale": "850mm 对新建不合规、对既有改造合规，缺 project_type 无法判定，返 REVIEW。"
+    }
+  ]
+}

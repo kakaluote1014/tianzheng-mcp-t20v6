@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-ENTRANCE-004",
+  "title": "住宅公共出入口雨篷挑出尺寸与台阶临空防护设施",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.7(4)",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#4.2.7(4)",
+    "GB 55038-2025@2025#4.2.7(5)"
+  ],
+  "clause_card_ref": "data/clauses/gb55038_2025_4_2_7.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.2.7 第4款、第5款",
+    "pdf_pages": [16],
+    "printed_pages": [13],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 公共空间 / 公共出入口雨篷与台阶防护",
+  "scope": {
+    "building": "residential",
+    "entrance": "public"
+  },
+  "scope_notes": {
+    "applies_to": "住宅建筑公共出入口上方雨篷设置，以及公共出入口台阶总高度超过 0.70m 且侧面临空时的防护设施设置",
+    "out_of_scope": [
+      "residential_unit_entry_door（套内户门，判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "step_guardrail_not_triggered_when_height_le_700mm_or_no_drop_side（第5款仅在台阶总高 > 700mm 且侧面临空时触发；雨篷要求第4款始终适用于住宅公共出入口）"
+  ],
+  "measurement": {
+    "canopy_width": {
+      "from": "canopy_left_edge",
+      "to": "canopy_right_edge",
+      "comparison": ">= door_opening_width_mm",
+      "unit": "mm"
+    },
+    "canopy_projection": {
+      "from": "exterior_wall_face",
+      "to": "canopy_outer_edge",
+      "comparison": "> door_swing_farthest_point_from_wall_mm AND >= 1000",
+      "unit": "mm",
+      "note": "原文“应超过门扇开启时的最远点，且不应小于 1.00m”，对门扇最远点采用严格大于（>），对 1000mm 采用大于等于（>=）"
+    },
+    "step_guardrail": {
+      "trigger": "step_total_height_mm > 700 AND has_open_drop_side == true",
+      "metric": "guardrail_clear_height_mm",
+      "operator": ">=",
+      "threshold": 1200,
+      "unit": "mm"
+    },
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（1.00m = 1000mm，0.70m = 700mm，1.20m = 1200mm）。"
+  },
+  "thresholds": {
+    "canopy_required": true,
+    "canopy_width_gte_door_opening_width": true,
+    "canopy_projection_gt_door_farthest_point": true,
+    "canopy_projection_min_mm": 1000,
+    "step_guardrail_trigger_height_gt_mm": 700,
+    "step_guardrail_min_clear_height_mm": 1200
+  },
+  "evidence_required": [
+    "canopy_present",
+    "canopy_width_mm",
+    "canopy_projection_mm",
+    "door_opening_width_mm",
+    "door_swing_farthest_point_from_wall_mm",
+    "under_overhead_opening_fall_risk",
+    "fall_protection_provided_if_risk",
+    "step_total_height_mm",
+    "has_open_drop_side",
+    "guardrail_clear_height_mm_if_triggered"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 entrance != 'public' -> N/A",
+    "step_2_canopy": "若 canopy_present == false -> FAIL；若 canopy_present/canopy_width_mm/canopy_projection_mm/door_opening_width_mm/door_swing_farthest_point_from_wall_mm 任一缺失 -> REVIEW；若 canopy_width_mm < door_opening_width_mm 或 canopy_projection_mm < 1000 或 canopy_projection_mm <= door_swing_farthest_point_from_wall_mm -> FAIL",
+    "step_3_fall_risk": "若 under_overhead_opening_fall_risk == true 且 fall_protection_provided == false -> FAIL；若 under_overhead_opening_fall_risk == true 且 fall_protection_provided 缺失 -> REVIEW",
+    "step_4_step_guardrail": "若 step_total_height_mm 或 has_open_drop_side 缺失 -> REVIEW；当 step_total_height_mm > 700 且 has_open_drop_side == true 时，若 guardrail_clear_height_mm 缺失 -> REVIEW，若 guardrail_clear_height_mm < 1200 -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁仅校核雨篷挑出 >= 1000mm 而忽略“超过门扇开启时的最远点”（当外开门扇开启最远点为 1100mm 时，挑出 1100mm 仍不满足“超过”，必须 > 1100mm）",
+      "严禁沿用旧规范 GB 50352-2019 §6.7.3 低层 1050mm / 高层 1100mm 栏杆高度：住宅公共出入口台阶临空防护净高统一 >= 1200mm"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 55038-2025 为现行全文强制住宅项目规范；与 GB 55031-2022 临空防护通用要求的交叉核销因本地缺原件标 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["step.create", "opening.create", "document.readback"],
+    "gap_note": "当前天正 MCP 尚无独立雨篷对象与立面/三维防护栏杆高度自动回读能力，仅靠底层平面图无法直接核验雨篷挑出与栏杆净高，须结合二层/雨篷平面与立剖面证据输入。"
+  },
+  "tests_ref": "tests/boundary/RES-ENTRANCE-004.cases.json"
+}

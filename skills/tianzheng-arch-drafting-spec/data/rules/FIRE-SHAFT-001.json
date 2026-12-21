@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "FIRE-SHAFT-001",
+  "title": "竖向管井（电缆井/管道井/排烟道）每层封堵、井壁耐火极限、FM丙检查门与门槛高度",
+  "status": "approved",
+  "canonical_clause_id": "18J811-1@2018#6.2.9(2)",
+  "canonical_clause_ids": [
+    "18J811-1@2018#6.2.9(2)",
+    "18J811-1@2018#6.2.9(3)",
+    "GB 50352-2019@2019#6.16.2(4)",
+    "GB 55038-2025@2025#4.2.11"
+  ],
+  "clause_card_ref": "data/clauses/atlas_18j811_1_2018_6_2_9_and_gb50352_6_16_2.json",
+  "source": {
+    "source_id": "atlas_18j811_1",
+    "doc_code": "18J811-1 / GB 50352-2019 / GB 55038-2025",
+    "version": "2018/2019/2025",
+    "clause": "18J811-1 §6.2.9(2)-(3)、GB 50352-2019 §6.16.2(4)、GB 55038-2025 §4.2.11",
+    "pdf_pages": [
+      171,
+      172
+    ],
+    "atlas_pages": [
+      "6-10",
+      "6-11"
+    ],
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory_in_2018_original": true,
+  "category": "建筑防火与构造 / 竖向管道井与电缆井",
+  "scope": {
+    "building_category": "civil",
+    "shaft_types": [
+      "cable_shaft",
+      "pipe_shaft",
+      "smoke_exhaust_duct",
+      "ventilation_duct",
+      "chute"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑电缆井、管道井、排烟道、排气道、垃圾道等竖向井道独立设置、井壁耐火极限 >=1.00h、丙级防火检查门（FM丙）、电缆/管道井每层楼板处防火封堵及管道井检修门门槛 >=100mm",
+    "out_of_scope": [
+      "elevator_shaft（电梯井另按 18J811-1 §6.2.9(1)/(5) 与 GB 55038-2025 §4.2.6 独立核验，本管井规则判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "smoke_or_vent_duct_no_floor_slab_firestop_seal（§6.2.9(3) 每层楼板处封堵针对“电缆井、管道井”，排烟道/排气道内部通气不应每层封死，但井壁 >=1.00h 与独立设置及穿墙孔隙封堵仍适用）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "shaft_separated_independently": "true（分别独立设置）",
+    "shaft_wall_fire_resistance_h": ">= 1.00h",
+    "inspection_door_rating": "FM丙（丙级防火门，当设有井壁检查门时）",
+    "floor_slab_firestop_every_floor": "true（电缆井、管道井必检，且不低于楼板耐火极限）",
+    "pipe_shaft_threshold_or_floor_raised_mm": ">= 100mm（GB 50352-2019 §6.16.2(4) 管道井检修门门槛或井内地面高出本层楼地面 >= 0.1m）",
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（0.1m = 100mm）。"
+  },
+  "evidence_required": [
+    "shaft_type",
+    "independently_separated",
+    "shaft_wall_fire_resistance_h",
+    "has_inspection_door",
+    "inspection_door_fire_rating_if_door",
+    "sealed_at_every_floor_slab_if_cable_or_pipe_shaft",
+    "threshold_or_raised_floor_mm_if_pipe_shaft_with_door"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' 或 shaft_type 不在 [cable_shaft, pipe_shaft, smoke_exhaust_duct, ventilation_duct, chute] -> N/A",
+    "step_2_basic": "若 independently_separated / shaft_wall_fire_resistance_h / has_inspection_door 任一缺失 -> REVIEW；若 independently_separated == false 或 shaft_wall_fire_resistance_h < 1.0 -> FAIL",
+    "step_3_door": "若 has_inspection_door == true：缺失 inspection_door_fire_rating -> REVIEW；若不在 ['FM丙','FM乙','FM甲'] -> FAIL",
+    "step_4_firestop_and_threshold": "若 shaft_type in ['cable_shaft', 'pipe_shaft']：缺失 sealed_at_every_floor_slab -> REVIEW，若 == false -> FAIL；若 shaft_type == 'pipe_shaft' 且 has_inspection_door == true：缺失 threshold_or_raised_floor_mm -> REVIEW，若 < 100 -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁把“检修门门槛 >= 0.1m（100mm）”错误归为 18J811-1 §6.2.9 条文内容：该门槛要求源自 GB 50352-2019 §6.16.2(4)（PDF p.48/标准页 41），§6.2.9 规制的是独立设置、井壁 >=1.00h、FM丙检查门与每层楼板防火封堵",
+      "严禁对排烟道/排气道错误套用“每层楼板封死内部风道”"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022 已对照原图（p.30-31）核销并登记重大升级覆写；GB 50352 §6.16.2(4) 0.1m 门槛仍缺本地 GB 55031-2022，收敛为仅待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§6.3.1-6.3.4",
+          "§6.4.4"
+        ],
+        "pdf_pages": [
+          30,
+          31
+        ],
+        "printed_pages": [
+          26,
+          27
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §6.3.1 将电梯层门耐火完整性由 1.00h 翻倍至 >=2.00h；§6.4.4 将管井检查门由统一丙级升级为三级分级（>10m 地下或 >100m 建筑用甲级、层间无分隔或住宅合用前室用 >=乙级、其余 >=丙级）；§6.3.3 普遍化为每层楼板防火分隔（豁免通风排烟等井）"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "wall.create",
+      "opening.create"
+    ],
+    "gap_note": "平面图仅能表达管井位置与 FM丙 门编号，每层楼板防火封堵构造、井壁 1.00h 耐火极限及 100mm 门槛高度须由详图与设计说明提供证据。"
+  },
+  "tests_ref": "tests/boundary/FIRE-SHAFT-001.cases.json"
+}

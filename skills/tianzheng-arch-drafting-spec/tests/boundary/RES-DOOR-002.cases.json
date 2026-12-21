@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-DOOR-002",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.12",
+  "description": "住宅户门门槛/内外高差及厨卫/封闭阳台与相邻地面高差（<=15mm 且斜坡过渡）测试集",
+  "cases": [
+    {
+      "case_id": "RES-DOOR-002-B01",
+      "category": "boundary",
+      "name": "户门门槛高 15mm 且内外高差 15mm（上限通过）",
+      "input": {
+        "building": "residential",
+        "transition_location": "unit_entry_door",
+        "threshold_height_mm": 15,
+        "level_diff_mm": 15
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "THRESHOLD_AND_LEVEL_DIFF_OK",
+      "rationale": "户门门槛高度与内外高差均 <= 15mm，PASS。"
+    },
+    {
+      "case_id": "RES-DOOR-002-P01",
+      "category": "positive",
+      "name": "卫生间与相邻地面高差 15mm 且采用斜坡过渡（通过）",
+      "input": {
+        "building": "residential",
+        "transition_location": "bathroom_adjacent",
+        "level_diff_mm": 15,
+        "slope_transition_provided": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "WET_OR_BALCONY_LEVEL_DIFF_OK",
+      "rationale": "卫生间高差 15mm <= 15mm 且以斜坡过渡，PASS。"
+    },
+    {
+      "case_id": "RES-DOOR-002-B02",
+      "category": "boundary",
+      "name": "户门门槛高 16mm（超限 1mm 不通过）",
+      "input": {
+        "building": "residential",
+        "transition_location": "unit_entry_door",
+        "threshold_height_mm": 16,
+        "level_diff_mm": 10
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "UNIT_ENTRY_THRESHOLD_EXCEEDS_15MM",
+      "rationale": "户门门槛高度 16mm > 15mm，违反 GB 55038-2025@2025#4.1.12。"
+    },
+    {
+      "case_id": "RES-DOOR-002-N01",
+      "category": "negative",
+      "name": "厨房与相邻地面高差 12mm 但未做斜坡过渡（不通过）",
+      "input": {
+        "building": "residential",
+        "transition_location": "kitchen_adjacent",
+        "level_diff_mm": 12,
+        "slope_transition_provided": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_SLOPE_TRANSITION",
+      "rationale": "存在 12mm 非零高差却未采用斜坡过渡，违反“并应以斜坡过渡”，判 FAIL。"
+    },
+    {
+      "case_id": "RES-DOOR-002-E01",
+      "category": "out_of_scope",
+      "name": "开敞式阳台与客厅交界（非封闭阳台）",
+      "input": {
+        "building": "residential",
+        "transition_location": "open_balcony_adjacent",
+        "level_diff_mm": 30
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_TRANSITION_LOCATION",
+      "rationale": "§4.1.12 限定为厨房、卫生间、封闭阳台与户门，开敞阳台不适用本条，判 N/A。"
+    },
+    {
+      "case_id": "RES-DOOR-002-E02",
+      "category": "out_of_scope",
+      "name": "办公楼卫生间地面高差（非住宅）",
+      "input": {
+        "building": "office",
+        "transition_location": "bathroom_adjacent",
+        "level_diff_mm": 20,
+        "slope_transition_provided": false
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_RESIDENTIAL",
+      "rationale": "非住宅建筑超出 GB 55038-2025 范围，判 N/A。"
+    },
+    {
+      "case_id": "RES-DOOR-002-R01",
+      "category": "missing_evidence",
+      "name": "平面标高相等但缺户门门槛构件高度信息（缺证）",
+      "input": {
+        "building": "residential",
+        "transition_location": "unit_entry_door",
+        "threshold_height_mm": null,
+        "level_diff_mm": 0
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_THRESHOLD_HEIGHT",
+      "rationale": "内外标高差为 0 并不自动保证门槛高度 <= 15mm，缺门槛详图高度返 REVIEW。"
+    }
+  ]
+}

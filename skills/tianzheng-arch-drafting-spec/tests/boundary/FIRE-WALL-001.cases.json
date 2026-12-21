@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-WALL-001",
+  "canonical_clause_id": "18J811-1@2018#6.1.1",
+  "description": "防火墙封至板底、两侧/转角窗距（2.0m/4.0m）与上下层窗间墙（1.2m/0.8m）测试集",
+  "cases": [
+    {
+      "case_id": "FIRE-WALL-001-B01",
+      "category": "boundary",
+      "name": "内转角防火墙封至板底 3.00h，两侧普通窗最近边缘水平净距恰好 4000mm（下限通过）",
+      "input": {
+        "building_category": "civil", "check_mode": "firewall_openings",
+        "firewall_sealed_to_slab_soffit_and_3h": true, "is_inner_corner": true,
+        "has_fm_fc_yi_protection": false, "opening_edge_gap_mm": 4000
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FIREWALL_CORNER_GAP_OK",
+      "rationale": "内转角两侧洞口净距 4000 >= 4000mm 且防火墙封至板底，PASS。"
+    },
+    {
+      "case_id": "FIRE-WALL-001-P01",
+      "category": "positive",
+      "name": "内转角两侧窗距仅 1800mm 但设置不可开启乙级防火窗 FC乙（§6.1.4 例外通过）",
+      "input": {
+        "building_category": "civil", "check_mode": "firewall_openings",
+        "firewall_sealed_to_slab_soffit_and_3h": true, "is_inner_corner": true,
+        "has_fm_fc_yi_protection": true, "opening_edge_gap_mm": 1800
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FIREWALL_FM_FC_YI_EXCEPTION_OK",
+      "rationale": "采取乙级防火窗防水平蔓延措施时该距离不限，PASS。"
+    },
+    {
+      "case_id": "FIRE-WALL-001-B02",
+      "category": "boundary",
+      "name": "室内设自喷时外墙上下层开口实体窗间墙高恰好 800mm（§6.2.5 自喷下限通过）",
+      "input": {
+        "building_category": "civil", "check_mode": "vertical_spandrel",
+        "has_auto_sprinkler": true, "has_fire_eave_ge_1000mm_or_valid_fire_glass": false,
+        "spandrel_solid_wall_height_mm": 800
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "SPANDREL_HEIGHT_WITH_SPRINKLER_OK",
+      "rationale": "设自喷时上下层实体窗间墙 800 >= 800mm，PASS。"
+    },
+    {
+      "case_id": "FIRE-WALL-001-B03",
+      "category": "boundary",
+      "name": "内转角防火墙两侧普通窗净距 3999mm 且无防火窗措施（低 1mm 不通过）",
+      "input": {
+        "building_category": "civil", "check_mode": "firewall_openings",
+        "firewall_sealed_to_slab_soffit_and_3h": true, "is_inner_corner": true,
+        "has_fm_fc_yi_protection": false, "opening_edge_gap_mm": 3999
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "FIREWALL_CORNER_GAP_BELOW_4000",
+      "rationale": "3999mm < 4000mm 且无防水平蔓延替代措施，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-WALL-001-N01",
+      "category": "negative",
+      "name": "无自喷建筑外墙上下层实体窗间墙仅 1000mm 且无防火挑檐/防火玻璃墙（不通过）",
+      "input": {
+        "building_category": "civil", "check_mode": "vertical_spandrel",
+        "has_auto_sprinkler": false, "has_fire_eave_ge_1000mm_or_valid_fire_glass": false,
+        "spandrel_solid_wall_height_mm": 1000
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "SPANDREL_HEIGHT_BELOW_1200",
+      "rationale": "无自喷时实体窗间墙须 >= 1200mm，1000mm 判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-WALL-001-E01",
+      "category": "out_of_scope",
+      "name": "普通房间轻质内隔墙（非防火墙且非外墙上下层窗间墙）",
+      "input": { "building_category": "civil", "check_mode": "non_firewall_interior_partition" },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_CHECK_MODE",
+      "rationale": "非防火墙/外墙窗间墙对象，判 N/A。"
+    },
+    {
+      "case_id": "FIRE-WALL-001-R01",
+      "category": "missing_evidence",
+      "name": "仅平面图测得转角窗距 4500mm，缺剖面核查防火墙是否封断至板底及 3.00h 耐火极限（缺证）",
+      "input": {
+        "building_category": "civil", "check_mode": "firewall_openings",
+        "firewall_sealed_to_slab_soffit_and_3h": null, "is_inner_corner": true,
+        "has_fm_fc_yi_protection": false, "opening_edge_gap_mm": 4500
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_FIREWALL_SOFFIT_SEAL_EVIDENCE",
+      "rationale": "缺失防火墙封至板底与 3.00h 核验依据，返回 REVIEW。"
+    }
+  ]
+}

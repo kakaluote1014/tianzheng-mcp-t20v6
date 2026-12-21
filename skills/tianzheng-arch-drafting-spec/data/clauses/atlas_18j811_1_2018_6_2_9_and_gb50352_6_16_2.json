@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "18J811-1@2018#6.2.9",
+  "related_canonical_ids": [
+    "GB 50352-2019@2019#6.16.2(4)",
+    "GB 55038-2025@2025#4.2.11"
+  ],
+  "source_id": "atlas_18j811_1",
+  "standard_code": "18J811-1 / GB 50352-2019 / GB 55038-2025",
+  "version": "2018/2019/2025",
+  "standard_title": "竖向管井防火封堵、丙级检查门与门槛高度（三规范联合核对卡）",
+  "mandatory_in_2018_original": true,
+  "is_bold_in_original": {"6.2.9(1)-(3)": true, "6.16.2(4)": false, "4.2.11": false},
+  "chapter": "6 / 4",
+  "chapter_title": "建筑构造（竖井）/ 管道井 / 住宅公共空间",
+  "clause": "18J811-1 §6.2.9(2)-(3)、GB 50352-2019 §6.16.2(4)、GB 55038-2025 §4.2.11",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/18J811-1 《建筑设计防火规范》图示.pdf",
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "size_bytes": 98423847,
+    "total_pdf_pages": 276,
+    "text_layer_type": "scanned_image_only"
+  },
+  "companion_source_files": [
+    {
+      "source_id": "gb50352_2019",
+      "relative_path": "民用建筑设计统一标准.pdf",
+      "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+      "pdf_pages": [48],
+      "printed_pages": [41]
+    },
+    {
+      "source_id": "gb55038_2025",
+      "relative_path": "住宅项目规范.pdf",
+      "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+      "pdf_pages": [16],
+      "printed_pages": [13]
+    }
+  ],
+  "page_anchor": {
+    "pdf_pages": [171, 172],
+    "atlas_pages": ["6-10", "6-11"],
+    "page_offset_formula": "section_numbered",
+    "cross_page_break": {
+      "split_note": "18J811-1 §6.2.9 导语及第 1–2 款位于 PDF p.171（6-10），第 3–5 款位于 PDF p.172（6-11）。"
+    }
+  },
+  "verified_clauses": {
+    "18J811_6.2.9(2)": "电缆井、管道井、排烟道、排气道、垃圾道等竖向井道，应分别独立设置。井壁的耐火极限不应低于1.00h，井壁上的检查门应采用丙级防火门。",
+    "18J811_6.2.9(3)": "建筑内的电缆井、管道井应在每层楼板处采用不低于楼板耐火极限的不燃材料或防火封堵材料封堵。建筑内的电缆井、管道井与房间、走道等相连通的孔隙应采用防火封堵材料封堵。",
+    "GB50352_6.16.2(4)": "管道井宜在每层临公共区域的一侧设检修门，检修门门槛或井内楼地面宜高出本层楼地面，且不应小于0.1m。",
+    "GB55038_4.2.11": "住宅建筑的电缆井、管道井应在每层楼板处严密封堵。"
+  },
+  "rule_ids": ["FIRE-SHAFT-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 160-260 DPI renders of 18J811-1 p.171-172, GB 50352 p.48, GB 55038 p.16 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50016_18j811_index.json + data/gb50352_index.json",
+      "diffs_found": [
+        "【漏页修复】旧索引 18J811-1 §6.2.9 仅标 pdf_pages=[172]（6-11），漏掉导语及第 1–2 款所在的 PDF p.171（6-10）；本条文卡已补全并明确区分 18J811-1 §6.2.9（每层封堵+井壁>=1.00h+FM丙）与 GB 50352-2019 §6.16.2(4)（检修门门槛 >= 0.1m）的精确出处"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55037-2022", "GB 55031-2022"]
+  }
+}

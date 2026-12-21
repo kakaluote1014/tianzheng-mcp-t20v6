@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "DEPTH-PLAN-003",
+  "title": "建筑平面图门窗编号/开启表达与分层门窗表必含要素",
+  "status": "approved",
+  "canonical_clause_id": "09J801@2009#4.4.7",
+  "canonical_clause_ids": [
+    "09J801@2009#4.3.4(1)",
+    "09J801@2009#4.1.1-4(5)",
+    "09J801@2009#4.1.1-4(7)",
+    "09J801@2009#4.4.7"
+  ],
+  "clause_card_refs": [
+    "data/clauses/atlas_09j801_2009_4_4_7.json",
+    "data/clauses/atlas_09j801_2009_4_3_4_and_4_1_1.json"
+  ],
+  "source": {
+    "source_id": "atlas_09j801_hd",
+    "doc_code": "09J801",
+    "unified_id": "GJBT-1117",
+    "version": "2009",
+    "clause": "§4.3.4 第1款、4.1.1-4(5)/(7)、4.4.7 第1–5款及门窗表格式",
+    "pdf_pages": [
+      15,
+      17,
+      45
+    ],
+    "atlas_pages": [
+      "15",
+      "17",
+      "45"
+    ],
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "施工图深度 / 门窗表达与分层门窗表",
+  "scope": {
+    "drawing_type": "arch_plan_and_door_window_schedule",
+    "design_stage": "construction_drawing"
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑施工图平面门窗编号/开启表达、配套门窗立面画法及分层门窗表成套交付",
+    "out_of_scope": [
+      "schematic_or_preliminary_plan（方案/初步设计阶段不要求施工图级完整分层门窗表，判 N/A）",
+      "no_doors_or_windows_structure（无门窗构筑物，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "civil_defense_doors_listed_separately（人防工程门窗可单独列表置于人防平面图内或列于总门窗表下部，不强制混排入普通内门）"
+  ],
+  "measurement": {
+    "plan_requirements": [
+      "all_doors_windows_numbered（平面图内外门窗编号须注全，标准层亦须保留窗号便于统计）",
+      "door_swing_direction_and_type_shown（门开启方向与形式须区别表示，图例相同之弹簧门/双层门/提升门须靠编号区别并在门窗表备注说明）"
+    ],
+    "schedule_required_columns": [
+      "category_name（类别/门窗名称，按外门窗→内门→内窗→人防排序）",
+      "design_code（设计编号，与平面图逐一闭合对应）",
+      "opening_size_mm（洞口尺寸 mm，宽×高）",
+      "per_floor_counts（各层樘数分层列）",
+      "total_count（总樘数）",
+      "standard_atlas_ref（采用标准图集代号及编号）",
+      "remarks（备注/门窗设计说明注意事项，含洞口减饰面加工尺寸等）"
+    ],
+    "elevation_convention": "门窗立面一律由外向内视画：开启线虚线=内开，实线=外开。"
+  },
+  "evidence_required": [
+    "has_doors_or_windows",
+    "plan_all_openings_numbered",
+    "plan_door_swing_shown",
+    "schedule_present",
+    "schedule_has_required_columns",
+    "plan_schedule_codes_consistent",
+    "elevation_view_convention_valid_if_elevation_present"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 drawing_type != 'arch_plan_and_door_window_schedule' 或 design_stage != 'construction_drawing' -> N/A；若 has_doors_or_windows 缺失 -> REVIEW；若 == false -> N/A",
+    "step_2_evidence": "若 plan_all_openings_numbered / plan_door_swing_shown / schedule_present / schedule_has_required_columns / plan_schedule_codes_consistent 任一缺失 -> REVIEW",
+    "step_3_checks": "若上述五项任一为 false -> FAIL；若门窗立面存在（elevation_present == true）：缺失 elevation_view_convention_valid -> REVIEW，若 == false -> FAIL；全通过 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁在门窗表中将“洞口尺寸(mm)”与规范要求的“通行净宽(mm)”混为一谈：09J801 4.4.7(5)-2 明确门窗加工尺寸须按洞口尺寸减去饰面/保温层厚度，门净宽合规仍须另按 RES-DOOR-001 / RES-ENTRANCE-002 核验",
+      "严禁把门窗立面开启线画反（09J801 4.4.7(1)：由外向内视画，虚线内开、实线外开）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022（p.30-32,38）与 GB 55019-2021（p.7）门窗表属性要求已核销；仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§6.4.1-6.4.7",
+          "§7.1.6-7.1.7"
+        ],
+        "pdf_pages": [
+          30,
+          31,
+          32,
+          38
+        ],
+        "printed_pages": [
+          26,
+          27,
+          28,
+          34
+        ]
+      },
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§2.5.4-2.5.6",
+          "§2.5.9"
+        ],
+        "pdf_pages": [
+          7
+        ],
+        "printed_pages": [
+          4
+        ]
+      }
+    ],
+    "override_diffs": [
+      "门窗表除开启方向与防火等级外，现行 GB 55037-2022 §6.4.1/§6.4.3 须注烟密闭/自闭性能及 >100m 升格甲级防火门，GB 55019-2021 §2.5.4/2.5.6 须注无障碍门开启净宽（>=900mm）与全玻璃门 0.85-1.50m 防撞提示"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "opening.create",
+      "document.readback"
+    ],
+    "gap_note": "天正 MCP 可在平面放置门窗并标注门窗号，但尚无原生分层门窗表自动生成与门窗立面图绘制工具（GAP-DEPTH）。"
+  },
+  "tests_ref": "tests/boundary/DEPTH-PLAN-003.cases.json"
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "CIV-STAIR-003",
+  "title": "民建楼梯扶手设置/高度、水平栏杆高度及少儿场所防攀爬/竖杆净距/梯井防护（GB 50352-2019 §6.8.7–6.8.9 & §6.7.4）",
+  "status": "approved",
+  "canonical_clause_id": "GB 50352-2019@2019#6.8.8",
+  "canonical_clause_ids": [
+    "GB 50352-2019@2019#6.8.7",
+    "GB 50352-2019@2019#6.8.8",
+    "GB 50352-2019@2019#6.8.9",
+    "GB 50352-2019@2019#6.7.4"
+  ],
+  "clause_card_ref": "data/clauses/gb50352_2019_6_7_3_4_and_6_8_7_9.json",
+  "source": {
+    "source_id": "gb50352_2019",
+    "doc_code": "GB 50352-2019",
+    "version": "2019",
+    "clause": "§6.8.7、§6.8.8、§6.8.9（原强条）、§6.7.4（原强条）",
+    "pdf_pages": [36, 37],
+    "printed_pages": [29, 30],
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory_in_2019_original": true,
+  "category": "建筑物设计 / 楼梯 / 扶手设置、高度与防攀爬防坠落",
+  "scope": {
+    "building_category": "civil",
+    "stair_location": "indoor_and_children_venues"
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑室内楼梯扶手侧数（1/3/4股人流）、斜段扶手高度 >=900mm、水平栏杆长度 >500mm 高度 >=1050mm，以及托幼/中小学/少年儿童专用活动场所栏杆防攀爬/竖杆净距 <=110mm 与楼梯井 >200mm 防坠落",
+    "out_of_scope": [
+      "residential_stairwell_110mm_and_balcony_1200mm（住宅公共楼梯井 >110mm 与临空栏杆 >=1200mm 优先归口现行全文强制 GB 55038-2025 的 RES-STAIR-002 与 RES-SPACE-005；本卡对住宅公共楼梯井/临空栏杆路由判 N/A）",
+      "industrial_building（工业建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "horizontal_railing_le_500mm（楼梯水平栏杆长度 <=500mm 时不触发 >=1050mm 抬高要求）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "handrail_sides_rule": "1~2股人流 >=1侧扶手；达3股人流应两侧设扶手；达4股人流宜加设中间扶手（§6.8.7）",
+    "inclined_handrail_min_height_mm": 900,
+    "horizontal_railing_trigger_length_mm": 500,
+    "horizontal_railing_min_height_mm": 1050,
+    "children_baluster_max_clear_gap_mm": 110,
+    "children_stairwell_trigger_width_mm": 200,
+    "cad_model_conversion": "扶手高度自踏步前缘线垂直量至扶手顶面，CAD 1:1 模型空间按 mm 计量（0.9m=900mm, 1.05m=1050mm, 0.5m=500mm, 0.11m=110mm, 0.2m=200mm）。"
+  },
+  "evidence_required": [
+    "building_category",
+    "building_subtype",
+    "crowd_flow_count",
+    "handrail_sides_count",
+    "has_middle_handrail_if_4_flows",
+    "inclined_handrail_height_mm",
+    "horizontal_railing_length_mm",
+    "horizontal_railing_height_mm_if_gt_500",
+    "is_children_venue",
+    "anti_climb_design_if_children",
+    "vertical_bar_clear_gap_mm_if_children",
+    "stairwell_clear_width_mm_if_children",
+    "fall_protection_present_if_children_well_gt_200"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' -> N/A；若 building_subtype == 'residential_public_stairwell_or_balcony' -> N/A（转 RES-STAIR-002 / RES-SPACE-005）",
+    "step_2_handrail_and_height": "若 crowd_flow_count / handrail_sides_count / inclined_handrail_height_mm 缺失 -> REVIEW；handrail_sides_count < 1 或 (crowd_flow_count >= 3 且 handrail_sides_count < 2) 或 (crowd_flow_count >= 4 且 has_middle_handrail == false) -> FAIL；inclined_handrail_height_mm < 900 -> FAIL；若 horizontal_railing_length_mm > 500：缺失 horizontal_railing_height_mm -> REVIEW，< 1050 -> FAIL",
+    "step_3_children_venue": "若 is_children_venue == true：缺失 anti_climb_design / vertical_bar_clear_gap_mm / stairwell_clear_width_mm -> REVIEW；anti_climb_design == false 或 vertical_bar_clear_gap_mm > 110 -> FAIL；stairwell_clear_width_mm > 200 且 fall_protection_present != true -> FAIL（缺失返 REVIEW）；全部满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁将 GB 50352-2019 §6.8.8 水平栏杆 1.05m 替代 22J403-1/GB 55031 提升后的 1.10m 或住宅临空 1.20m（须标注 pending_source_verification 核对 GB 55031-2022）",
+      "严禁把少儿场所梯井 >200mm 防坠阈值套用到住宅公共楼梯（住宅按 GB 55038-2025 §4.2.2(4) 为 >110mm）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 50352-2019 §6.7.4、§6.8.9 属 2019 原版黑体强条；楼梯水平栏杆高度在 22J403-1 中已体现为 1.10m，现行强条数值待补 GB 55031-2022 原件核销。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["stair.rect_create", "document.readback"],
+    "gap_note": "楼梯平面对象仅能核查梯井净宽与梯段宽（换算人流股数），扶手高度、靠墙/中间扶手与竖杆净距须由楼梯剖面与栏杆详图提供。"
+  },
+  "tests_ref": "tests/boundary/CIV-STAIR-003.cases.json"
+}

@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-STAIR-001",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.2(1)",
+  "description": "住宅公共楼梯梯段净宽（15m 分档 + 栏杆/双侧墙体 + 防 1230mm 软件上限误入规范）测试集",
+  "cases": [
+    {
+      "case_id": "RES-STAIR-001-B01",
+      "category": "boundary",
+      "name": "最高入户层高恰好 15000mm、一边设栏杆、梯段净宽 1000mm（下限通过）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "max_entry_floor_height_mm": 15000,
+        "enclosure_type": "one_side_railing",
+        "flight_clear_width_mm": 1000
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FLIGHT_CLEAR_WIDTH_OK",
+      "rationale": "高度 <= 15m 且一边设栏杆，梯段净宽 1000mm >= 1000mm，PASS。"
+    },
+    {
+      "case_id": "RES-STAIR-001-B02",
+      "category": "boundary",
+      "name": "最高入户层高 15000mm、两侧均为墙体、梯段净宽 1100mm（下限通过）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "max_entry_floor_height_mm": 15000,
+        "enclosure_type": "both_sides_wall",
+        "flight_clear_width_mm": 1100
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FLIGHT_CLEAR_WIDTH_OK",
+      "rationale": "高度 <= 15m 但两侧均为墙体，梯段净宽 1100mm >= 1100mm，PASS。"
+    },
+    {
+      "case_id": "RES-STAIR-001-G01",
+      "category": "non_normative_guard",
+      "name": "最高入户层高 24000mm、梯段净宽 1300mm（超过 T20 1230mm 软件限制但规范完全通过）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "max_entry_floor_height_mm": 24000,
+        "enclosure_type": "one_side_railing",
+        "flight_clear_width_mm": 1300
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FLIGHT_CLEAR_WIDTH_OK",
+      "rationale": "1230mm 是天正 stair.rect_create 软件上限而非建筑规范上限，1300mm >= 1100mm 必须判 PASS。"
+    },
+    {
+      "case_id": "RES-STAIR-001-B03",
+      "category": "boundary",
+      "name": "最高入户层高 15001mm（超 15m）、一边设栏杆、梯段净宽 1099mm（不通过）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "max_entry_floor_height_mm": 15001,
+        "enclosure_type": "one_side_railing",
+        "flight_clear_width_mm": 1099
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "FLIGHT_CLEAR_WIDTH_BELOW_1100",
+      "rationale": "高度 > 15m 时一律不得小于 1100mm（即使一边设栏杆），1099mm < 1100mm 判 FAIL。"
+    },
+    {
+      "case_id": "RES-STAIR-001-N01",
+      "category": "negative",
+      "name": "最高入户层高 12000mm、两侧均为墙体、梯段净宽 1050mm（不通过）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "max_entry_floor_height_mm": 12000,
+        "enclosure_type": "both_sides_wall",
+        "flight_clear_width_mm": 1050
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "FLIGHT_CLEAR_WIDTH_BELOW_1100",
+      "rationale": "高度 <= 15m 时两侧均为墙体须 >= 1100mm，1050mm < 1100mm 判 FAIL。"
+    },
+    {
+      "case_id": "RES-STAIR-001-E01",
+      "category": "out_of_scope",
+      "name": "复式住宅套内自用楼梯（非公共楼梯）",
+      "input": {
+        "building": "residential",
+        "stair_type": "interior_private_stair",
+        "max_entry_floor_height_mm": 6000,
+        "enclosure_type": "one_side_railing",
+        "flight_clear_width_mm": 900
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_PUBLIC_STAIR",
+      "rationale": "§4.2.2 仅规制公共楼梯，套内自用楼梯判 N/A。"
+    },
+    {
+      "case_id": "RES-STAIR-001-E02",
+      "category": "out_of_scope",
+      "name": "办公楼公共楼梯（非住宅建筑）",
+      "input": {
+        "building": "office",
+        "stair_type": "public_stair",
+        "max_entry_floor_height_mm": 12000,
+        "enclosure_type": "one_side_railing",
+        "flight_clear_width_mm": 1200
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_RESIDENTIAL",
+      "rationale": "办公建筑超出 GB 55038-2025 适用范围，判 N/A。"
+    },
+    {
+      "case_id": "RES-STAIR-001-R01",
+      "category": "missing_evidence",
+      "name": "缺最高入户层楼面距室外设计地面高度（1050mm 无法定档）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "max_entry_floor_height_mm": null,
+        "enclosure_type": "one_side_railing",
+        "flight_clear_width_mm": 1050
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_MAX_ENTRY_FLOOR_HEIGHT",
+      "rationale": "缺失 15m 高度分档依据，无法判断阈值应为 1000mm 还是 1100mm，返回 REVIEW。"
+    }
+  ]
+}

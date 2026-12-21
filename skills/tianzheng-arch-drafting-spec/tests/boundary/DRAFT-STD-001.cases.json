@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "DRAFT-STD-001",
+  "canonical_clause_id": "GB/T 50001-2017@2017#4.0.1",
+  "description": "GB/T 50001-2017 图线宽组、比例与 CAD 纸面/模型字高换算防撑爆测试集",
+  "cases": [
+    {
+      "case_id": "DRAFT-STD-001-P01",
+      "category": "positive",
+      "name": "1:100 平面图普通 MText 传模型字高 350mm（纸面 3.5mm 矢量汉字，线宽 b=0.7 未乘比例，通过）",
+      "input": {
+        "drawing_domain": "building_arch_cad_drawing", "output_mode": "paper_plot_scaled",
+        "scale_str": "1:100", "scale_denominator": 100,
+        "basic_line_width_b_mm": 0.7, "line_width_multiplied_by_scale": false,
+        "annotation_object_class": "plain_mtext", "font_kind": "cjk_vector",
+        "input_text_height": 350
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "DRAFTING_STD_SCALE_AND_TEXT_OK",
+      "rationale": "反算纸面字高 350/100 = 3.5mm >= 3.5mm，b=0.7mm 在表 4.0.1 系列内，1:100 在常用比例表内，PASS。"
+    },
+    {
+      "case_id": "DRAFT-STD-001-P02",
+      "category": "positive",
+      "name": "1:100 AutoCAD dim.linear（DIMSCALE=100）传纸面字高 2.5mm 数字（D-V2 真机对齐，通过）",
+      "input": {
+        "drawing_domain": "building_arch_cad_drawing", "output_mode": "paper_plot_scaled",
+        "scale_str": "1:100", "scale_denominator": 100,
+        "basic_line_width_b_mm": 0.5, "line_width_multiplied_by_scale": false,
+        "annotation_object_class": "autocad_dim", "font_kind": "alphanumeric",
+        "input_text_height": 2.5, "dimscale": 100
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "DRAFTING_STD_SCALE_AND_TEXT_OK",
+      "rationale": "纸面字高 2.5*100/100 = 2.5mm >= 2.5mm（§5.0.7），无巨字放大，PASS。"
+    },
+    {
+      "case_id": "DRAFT-STD-001-B01",
+      "category": "boundary",
+      "name": "特殊自选比例 1:75 但已绘制相应比例尺（§6.0.6 例外通过）",
+      "input": {
+        "drawing_domain": "building_arch_cad_drawing", "output_mode": "paper_plot_scaled",
+        "scale_str": "1:75", "scale_denominator": 75, "has_graphic_scale_bar": true,
+        "basic_line_width_b_mm": 0.7, "line_width_multiplied_by_scale": false,
+        "annotation_object_class": "plain_mtext", "font_kind": "truetype",
+        "input_text_height": 225
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "CUSTOM_SCALE_WITH_BAR_OK",
+      "rationale": "1:75 附比例尺满足 §6.0.6，纸面字高 225/75 = 3.0mm 满足表 5.0.2 TrueType 3mm 下限，PASS。"
+    },
+    {
+      "case_id": "DRAFT-STD-001-N01",
+      "category": "non_normative_guard",
+      "name": "1:100 dim.linear（DIMSCALE=100）误传模型字高 250（纸面变 250mm 巨字撑爆视图，不通过）",
+      "input": {
+        "drawing_domain": "building_arch_cad_drawing", "output_mode": "paper_plot_scaled",
+        "scale_str": "1:100", "scale_denominator": 100,
+        "basic_line_width_b_mm": 0.7, "line_width_multiplied_by_scale": false,
+        "annotation_object_class": "autocad_dim", "font_kind": "alphanumeric",
+        "input_text_height": 250, "dimscale": 100
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "TEXT_HEIGHT_DOUBLE_SCALED_OVERFLOW",
+      "rationale": "250*100/100 = 250mm 纸面字高（模型 25m 巨字），严重违反比例换算红线，判 FAIL。"
+    },
+    {
+      "case_id": "DRAFT-STD-001-N02",
+      "category": "negative",
+      "name": "打印线宽 b=0.7mm 被错误乘以比例分母 100 放大（不通过）",
+      "input": {
+        "drawing_domain": "building_arch_cad_drawing", "output_mode": "paper_plot_scaled",
+        "scale_str": "1:100", "scale_denominator": 100,
+        "basic_line_width_b_mm": 0.7, "line_width_multiplied_by_scale": true,
+        "annotation_object_class": "plain_mtext", "font_kind": "truetype",
+        "input_text_height": 300
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "LINE_WIDTH_MUST_NOT_SCALE",
+      "rationale": "打印线宽严禁随比例分母 S 放大，判 FAIL。"
+    },
+    {
+      "case_id": "DRAFT-STD-001-E01",
+      "category": "out_of_scope",
+      "name": "无比例概念示意草图（非出图比例施工图）",
+      "input": {
+        "drawing_domain": "building_arch_cad_drawing", "output_mode": "unscaled_sketch"
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_UNSCALED_SKETCH",
+      "rationale": "无比例示意草图不适用比例与纸面字高换算规则，判 N/A。"
+    },
+    {
+      "case_id": "DRAFT-STD-001-R01",
+      "category": "missing_evidence",
+      "name": "AutoCAD 标注未读取模板 DIMSCALE（无法反算纸面字高，缺证）",
+      "input": {
+        "drawing_domain": "building_arch_cad_drawing", "output_mode": "paper_plot_scaled",
+        "scale_str": "1:100", "scale_denominator": 100,
+        "basic_line_width_b_mm": 0.7, "line_width_multiplied_by_scale": false,
+        "annotation_object_class": "autocad_dim", "font_kind": "alphanumeric",
+        "input_text_height": 2.5, "dimscale": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_DIMSCALE_EVIDENCE",
+      "rationale": "缺少 DIMSCALE 参数，无法反算实际出图纸面字高，返回 REVIEW。"
+    }
+  ]
+}

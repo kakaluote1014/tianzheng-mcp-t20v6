@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-SITE-001",
+  "canonical_clause_id": "GB 55038-2025@2025#3.1.1",
+  "description": "GB 55038-2025 Ch.3 住宅控制高度、外墙退道路距离、日照标准与集中绿地底线测试集",
+  "cases": [
+    {
+      "case_id": "RES-SITE-001-B01",
+      "category": "boundary",
+      "name": "高层Ⅱ类住宅建筑高度恰好 80.0m（表 3.1.1-1 最高控制边界通过）",
+      "input": {
+        "building_category": "residential",
+        "check_mode": "height_control",
+        "layout_density": "standard",
+        "story_class": "high_2_18_26",
+        "building_height_m": 80.0
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RES_HEIGHT_WITHIN_CONTROL_LIMIT",
+      "rationale": "高层Ⅱ类（18~26层）控制高度最大值 80m，80.0m <= 80m，PASS。"
+    },
+    {
+      "case_id": "RES-SITE-001-B02",
+      "category": "boundary",
+      "name": "36m 住宅面向城镇道路有公共出入口，外墙面至道路红线距离恰好 5.0m（表 3.2.6 边界通过）",
+      "input": {
+        "building_category": "residential",
+        "check_mode": "road_setback",
+        "building_height_m": 36.0,
+        "road_type": "urban_road",
+        "wall_relation": "with_entrance",
+        "setback_m": 5.0
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "ROAD_SETBACK_COMPLIANT",
+      "rationale": "表 3.2.6 面向城镇道路有公共出入口最小退距 5.0m，5.0m >= 5.0m，PASS。"
+    },
+    {
+      "case_id": "RES-SITE-001-N01",
+      "category": "negative",
+      "name": "高层Ⅱ类新建住宅建筑高度 84.0m（突破表 3.1.1-1 的 80m 红线，不通过）",
+      "input": {
+        "building_category": "residential",
+        "check_mode": "height_control",
+        "layout_density": "standard",
+        "story_class": "high_2_18_26",
+        "building_height_m": 84.0
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "RES_HEIGHT_EXCEEDS_80M_LIMIT",
+      "rationale": "84.0m > 80.0m，违反 GB 55038-2025 §3.1.1 / 表 3.1.1-1，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SITE-001-N02",
+      "category": "negative",
+      "name": "Ⅱ类气候区常住人口 80 万新区住宅大寒日日照仅 1.5h（低于表 3.1.2 要求的 >=2h，不通过）",
+      "input": {
+        "building_category": "residential",
+        "check_mode": "sunlight_standard",
+        "climate_zone": "II",
+        "population_10k": 80,
+        "is_redevelopment": false,
+        "standard_day": "dahan",
+        "sunlight_hours": 1.5
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "SUNLIGHT_HOURS_BELOW_STANDARD",
+      "rationale": "Ⅱ气候区 >=50 万人口大寒日日照应 >=2h，1.5h 违反 §3.1.2 / 表 3.1.2，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SITE-001-N03",
+      "category": "negative",
+      "name": "新区居住街坊集中绿地宽度仅 6.5m 且人均仅 0.40m²（违反 §3.2.2，不通过）",
+      "input": {
+        "building_category": "residential",
+        "check_mode": "centralized_green_space",
+        "is_redevelopment": false,
+        "green_per_capita_m2": 0.4,
+        "green_width_m": 6.5,
+        "outside_shadow_ratio": 0.4,
+        "has_elderly_and_children_activity_area": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "CENTRALIZED_GREEN_BELOW_MIN",
+      "rationale": "新区人均集中绿地应 >=0.50m² 且宽度 >=8m，违反 §3.2.2(1)-(2)，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SITE-001-E01",
+      "category": "out_of_scope",
+      "name": "建筑高度 9.6m 的 3 层低层住宅校验表 3.2.6 退道路距离（<=10m 不触发）",
+      "input": {
+        "building_category": "residential",
+        "check_mode": "road_setback",
+        "building_height_m": 9.6,
+        "road_type": "internal_road",
+        "wall_relation": "no_entrance",
+        "setback_m": 1.8
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "HEIGHT_LE_10M_SETBACK_NA",
+      "rationale": "§3.2.6 明确适用于住宅建筑高度大于 10m 时，9.6m 判 N/A。"
+    },
+    {
+      "case_id": "RES-SITE-001-R01",
+      "category": "missing_evidence",
+      "name": "Ⅳ气候区住宅日照 2.5h 大寒日但缺失城区常住人口规模（>=50万需3h，<50万冬至1h，缺证）",
+      "input": {
+        "building_category": "residential",
+        "check_mode": "sunlight_standard",
+        "climate_zone": "IV",
+        "population_10k": null,
+        "is_redevelopment": false,
+        "standard_day": "dahan",
+        "sunlight_hours": 2.5
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_POPULATION_SCALE_FOR_SUNLIGHT",
+      "rationale": "Ⅳ气候区日照标准依常住人口 >=50 万与 <50 万分档，缺失人口规模返回 REVIEW。"
+    }
+  ]
+}

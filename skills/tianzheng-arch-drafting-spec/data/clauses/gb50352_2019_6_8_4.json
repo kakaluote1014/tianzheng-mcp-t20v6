@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 50352-2019@2019#6.8.4",
+  "source_id": "gb50352_2019",
+  "standard_code": "GB 50352-2019",
+  "version": "2019",
+  "standard_title": "民用建筑设计统一标准",
+  "effective_date": null,
+  "effective_date_note": "住建部信息公开拆分版 PDF 缺失封面与公告页，未在原件页内印出实施日期。",
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "bold_note": "原图 PDF p.37（标准页 30）正文为非黑体宋体（GB 50352-2019 非强制条文；同页 §6.8.6、§6.8.9 为黑体原强条）。",
+  "chapter": "6",
+  "chapter_title": "建筑物设计",
+  "section": "6.8",
+  "section_title": "楼梯",
+  "clause": "6.8.4",
+  "source_file": {
+    "relative_path": "民用建筑设计统一标准.pdf",
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "size_bytes": 11061821,
+    "total_pdf_pages": 68,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [37],
+    "printed_pages": [30],
+    "page_offset_formula": "printed_page = pdf_page - 7",
+    "cross_page_break": null
+  },
+  "full_text_verbatim": "当梯段改变方向时，扶手转向端处的平台最小宽度不应小于梯段净宽，并不得小于1.2m。当有搬运大型物件需要时，应适量加宽。直跑楼梯的中间平台宽度不应小于0.9m。",
+  "rule_ids": ["CIV-STAIR-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 300 DPI render of PDF p.37 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50352_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": []
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

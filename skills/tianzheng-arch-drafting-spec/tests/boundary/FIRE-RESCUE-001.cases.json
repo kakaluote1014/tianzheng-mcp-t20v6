@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-RESCUE-001",
+  "canonical_clause_id": "18J811-1@2018#7.2.2",
+  "description": "消防车登高操作场地长宽/距外墙/坡度/裙房进深与消防救援窗净尺寸/间距/数量测试集",
+  "cases": [
+    {
+      "case_id": "FIRE-RESCUE-001-B01",
+      "category": "boundary",
+      "name": "65m 高层建筑连续登高操作场地 20m×10m、裙房进深 4.0m、距外墙 10.0m、坡度 3.0%（边界通过）",
+      "input": {
+        "check_mode": "ladder_truck_pad",
+        "is_high_rise": true,
+        "building_height_m": 65.0,
+        "pad_length_m": 20.0,
+        "pad_width_m": 10.0,
+        "podium_depth_m": 4.0,
+        "pad_distance_to_wall_m": 10.0,
+        "pad_slope_pct": 3.0,
+        "has_obstacles_or_garage_exit_between_pad_and_wall": false,
+        "is_segmented": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "LADDER_TRUCK_PAD_COMPLIANT",
+      "rationale": "H>50m 连续场地 20×10m、裙房 <=4m、距外墙 5~10m、坡度 <=3%，全项过界，PASS。"
+    },
+    {
+      "case_id": "FIRE-RESCUE-001-B02",
+      "category": "boundary",
+      "name": "消防救援窗净高 1.0m、净宽 1.0m、下沿距地 1.2m、间距 20.0m、每分区 2 个且设易碎玻璃与标志（边界通过）",
+      "input": {
+        "check_mode": "fire_rescue_window",
+        "window_clear_height_m": 1.0,
+        "window_clear_width_m": 1.0,
+        "window_sill_height_m": 1.2,
+        "window_spacing_m": 20.0,
+        "window_count_per_zone": 2,
+        "window_breakable_and_marked": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FIRE_RESCUE_WINDOW_COMPLIANT",
+      "rationale": "全部救援窗指标恰好踩在 §7.2.5 边界值上，PASS。"
+    },
+    {
+      "case_id": "FIRE-RESCUE-001-N01",
+      "category": "negative",
+      "name": "58m 高层建筑登高操作场地仅做 15m×10m 且距外墙 11.0m（不通过）",
+      "input": {
+        "check_mode": "ladder_truck_pad",
+        "is_high_rise": true,
+        "building_height_m": 58.0,
+        "pad_length_m": 15.0,
+        "pad_width_m": 10.0,
+        "podium_depth_m": 0.0,
+        "pad_distance_to_wall_m": 11.0,
+        "pad_slope_pct": 2.0,
+        "has_obstacles_or_garage_exit_between_pad_and_wall": false,
+        "is_segmented": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "PAD_LENGTH_AND_DISTANCE_FAIL",
+      "rationale": "H>50m 场地长度应 >=20m（15m 不足）且距外墙不应 >10m（11m 超限），判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-RESCUE-001-N02",
+      "category": "negative",
+      "name": "42m 高层登高操作场地与建筑外墙之间设有地下车库出入口（违反 §7.2.2(1) 原强条）",
+      "input": {
+        "check_mode": "ladder_truck_pad",
+        "is_high_rise": true,
+        "building_height_m": 42.0,
+        "pad_length_m": 18.0,
+        "pad_width_m": 10.0,
+        "podium_depth_m": 3.0,
+        "pad_distance_to_wall_m": 6.0,
+        "pad_slope_pct": 2.0,
+        "has_obstacles_or_garage_exit_between_pad_and_wall": true,
+        "is_segmented": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "PAD_OBSTACLE_OR_GARAGE_EXIT_FORBIDDEN",
+      "rationale": "§7.2.2(1) 原强条禁止场地与建筑之间设车库出入口及障碍物，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-RESCUE-001-N03",
+      "category": "negative",
+      "name": "消防救援窗净宽仅 0.90m（洞口 1.0m 扣框扇后不足）且间距 24m（不通过）",
+      "input": {
+        "check_mode": "fire_rescue_window",
+        "window_clear_height_m": 1.1,
+        "window_clear_width_m": 0.9,
+        "window_sill_height_m": 1.0,
+        "window_spacing_m": 24.0,
+        "window_count_per_zone": 2,
+        "window_breakable_and_marked": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "RESCUE_WINDOW_CLEAR_WIDTH_OR_SPACING_FAIL",
+      "rationale": "净宽 0.9m < 1.0m 且间距 24m > 20m，违反 §7.2.5，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-RESCUE-001-E01",
+      "category": "out_of_scope",
+      "name": "3 层 12m 多层办公楼校验高层登高操作场地（不适用）",
+      "input": {
+        "check_mode": "ladder_truck_pad",
+        "is_high_rise": false,
+        "building_height_m": 12.0
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "NON_HIGH_RISE_NO_LADDER_PAD_REQUIRED",
+      "rationale": "§7.2.1 消防车登高操作场地针对高层建筑，多层建筑判 N/A。"
+    },
+    {
+      "case_id": "FIRE-RESCUE-001-R01",
+      "category": "missing_evidence",
+      "name": "救援窗仅标注洞口尺寸未提供扣除框扇后的净宽/净高（缺证）",
+      "input": {
+        "check_mode": "fire_rescue_window",
+        "window_clear_height_m": null,
+        "window_clear_width_m": null,
+        "window_sill_height_m": 1.1,
+        "window_spacing_m": 18.0,
+        "window_count_per_zone": 3,
+        "window_breakable_and_marked": true
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_RESCUE_WINDOW_CLEAR_SIZE",
+      "rationale": "缺少扣除框扇后的真实净高/净宽，严禁拿洞口替代，返回 REVIEW。"
+    }
+  ]
+}

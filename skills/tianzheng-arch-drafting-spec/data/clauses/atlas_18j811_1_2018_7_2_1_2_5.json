@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "18J811-1@2018#7.2.2",
+  "related_canonical_ids": [
+    "18J811-1@2018#7.2.1",
+    "18J811-1@2018#7.2.5"
+  ],
+  "source_id": "atlas_18j811_1",
+  "standard_code": "18J811-1",
+  "underlying_standard_code": "GB 50016-2014(2018)",
+  "version": "2018",
+  "standard_title": "《建筑设计防火规范》图示（按 GB 50016-2014(2018年版)编制）",
+  "effective_date": null,
+  "mandatory_in_2018_original": true,
+  "bold_items_in_2018_original": ["7.2.1(all)", "7.2.2(1)", "7.2.2(2)", "7.2.2(3)"],
+  "chapter": "7",
+  "chapter_title": "灭火救援设施",
+  "section": "7.2",
+  "section_title": "救援场地和入口",
+  "clause": "7.2.1、7.2.2、7.2.5",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/18J811-1 《建筑设计防火规范》图示.pdf",
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "size_bytes": 98423847,
+    "total_pdf_pages": 276,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [205, 209, 210],
+    "atlas_pages": ["7-8", "7-12", "7-13"],
+    "page_offset_formula": "section_numbered",
+    "cross_page_break": "§7.2.1 正文全在 PDF p.205（7-8，续图示在 p.206–208）；§7.2.2 在 PDF p.209（7-12）；§7.2.5 在 PDF p.210（7-13）"
+  },
+  "verified_clauses": {
+    "7.2.1": "高层建筑应至少沿一个长边或周边长度的1/4且不小于一个长边长度的底边连续布置消防车登高操作场地，该范围内的裙房进深不应大于4m。【图示1】\n建筑高度不大于50m的建筑，连续布置消防车登高操作场地确有困难时，可间隔布置，但间隔距离不宜大于30m，且消防车登高操作场地的总长度仍应符合上述规定。【图示2】～【图示10】（2018全条黑体强条）",
+    "7.2.2": "消防车登高操作场地应符合下列规定：【图示】\n1 场地与厂房、仓库、民用建筑之间不应设置妨碍消防车操作的树木、架空管线等障碍物和车库出入口。（2018黑体强条）\n2 场地的长度和宽度分别不应小于15m和10m。对于建筑高度大于50m的建筑，场地的长度和宽度分别不应小于20m和10m。（2018黑体强条）\n3 场地及其下面的建筑结构、管道和暗沟等，应能承受重型消防车的压力。（2018黑体强条）\n4 场地应与消防车道连通，场地靠建筑外墙一侧的边缘距离建筑外墙不宜小于5m，且不应大于10m，场地的坡度不宜大于3%。",
+    "7.2.5": "供消防救援人员进入的窗口的净高度和净宽度均不应小于1.0m，下沿距室内地面不宜大于1.2m，间距不宜大于20m且每个防火分区不应少于2个，设置位置应与消防车登高操作场地相对应。窗口的玻璃应易于破碎，并应设置可在室外易于识别的明显标志。【图示1】【图示2】"
+  },
+  "rule_ids": ["FIRE-RESCUE-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 180 DPI L/R split render of PDF p.205, 209, 210 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50016_18j811_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["旧索引 7.2.1 含 markdown 噪点 '## 【图示1】' 及尾随乱码，7.2.2(2) 将句号写成分号，7.2.5 尾随多余标题 '## 7.3 消防电梯'；条文实质数值均一致"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55037-2022"]
+  }
+}

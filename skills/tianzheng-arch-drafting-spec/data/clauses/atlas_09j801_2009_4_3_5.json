@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "09J801@2009#4.3.5",
+  "source_id": "atlas_09j801_hd",
+  "standard_code": "09J801",
+  "unified_id": "GJBT-1117",
+  "version": "2009",
+  "standard_title": "民用建筑工程建筑施工图设计深度图样",
+  "effective_date": "2009-12-01",
+  "mandatory": false,
+  "chapter": "4",
+  "chapter_title": "设计图纸 / 4.2 立面图",
+  "clause": "4.3.5",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/09J801_民用建筑工程建筑施工图设计深度图样(高清).pdf",
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "size_bytes": 7349953,
+    "total_pdf_pages": 62,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [28],
+    "atlas_pages": ["28"],
+    "page_offset_formula": "atlas_page = pdf_page",
+    "cross_page_break": null
+  },
+  "full_text_verbatim": "4.3.5 立面图。\n1 两端轴线编号，立面转折较复杂时可用展开立面表示，但应准确注明转角处的轴线编号；\n2 立面外轮廓及主要结构和建筑构造部件的位置，如女儿墙顶、檐口、柱、变形缝、室外楼梯和垂直爬梯、室外空调机搁板、外遮阳构件、阳台、栏杆、台阶、坡道、花台、雨篷、烟囱、勒脚、门窗、幕墙、洞口、门头、雨水管，以及其他装饰构件、线脚和粉刷分格线等；\n3 建筑的总高度、楼层位置辅助线、楼层数和标高以及关键控制标高的标注，如女儿墙或檐口标高等；外墙的留洞应标注尺寸与标高或高度尺寸（宽×高×深及定位关系尺寸）；\n4 平、剖面图未能表示出来的屋顶、檐口、女儿墙、窗台以及其他装饰构件、线脚等的标高或尺寸；\n5 在平面图上表达不清的窗编号；\n6 各部分装饰用料名称或代号，剖面图上无法表达的构造节点详图索引；\n7 图纸名称、比例；\n8 各个方向的立面应绘齐全，但差异小、左右对称的立面或部分不难推定的立面可简略；内部院落或看不到的局部立面，可在相关剖面图上表示，若剖面图未能表示完全时，则需单独绘出。",
+  "supplement_highlights": [
+    "4.2.1 绘注两端轴线号如①～⑨立面图、Ⓐ～Ⓔ立面图，正东南西北向亦可按方向命名；转折复杂用展开立面并注转角轴号。",
+    "4.2.4 立面常用比例 1:100、1:150 或 1:200（可不与平面一致）。",
+    "4.2.5 关键控制标高含建筑总高度、室外地坪、檐口/女儿墙顶、坡顶屋脊及屋顶机房标高（防火建筑高度须另按现行 GB 50016/GB 55037 核对）。"
+  ],
+  "rule_ids": ["DEPTH-ELEV-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 200 DPI L/R split renders of PDF p.28 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/09j801_depth_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["与旧索引逐字一致（仅圆圈轴号 Ⓐ～Ⓔ 在旧索引中存为 A\\~E）"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55037-2022"]
+  }
+}

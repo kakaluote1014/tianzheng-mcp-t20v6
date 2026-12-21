@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "AUDIT-ERR-001",
+  "title": "施工图高频错漏防错核查：标高漏标、变层高/非剖切梯段楼梯净高、室内单级踏步与疏散门/变形缝错误（05SJ807）",
+  "canonical_clause_id": "05SJ807@2005#2-3(2.1-3)",
+  "canonical_clause_ids": [
+    "05SJ807@2005#1-2(1.1-2)",
+    "05SJ807@2005#2-3(2.1-3)",
+    "05SJ807@2005#2-5(2.2-1)",
+    "05SJ807@2005#4-32(4.10-1)",
+    "05SJ807@2005#4-33(4.10-1)",
+    "05SJ807@2005#4-34(4.10-2)"
+  ],
+  "clause_card_ref": "data/clauses/atlas_05sj807_2005_common_errors.json",
+  "source": {
+    "source_id": "atlas_05sj807",
+    "doc_code": "05SJ807",
+    "version": "2005",
+    "clause": "1-2②、2-3③、2-5①、4-32~4-33①、4-34②（历史审图警示，现行阈值对齐 GB 50352-2019 / GB 55038-2025）",
+    "pdf_pages": [
+      8,
+      17,
+      18,
+      20,
+      68,
+      69,
+      70
+    ],
+    "printed_pages": [
+      6,
+      15,
+      16,
+      18,
+      66,
+      67,
+      68
+    ],
+    "atlas_pages": [
+      "1-2",
+      "2-2",
+      "2-3",
+      "2-5",
+      "4-32",
+      "4-33",
+      "4-34"
+    ],
+    "sha256": "644a6bc206dc26cd447c9afcdd0e7b7f3d62e6e745688ad65f99ca762d80562e",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "施工图审图防错 / 高频错漏核查 / 净高、标高、高差与疏散门",
+  "scope": {
+    "design_stage": "construction_drawing",
+    "audit_modes": [
+      "vertical_elevation_completeness",
+      "stair_headroom_and_unsectioned_flight_trap",
+      "indoor_step_split_level_transition",
+      "evac_door_swing_setback_and_deformation_joint",
+      "door_swing_collision_cross_check"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑施工图出图前高频错漏自检：总图竖向与室内外/车库出入口/±0.00绝对标高防漏标；变层高/地下/底层/单元入口的剖切与非剖切梯段完成面净高（平台 >=2.0m、梯段含 0.30m 延伸 >=2.20m）；室内杜绝一级踏步错层过渡；疏散门开启方向/禁选自动感应或转门/人员密集门口内外 1.40m 无踏步/变形缝防火门设于楼层较多一侧且不跨越变形缝",
+    "out_of_scope": [
+      "concept_or_schematic_stage（概念或方案草图阶段不执行施工图出图防错终审，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "small_room_swing_exemption（符合现行防火规范人数<=60且每门<=30人非甲乙类房间的门开启方向例外，须联动 FIRE-DOOR-001）"
+  ],
+  "measurement": {
+    "unit": "mm_and_boolean",
+    "stair_landing_min_headroom_mm": 2000,
+    "stair_flight_min_headroom_mm": 2200,
+    "stair_nosing_extension_mm": 300,
+    "indoor_min_step_count": 2,
+    "assembly_exit_no_step_setback_mm": 1400,
+    "cad_model_conversion": "楼梯净高必须按建筑完成面至上方结构梁/板底（扣除建筑面层厚后）在 1:1 剖面模型空间实测 mm，且包含梯段首末级踏步前缘向外延伸 300mm 区域。"
+  },
+  "evidence_required": [
+    "design_stage",
+    "audit_mode",
+    "elevation_checklist_complete_if_elevation_mode",
+    "landing_headroom_mm_and_flight_headroom_mm_and_unsectioned_checked_if_stair_mode",
+    "indoor_step_count_or_ramp_used_if_step_mode",
+    "evac_door_type_swing_1400_setback_and_joint_side_ok_if_door_mode"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 design_stage != 'construction_drawing' -> N/A",
+    "step_2_door_collision_routing": "若 audit_mode == 'door_swing_collision_cross_check' -> 联动既有规则 FIRE-DOOR-001 / GB 50352-2019 §6.11.9(5) 与 22J403-1 §2.5–2.6 复核（若仅提供 05SJ807 4-32~4-34 且缺门扇开启扫掠碰撞几何证据则返 REVIEW）",
+    "step_3_elevation": "若 audit_mode == 'vertical_elevation_completeness'：缺失检查项 -> REVIEW；任一必标标高/±0.00绝对依据/排水坡向漏标 -> FAIL；全标齐 -> PASS",
+    "step_4_stair_trap": "若 audit_mode == 'stair_headroom_and_unsectioned_flight_trap'：缺失净高或未核查非剖切面梯段/未扣面层 -> REVIEW；平台 <2000 或梯段 <2200 -> FAIL；全满足 -> PASS",
+    "step_5_step_and_door": "室内一级台阶（step_count==1 且未改坡道）-> FAIL；疏散门采用纯感应门/转门/内开错误/人员密集 1.40m 内设踏步/变形缝防火门跨越变形缝或设于楼层较少一侧 -> FAIL；缺证返 REVIEW；全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁将 05SJ807 中引用的废止旧规范条号（如 GB 50352-2005、GB 50016-2006、GB 50045-95）作为现行法定依据直接出具违标结论",
+      "严禁用结构毛面净高代替扣除建筑面层后的楼梯完成面净高，或仅检查剖切梯段而漏查非剖切面梯段净高（2-3 提示1、3）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022 与 GB 55019-2021 已核销；民建通用审图强条仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§6.4.1-6.4.4",
+          "§7.1.5-7.1.7",
+          "§7.1.10"
+        ],
+        "pdf_pages": [
+          30,
+          31,
+          38,
+          39,
+          40
+        ],
+        "printed_pages": [
+          26,
+          27,
+          34,
+          35,
+          36
+        ]
+      },
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§2.2.5",
+          "§2.5.2-2.5.4",
+          "§2.7.1"
+        ],
+        "pdf_pages": [
+          5,
+          7,
+          9
+        ],
+        "printed_pages": [
+          2,
+          4,
+          6
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §7.1.5 要求疏散通道/走道/出口净高 >=2.1m，§7.1.6 允许火灾时具平开功能的门，§7.1.10(3) 废止地上地下楼梯间开乙级门；GB 55019-2021 §2.2.5 要求梯下净高 <=2.00m 处设阻挡；05SJ807 所引变形缝防火门设于楼层较多一侧留存 GB 50016 §6.5.1(4)"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "opening.create",
+      "stair.rect_create",
+      "document.readback"
+    ],
+    "gap_note": "自动审图防错需联立平/立/剖与总图竖向数据进行门扇扫掠碰撞、完成面扣除后三维净高及跨图集标高一致性校验。"
+  },
+  "tests_ref": "tests/boundary/AUDIT-ERR-001.cases.json"
+}

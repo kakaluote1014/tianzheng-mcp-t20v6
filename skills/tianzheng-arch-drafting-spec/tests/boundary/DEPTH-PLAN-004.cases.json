@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "DEPTH-PLAN-004",
+  "canonical_clause_id": "09J801@2009#4.3.4(14)",
+  "description": "平面图房间名称、住宅使用/阳台面积、防火分区粗点划线及图名比例测试集",
+  "cases": [
+    {
+      "case_id": "DEPTH-PLAN-004-P01",
+      "category": "positive",
+      "name": "住宅平面单防火分区：房间名、使用/阳台面积与图名比例完整，省防火分区线（通过）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "building_type": "residential", "floor_role": "ground_floor",
+        "has_room_names_or_codes": true, "has_drawing_title_and_scale": true,
+        "has_residential_room_and_balcony_areas": true,
+        "fire_compartment_count": 1, "fire_compartment_separate_sheet": false,
+        "has_fire_zone_dash_dot_boundary_and_area": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "PLAN_LABELS_AREAS_AND_TITLE_OK",
+      "rationale": "单防火分区依 §4.3.4(14) 豁免分区线与分区面积标注，其余住宅必标项完整，PASS。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-004-P02",
+      "category": "positive",
+      "name": "公建平面 2 个防火分区且本图用粗点划线标界线与分区面积（通过）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "building_type": "public", "floor_role": "ground_floor",
+        "has_room_names_or_codes": true, "has_drawing_title_and_scale": true,
+        "fire_compartment_count": 2, "fire_compartment_separate_sheet": false,
+        "has_fire_zone_dash_dot_boundary_and_area": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "PLAN_LABELS_AREAS_AND_TITLE_OK",
+      "rationale": "公建多防火分区已用粗点划线标明界线与面积，房间名与图名比例齐全，PASS。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-004-B01",
+      "category": "boundary",
+      "name": "公建 3 个防火分区已单独出防火分区示意图（本体平面不叠画粗点划线，例外通过）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "building_type": "public", "floor_role": "typical_shared_floor",
+        "has_room_names_or_codes": true, "has_drawing_title_and_scale": true,
+        "fire_compartment_count": 3, "fire_compartment_separate_sheet": true,
+        "has_fire_zone_dash_dot_boundary_and_area": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "SEPARATE_FIRE_ZONE_SHEET_OK",
+      "rationale": "§4.3.4(14) 明确防火分区“宜单独成图”，已单独成图判 PASS。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-004-N01",
+      "category": "negative",
+      "name": "住宅平面图漏标各房间使用面积与阳台面积（不通过）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "building_type": "residential", "floor_role": "typical_shared_floor",
+        "has_room_names_or_codes": true, "has_drawing_title_and_scale": true,
+        "has_residential_room_and_balcony_areas": false,
+        "fire_compartment_count": 1
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_RESIDENTIAL_ROOM_AND_BALCONY_AREAS",
+      "rationale": "违反 09J801 §4.3.4(15) 住宅平面必标使用面积与阳台面积，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-004-N02",
+      "category": "negative",
+      "name": "本层有 2 个防火分区、未单独出防火分区图且本图未画粗点划线界线（不通过）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "building_type": "public", "floor_role": "ground_floor",
+        "has_room_names_or_codes": true, "has_drawing_title_and_scale": true,
+        "fire_compartment_count": 2, "fire_compartment_separate_sheet": false,
+        "has_fire_zone_dash_dot_boundary_and_area": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_MULTI_FIRE_ZONE_BOUNDARY",
+      "rationale": "多防火分区既无单独防火分区图又未在平面标界线与面积，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-004-E01",
+      "category": "out_of_scope",
+      "name": "无房间的屋面平面图（不适用室内房间面积与多防火分区深度项）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "building_type": "residential", "floor_role": "roof_plan"
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_ROOF_PLAN",
+      "rationale": "屋面平面按 §4.3.4(16) 核查，本规则判 N/A。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-004-R01",
+      "category": "missing_evidence",
+      "name": "缺失本层防火分区数量信息（无法判断是否触发多防火分区界线，缺证）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "building_type": "public", "floor_role": "ground_floor",
+        "has_room_names_or_codes": true, "has_drawing_title_and_scale": true,
+        "fire_compartment_count": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_FIRE_COMPARTMENT_COUNT",
+      "rationale": "缺失防火分区数量依据，无法判定是否豁免分区界线，返回 REVIEW。"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "09J801@2009#4.1.2",
+  "related_canonical_ids": ["09J801@2009#4.3.2", "09J801@2009#4.3.3"],
+  "source_id": "atlas_09j801_hd",
+  "standard_code": "09J801",
+  "unified_id": "GJBT-1117",
+  "version": "2009",
+  "standard_title": "民用建筑工程建筑施工图设计深度图样",
+  "effective_date": "2009-12-01",
+  "mandatory": false,
+  "chapter": "1–3",
+  "chapter_title": "施工图总封面 / 图纸目录 / 设计说明与室内装修做法表",
+  "clause": "4.1.2、4.3.2、4.3.3",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/09J801_民用建筑工程建筑施工图设计深度图样(高清).pdf",
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "size_bytes": 7349953,
+    "total_pdf_pages": 62,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [3, 4, 6, 7],
+    "atlas_pages": ["3", "4", "6", "7"],
+    "page_offset_formula": "atlas_page = pdf_page",
+    "cross_page_break": null
+  },
+  "verified_clauses": {
+    "4.1.2": "总封面标识内容：1 项目名称；2 设计单位名称；3 项目的设计编号；4 设计阶段；5 编制单位法定代表人、技术总负责人和项目总负责人的姓名及其签字或授权盖章；6 设计日期（即设计文件交付日期）。（注：左侧推荐封面格式另含“设计资质证号：（加盖公章）”。）",
+    "4.3.2": "图纸目录。应先列新绘制图纸，后列选用的标准图或重复利用图。（表2建筑专业图纸目录列项：序号、图号、图纸名称、图幅、备注；注：简单工程的设计说明也可放在总平面定位图之前；图号从1开始不得从0开始。）",
+    "4.3.3": "设计说明（14大核心模块）：1 依据性文件；2 项目概况与技术经济指标；3 设计标高（±0.000与绝对标高关系）；4 用料说明和室内外装修（室内装修做法表见表4.3.3-1）；5 新技术新材料与特殊构造；6 门窗表（表4.3.3-2）及性能用料；7 幕墙及特殊屋面；8 电梯/自动扶梯；9 建筑防火设计说明；10 无障碍设计说明；11 建筑节能设计说明；12 安防/隔声减振/防污染等；13 专业深化技术接口；14 其他说明。"
+  },
+  "verified_tables": {
+    "table_4_3_3_1_finish_schedule": {
+      "pdf_page": 6,
+      "columns": ["名称\\部位", "楼、地面", "踢脚板", "墙裙", "内墙面", "顶棚", "备注"],
+      "footnote": "注：表列项目可增减。"
+    }
+  },
+  "rule_ids": ["DEPTH-SHEET-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 200 DPI L/R split renders of PDF p.3, 4, 6, 7 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/09j801_depth_index.json",
+      "diffs_found": [
+        "确认封面条款编号为 4.1.2（非 4.3.1）",
+        "旧索引与 table_02/04/05 均遗漏表注（表2注：简单工程的设计说明也可放在总平面定位图之前；表4.3.3-1注：表列项目可增减；表4.3.3-2注1-2）",
+        "旧索引 p.7 3.6.4 注2 将原图“卷边”误 OCR 为“巷边”，p.6 3.1.3 出现一句重复"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55037-2022", "GB 55019-2021"]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "CIV-WIN-002",
+  "title": "民建窗扇开启维修清洗安全、天窗防破碎/冷凝水与防火墙开窗转引（与 CIV-WIN-001 互补）",
+  "status": "approved",
+  "canonical_clause_id": "GB 50352-2019@2019#6.11.6(1)",
+  "canonical_clause_ids": [
+    "GB 50352-2019@2019#6.11.6(1)",
+    "GB 50352-2019@2019#6.11.6(5)",
+    "GB 50352-2019@2019#6.11.8(1)",
+    "GB 50352-2019@2019#6.11.8(2)",
+    "GB 50352-2019@2019#6.11.8(3)",
+    "GB 50352-2019@2019#6.12.5"
+  ],
+  "clause_card_ref": "data/clauses/gb50352_2019_6_11_6_1_5_and_6_11_8.json",
+  "source": {
+    "source_id": "gb50352_2019",
+    "doc_code": "GB 50352-2019",
+    "version": "2019",
+    "clause": "§6.11.6 第1、5款；§6.11.8 第1–3款；§6.12.5",
+    "pdf_pages": [
+      42,
+      43
+    ],
+    "printed_pages": [
+      35,
+      36
+    ],
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "建筑物设计 / 门窗 / 窗扇开启清洗安全与天窗构造",
+  "scope": {
+    "building_category": "civil",
+    "check_modes": [
+      "window_opening_maintenance_safety",
+      "skylight_safety_condensation_cleaning",
+      "firewall_window_opening",
+      "highrise_outward_sash_ban_check"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑普通外窗开启形式使用/安全/维修清洗条件（§6.11.6(1)）、天窗防破碎透光材料/冷凝水引泄/多雪地区雪荷载/清洗维修设施（§6.11.8）及防火墙开窗转引（§6.11.6(5)）",
+    "out_of_scope": [
+      "public_corridor_window_2000mm_or_low_sill（公共走道窗底高 >=2.0m 防撞与低窗台防护已由 CIV-WIN-001 覆盖，判 N/A 避免重复）",
+      "industrial_building（工业建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "non_snow_region_skylight_snow_check_not_required（非多雪地区天窗不强制叠加多雪地区积雪专项要求）"
+  ],
+  "measurement": {
+    "unit": "boolean_and_categorical",
+    "window_opening_maintenance_safety": "窗扇开启形式应方便使用、安全且易于维修、清洗（§6.11.6(1)）",
+    "skylight_requirements": "天窗须同时满足防破碎伤人透光材料 + 防/引泄冷凝水措施（多雪地区兼顾积雪）+ 方便开启清洗维修设施（§6.11.8）",
+    "firewall_window_routing": "防火墙开窗须按 GB 50016 / GB 55037 甲级防火窗等专项防火规则核验（§6.11.6(5)）",
+    "cad_model_conversion": "本规则以门窗表开启方式代号、立面分格、安全玻璃材质与天窗节点说明为核查依据，无图纸比例缩放换算。"
+  },
+  "evidence_required": [
+    "building_category",
+    "check_mode",
+    "sash_opening_safe_and_maintainable_if_window_mode",
+    "skylight_shatterproof_glazing_if_skylight",
+    "skylight_condensation_drainage_if_skylight",
+    "skylight_cleaning_access_if_skylight",
+    "is_heavy_snow_region_if_skylight",
+    "skylight_snow_load_considered_if_heavy_snow",
+    "is_fire_rated_fixed_class_a_window_if_firewall"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' 或 check_mode in ['public_corridor_window', 'open_drop_sill'] -> N/A",
+    "step_2_highrise_outward_ban": "若 check_mode == 'highrise_outward_sash_ban_check' -> REVIEW（GB 50352-2019 §6.11.6 原文无“高层/7层以上禁外平开”量化条文，属 pending_source_verification，严禁编造）",
+    "step_3_window_mode": "若 check_mode == 'window_opening_maintenance_safety'：缺失 sash_opening_safe_and_maintainable -> REVIEW；false -> FAIL；true -> PASS",
+    "step_4_skylight": "若 check_mode == 'skylight_safety_condensation_cleaning'：核心布尔字段任一缺失（或多雪地区未填 snow_load_considered）-> REVIEW；任一为 false -> FAIL；全为 true -> PASS",
+    "step_5_firewall_window": "若 check_mode == 'firewall_window_opening'：缺失 is_fire_rated_fixed_class_a_window -> REVIEW；false -> FAIL；true -> REVIEW（须联动防火规范 GB 50016 / 待补 GB 55037-2022 复核）"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁在 GB 50352-2019 §6.11.6 名义下编造“7层及以上禁止外平开窗”或具体窗高禁令（已核 PDF p.42 原图，无此量化条款）",
+      "严禁与 CIV-WIN-001 重复判定公共走道 2.0m 净高或低窗台 0.80m/0.90m"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022 防火窗条款（p.30,32）已核销；高层外开窗防坠量化限制仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§6.4.1",
+          "§6.4.6",
+          "§6.4.7"
+        ],
+        "pdf_pages": [
+          30,
+          32
+        ],
+        "printed_pages": [
+          26,
+          28
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §6.4.6 明确防火墙及 >=3.00h 防火隔墙上的窗须为甲级防火窗，§6.4.7 明确避难区外墙/歌舞娱乐开向走道/其他 >=2.00h 隔墙上的窗须 >=乙级防火窗，且 §6.4.1 要求全部防火窗具自闭与烟密闭性能"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "opening.create",
+      "document.readback"
+    ],
+    "gap_note": "平面门窗对象不含开启清洗安全条件、天窗夹胶防破碎玻璃及冷凝水构造属性，需读取门窗表与节点说明。"
+  },
+  "tests_ref": "tests/boundary/CIV-WIN-002.cases.json"
+}

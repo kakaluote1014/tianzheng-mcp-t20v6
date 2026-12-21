@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 50352-2019@2019#6.8.10",
+  "related_canonical_ids": ["GB 50352-2019@2019#6.8.5"],
+  "source_id": "gb50352_2019",
+  "standard_code": "GB 50352-2019",
+  "version": "2019",
+  "standard_title": "民用建筑设计统一标准",
+  "effective_date": null,
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "chapter": "6",
+  "chapter_title": "建筑物设计",
+  "section": "6.8",
+  "section_title": "楼梯",
+  "clause": "6.8.5、6.8.10（表 6.8.10）",
+  "source_file": {
+    "relative_path": "民用建筑设计统一标准.pdf",
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "size_bytes": 11061821,
+    "total_pdf_pages": 68,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [37, 38],
+    "printed_pages": [30, 31],
+    "page_offset_formula": "printed_page = pdf_page - 7",
+    "cross_page_break": {
+      "table_split": "表6.8.10 始于 PDF p.37（标准页 30），续表位于 PDF p.38（标准页 31）。"
+    }
+  },
+  "verified_clauses": {
+    "6.8.5": "每个梯段的踏步级数不应少于3级，且不应超过18级。",
+    "6.8.10": "楼梯踏步的宽度和高度应符合表6.8.10的规定。"
+  },
+  "verified_table_6_8_10_mm": [
+    {"category": "residential_public", "label": "住宅公共楼梯", "min_tread_mm": 260, "max_riser_mm": 175},
+    {"category": "residential_interior", "label": "住宅套内楼梯", "min_tread_mm": 220, "max_riser_mm": 200},
+    {"category": "primary_school_dormitory", "label": "小学宿舍楼梯", "min_tread_mm": 260, "max_riser_mm": 150},
+    {"category": "other_dormitory", "label": "其他宿舍楼梯", "min_tread_mm": 270, "max_riser_mm": 165},
+    {"category": "elderly_residential", "label": "老年人建筑-住宅建筑楼梯", "min_tread_mm": 300, "max_riser_mm": 150},
+    {"category": "elderly_public", "label": "老年人建筑-公共建筑楼梯", "min_tread_mm": 320, "max_riser_mm": 130},
+    {"category": "nursery_kindergarten", "label": "托儿所、幼儿园楼梯", "min_tread_mm": 260, "max_riser_mm": 130},
+    {"category": "primary_school", "label": "小学校楼梯", "min_tread_mm": 260, "max_riser_mm": 150},
+    {"category": "crowded_public_and_highschool_college", "label": "人员密集且竖向交通繁忙的建筑和大、中学校楼梯", "min_tread_mm": 280, "max_riser_mm": 165},
+    {"category": "other_civil", "label": "其他建筑楼梯", "min_tread_mm": 260, "max_riser_mm": 175},
+    {"category": "supertall_core_stair", "label": "超高层建筑核心筒内楼梯", "min_tread_mm": 250, "max_riser_mm": 180},
+    {"category": "maintenance_service_stair", "label": "检修及内部服务楼梯", "min_tread_mm": 220, "max_riser_mm": 200}
+  ],
+  "table_footnote": "注：螺旋楼梯和扇形踏步离内侧扶手中心0.250m处的踏步宽度不应小于0.220m。",
+  "rule_ids": ["CIV-STAIR-002"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI renders of PDF p.37 and p.38 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50352_index.json + references/civil/tables/table_6_8_10.md",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["12 行表项与附注与原图 100% 逐字一致；明确采用 GB 50352-2019 全部 12 类而非已废止 2005 版 6 类分类"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

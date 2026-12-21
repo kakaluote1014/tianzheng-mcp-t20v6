@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-EXIT-001",
+  "canonical_clause_id": "18J811-1@2018#5.5.2",
+  "description": "安全出口相邻边缘净距 >=5000mm 及公共/住宅建筑安全出口数量与单出口例外测试集",
+  "cases": [
+    {
+      "case_id": "FIRE-EXIT-001-B01",
+      "category": "boundary",
+      "name": "公共建筑 2 个安全出口最近边缘水平净距恰好 5000mm（下限通过）",
+      "input": {
+        "building_category": "civil", "building_subtype": "public_building",
+        "exit_count": 2, "min_adjacent_exit_edge_distance_mm": 5000
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "MULTI_EXIT_SPACING_OK",
+      "rationale": "出口数 >=2 且最近边缘净距 5000 >= 5000mm，PASS。"
+    },
+    {
+      "case_id": "FIRE-EXIT-001-B02",
+      "category": "boundary",
+      "name": "四级耐火 2 层公建每层 200m² 且二层 15 人设 1 部楼梯（恢复表5.5.8第3行例外通过）",
+      "input": {
+        "building_category": "civil", "building_subtype": "public_building",
+        "exit_count": 1, "is_excluded_occupancy": false,
+        "fire_resistance_grade": "grade_4", "floors": 2,
+        "max_floor_area_m2": 200, "upper_floors_occupants": 15
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "PUBLIC_SINGLE_EXIT_TABLE_5_5_8_OK",
+      "rationale": "满足原图 p.119 表 5.5.8 第 3 行（四级、<=2层、<=200m²、二层<=15人），PASS。"
+    },
+    {
+      "case_id": "FIRE-EXIT-001-P01",
+      "category": "positive",
+      "name": "24m 多层住宅每单元每层 600m²、最远户门距安全出口 12m 设 1 个安全出口（通过）",
+      "input": {
+        "building_category": "civil", "building_subtype": "residential",
+        "exit_count": 1, "building_height_mm": 24000,
+        "unit_floor_area_m2": 600, "max_door_to_exit_m": 12
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RES_SINGLE_EXIT_LE_27M_OK",
+      "rationale": "符合 §5.5.25(1)（<=27m、<=650m²、<=15m），PASS。"
+    },
+    {
+      "case_id": "FIRE-EXIT-001-B03",
+      "category": "boundary",
+      "name": "2 个安全出口最近边缘水平净距 4999mm（低 1mm 不通过）",
+      "input": {
+        "building_category": "civil", "building_subtype": "public_building",
+        "exit_count": 2, "min_adjacent_exit_edge_distance_mm": 4999
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "ADJACENT_EXIT_DISTANCE_BELOW_5000",
+      "rationale": "4999mm < 5000mm，违反 §5.5.2，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-EXIT-001-N01",
+      "category": "negative",
+      "name": "60m 超高层住宅单元每层仅设 1 个安全出口（超过 54m 不通过）",
+      "input": {
+        "building_category": "civil", "building_subtype": "residential",
+        "exit_count": 1, "building_height_mm": 60000,
+        "unit_floor_area_m2": 450, "max_door_to_exit_m": 8
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "RES_GT_54M_REQUIRES_MIN_2_EXITS",
+      "rationale": "§5.5.25(3) 规定 >54m 住宅每单元每层安全出口不应少于 2 个，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-EXIT-001-E01",
+      "category": "out_of_scope",
+      "name": "单层丙类仓库安全出口（工业建筑非民建）",
+      "input": { "building_category": "industrial", "building_subtype": "warehouse", "exit_count": 1 },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_CIVIL_BUILDING",
+      "rationale": "工业仓库不适用民建安全出口条款，判 N/A。"
+    },
+    {
+      "case_id": "FIRE-EXIT-001-R01",
+      "category": "missing_evidence",
+      "name": "42m 高层住宅单出口满足面积/距离，但未核查 §5.5.26 通屋面连通及乙级户门（缺证）",
+      "input": {
+        "building_category": "civil", "building_subtype": "residential",
+        "exit_count": 1, "building_height_mm": 42000,
+        "unit_floor_area_m2": 500, "max_door_to_exit_m": 9,
+        "satisfies_5_5_26_roof_and_fm_yi": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_5_5_26_COMPLIANCE_EVIDENCE",
+      "rationale": "27m<H<=54m 住宅单出口须同时满足 §5.5.26 屋面连通与乙级户门，缺证返 REVIEW。"
+    }
+  ]
+}

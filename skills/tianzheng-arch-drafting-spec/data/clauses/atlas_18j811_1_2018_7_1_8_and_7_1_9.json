@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "18J811-1@2018#7.1.8",
+  "related_canonical_ids": [
+    "18J811-1@2018#7.1.9"
+  ],
+  "source_id": "atlas_18j811_1",
+  "standard_code": "18J811-1",
+  "underlying_standard_code": "GB 50016-2014(2018)",
+  "version": "2018",
+  "standard_title": "《建筑设计防火规范》图示（按 GB 50016-2014(2018年版)编制）",
+  "effective_date": null,
+  "mandatory_in_2018_original": true,
+  "bold_items_in_2018_original": ["7.1.8(1)", "7.1.8(2)", "7.1.8(3)"],
+  "chapter": "7",
+  "chapter_title": "灭火救援设施",
+  "section": "7.1",
+  "section_title": "消防车道",
+  "clause": "7.1.8、7.1.9",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/18J811-1 《建筑设计防火规范》图示.pdf",
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "size_bytes": 98423847,
+    "total_pdf_pages": 276,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [203, 204],
+    "atlas_pages": ["7-6", "7-7"],
+    "page_offset_formula": "section_numbered",
+    "cross_page_break": "§7.1.8 在 PDF p.203（7-6）；§7.1.9 在 PDF p.204（7-7）"
+  },
+  "verified_clauses": {
+    "7.1.8": "消防车道应符合下列要求：【图示】\n1 车道的净宽度和净空高度均不应小于4.0m；（2018黑体强条）\n2 转弯半径应满足消防车转弯的要求；（2018黑体强条）\n3 消防车道与建筑之间不应设置妨碍消防车操作的树木、架空管线等障碍物；（2018黑体强条）\n4 消防车道靠建筑外墙一侧的边缘距离建筑外墙不宜小于5m；\n5 消防车道的坡度不宜大于8%。",
+    "7.1.9": "环形消防车道至少应有两处与其他车道连通【图示1】。尽头式消防车道应设置回车道或回车场，回车场的面积不应小于12m×12m；对于高层建筑，不宜小于15m×15m；供重型消防车使用时，不宜小于18m×18m【图示2】。\n消防车道的路面、救援操作场地、消防车道和救援操作场地下面的管道和暗沟等，应能承受重型消防车的压力。\n消防车道可利用城乡、厂区道路等，但该道路应满足消防车通行、转弯和停靠的要求。"
+  },
+  "diagram_reference_tables": {
+    "turning_radius_reference_m": {
+      "普通消防车": 9,
+      "登高车": 12,
+      "特种车": "16~20"
+    }
+  },
+  "rule_ids": ["FIRE-LANE-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 180 DPI L/R split render of PDF p.203-204 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50016_18j811_index.json",
+      "semantic_or_numeric_diff_count": 2,
+      "formatting_diffs": [
+        "旧索引将 7.1.8 引导句误作'应符合下列规定'（原图为'应符合下列要求：【图示】'），并把独立参考表'消防车道转弯半径参考'硬塞进第2款正文中（且原表写'特种车'而非'特种消防车'）；",
+        "旧索引将 p.203 遗漏 7.1.7 且把 7.1.9 消防车满载重量附表错归入 7.1.10 并出现车号 OCR 错字。"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55037-2022"]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "ACC-TOILET-001",
+  "title": "无障碍卫生间/厕位门净宽、内部 Φ1.50m 回转空间、开门方式与坐便器安全抓杆底线（GB 55019-2021 §3.1 & §3.2 全文强制）",
+  "canonical_clause_id": "GB 55019-2021@2021#3.2.2",
+  "canonical_clause_ids": [
+    "GB 55019-2021@2021#2.5.4(1)",
+    "GB 55019-2021@2021#3.1.3",
+    "GB 55019-2021@2021#3.1.7(2)",
+    "GB 55019-2021@2021#3.1.8",
+    "GB 55019-2021@2021#3.2.1",
+    "GB 55019-2021@2021#3.2.2",
+    "GB 55019-2021@2021#3.2.3"
+  ],
+  "clause_card_ref": "data/clauses/gb55019_2021_3_1_7_8_and_3_2.json",
+  "source": {
+    "source_id": "gb55019_2021",
+    "doc_code": "GB 55019-2021",
+    "version": "2021",
+    "clause": "§2.5.4(1)、§3.1.2–3.1.4、§3.1.7–3.1.8、§3.2.1–3.2.4",
+    "pdf_pages": [7, 12, 13, 14, 15],
+    "printed_pages": [4, 9, 10, 11, 12],
+    "sha256": "ee78b16e1dec13b83f2361fb4a1bd6a07eb6320b6f82d9082fdbcb9f8c7416bb",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "无障碍服务设施 / 无障碍卫生间与厕位 / 门净宽、回转空间与抓杆",
+  "scope": {
+    "is_accessible_toilet_or_stall": true,
+    "facility_types": ["independent_accessible_toilet", "accessible_stall"]
+  },
+  "scope_notes": {
+    "applies_to": "公共建筑及无障碍设施内的独立无障碍厕所（面积 >=4.00m²、内部 Φ1.50m 回转空间、仅限水平滑动门或外开平开门）与公共卫生间内无障碍厕位（尺寸 >=1800×1500mm；若内开门则开后仍留 Φ1.50m 回转+门外紧急开启门闩）；统一要求新建门净宽 >=900mm（改造 >=800mm）、门紧急情况下可从外打开、坐便器两侧安全抓杆（Ø30~40mm、距墙 >=40mm、轮椅侧 90° 旋转杆+另侧 L 形杆长 >=700mm、高上沿 250~350mm）与坐/跌倒均可用救助呼叫装置",
+    "out_of_scope": [
+      "ordinary_non_accessible_toilet_stall（普通非无障碍公厕隔间归口 CIV-DOOR-002，普通住宅卫生间门宽归口 RES-DOOR-001，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "accessible_stall_inward_door_conditional（§3.2.2(2)：无障碍厕位允许内开门，但仅限开启后内部仍留 >=Φ1.50m 回转空间且设门外紧急开启门闩；独立无障碍厕所 §3.2.3(3) 严禁内开门）"
+  ],
+  "measurement": {
+    "unit": "mm_and_m2",
+    "door_min_clear_width_mm": {"new_or_expand": 900, "retrofit": 800},
+    "turning_circle_min_diameter_mm": 1500,
+    "accessible_stall_min_dims_mm": [1800, 1500],
+    "independent_toilet_min_area_m2": 4.0,
+    "grab_bar_diameter_range_mm": [30, 40],
+    "grab_bar_min_wall_clearance_mm": 40,
+    "grab_bar_height_above_rim_range_mm": [250, 350],
+    "grab_bar_min_horizontal_length_mm": 700,
+    "l_bar_vertical_top_height_range_mm": [1400, 1600],
+    "cad_model_conversion": "厕位净尺寸、Φ1500mm 回转圆与门开启后净宽在 1:50/1:20 卫生间放大详图及 CAD 1:1 模型空间按 mm 实测。"
+  },
+  "evidence_required": [
+    "is_accessible_toilet_or_stall",
+    "facility_type",
+    "project_type",
+    "door_clear_width_mm",
+    "door_open_type",
+    "door_emergency_openable_from_outside",
+    "turning_circle_diameter_mm",
+    "area_m2_if_independent",
+    "stall_length_mm_and_width_mm_if_stall",
+    "grab_bars_both_sides_compliant",
+    "grab_bar_diameter_mm",
+    "grab_bar_wall_clearance_mm",
+    "has_emergency_call_reachable_seated_and_floor"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 is_accessible_toilet_or_stall != true -> N/A",
+    "step_2_evidence": "若核心字段（facility_type / project_type / door_clear_width_mm / door_open_type / door_emergency_openable_from_outside / turning_circle_diameter_mm / grab_bars_both_sides_compliant / grab_bar_diameter_mm / grab_bar_wall_clearance_mm / has_emergency_call_reachable_seated_and_floor）任一缺失，或独立厕所缺 area_m2，或厕位缺长宽 -> REVIEW",
+    "step_3_door_and_space": "min_w = 900 if project_type != 'retrofit' else 800；door_clear_width_mm < min_w 或 door_emergency_openable_from_outside != true 或 turning_circle_diameter_mm < 1500 -> FAIL；独立无障碍厕所：area_m2 < 4.0 或 door_open_type not in ['outward_hinged', 'horizontal_sliding'] -> FAIL；无障碍厕位：min(l,w) < 1500 或 max(l,w) < 1800 -> FAIL",
+    "step_4_grab_bars_and_call": "grab_bars_both_sides_compliant != true 或 not (30 <= grab_bar_diameter_mm <= 40) 或 grab_bar_wall_clearance_mm < 40 或 has_emergency_call_reachable_seated_and_floor != true -> FAIL；全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁在独立无障碍厕所使用向内开启平开门（§3.2.3(3) 仅许水平滑动门或外开平开门）",
+      "严禁沿用已废止的 GB 50763 800mm 新建门宽（GB 55019 §2.5.4(1) 已升级新建无障碍门通行净宽至 >=900mm）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_mandatory_national_code",
+    "missing_local_sources": [],
+    "note": "GB 55019-2021 §3.1.7–3.1.8 & §3.2.1–3.2.4 现行全文强制，原图 p.7、p.12–15 已逐字核验；直接填补 CIV-DOOR-002 无障碍厕浴缺口。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["opening.create", "wall.create", "document.readback"],
+    "gap_note": "平面可核查 4.0m² 面积、1800×1500 厕位、Φ1500 回转圆及外开门方向，但抓杆 Ø30~40mm、上沿 250~350mm 与跌倒可达呼叫按钮需卫生间放大详图。"
+  },
+  "tests_ref": "tests/boundary/ACC-TOILET-001.cases.json"
+}

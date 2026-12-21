@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-GEN-003",
+  "title": "现行防火通规消防车道、登高操作场地、消防救援口与消防电梯核心强制要求（GB 55037-2022 §2.2 & §3.4 全文强制）",
+  "canonical_clause_id": "GB 55037-2022@2022#2.2.3",
+  "canonical_clause_ids": [
+    "GB 55037-2022@2022#2.2.3",
+    "GB 55037-2022@2022#2.2.6",
+    "GB 55037-2022@2022#2.2.8",
+    "GB 55037-2022@2022#2.2.9",
+    "GB 55037-2022@2022#2.2.10",
+    "GB 55037-2022@2022#3.4.3",
+    "GB 55037-2022@2022#3.4.5",
+    "GB 55037-2022@2022#3.4.7"
+  ],
+  "clause_card_ref": "data/clauses/gb55037_2022_2_2_and_3_4_rescue_lane_elev.json",
+  "source": {
+    "source_id": "gb55037_2022",
+    "doc_code": "GB 55037-2022",
+    "version": "2022",
+    "clause": "§2.2.2–2.2.3、§2.2.6、§2.2.8–2.2.10、§3.4.2–3.4.7",
+    "pdf_pages": [8, 9, 10, 11, 14, 15],
+    "printed_pages": [4, 5, 6, 7, 10, 11],
+    "sha256": "60c0eff56e58994803df5661e122c5ce11c1e4dfd9057225d1f3bb8c5ef142ec",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑防火通用规范 / 消防车道、救援场地与消防电梯",
+  "scope": {
+    "check_modes": [
+      "fire_lane_and_pad_general",
+      "fire_rescue_opening_2_2_3",
+      "fire_elevator_2_2_6_to_10"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "现行 GB 55037-2022 灭火救援全链条强条：1）消防车道坡度 <=10%、尽头式 >40m 设回车场、无障碍物及架空高压线，高层登高操作场地裙房进深 <=4.0m 且无高压线；2）消防救援口（含住宅、有外窗 3 层起每层、无外窗每层、每分区 >=2 个、>=1.0×1.0m 或利用门净宽 >=0.8m、安全玻璃、室内外永久标志）；3）消防电梯（含 >32m 丙类厂房/封闭半封闭汽车库、井道机房 >=2.00h 无开口隔墙、排水 >=2m³ & >=10L/s、载重 >=800kg、防水 >=IPX5、A 级装修、首层标识+按钮+视频监控终端）",
+    "out_of_scope": [
+      "class_a_factory_or_special_exempt_rescue_opening（§2.2.3 豁免甲类厂房与有特殊要求的建筑设消防救援口，判 N/A）",
+      "utility_tunnel_or_unmanned_mech_garage_fire_elev（§2.2.6 豁免城市综合管廊、交通隧道及室内无车道且无人员停留的机械式汽车库设消防电梯，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "rescue_opening_door_width_0_8m（§2.2.3(3)：利用门作消防救援口时，净宽放宽至 >=0.8m）",
+    "dead_end_fire_lane_le_40m_no_turnaround（§3.4.5(6)：长度 <=40m 的尽头式消防车道不强制设回车场）",
+    "freight_fire_elevator_shutter_exception（§2.2.8(3)：兼作消防电梯的货梯前室无法设防火门的开口允许采用防火卷帘分隔）"
+  ],
+  "measurement": {
+    "unit": "m_pct_kg_m3_Ls",
+    "fire_lane_max_slope_pct": 10.0,
+    "dead_end_turnaround_trigger_length_m": 40.0,
+    "ladder_pad_max_podium_depth_m": 4.0,
+    "rescue_opening_min_window_m": [1.0, 1.0],
+    "rescue_opening_min_door_width_m": 0.8,
+    "rescue_opening_min_per_zone": 2,
+    "fire_elev_shaft_wall_min_h": 2.0,
+    "fire_elev_shaft_wall_max_openings": 0,
+    "fire_elev_min_sump_m3": 2.0,
+    "fire_elev_min_pump_Ls": 10.0,
+    "fire_elev_min_load_kg": 800,
+    "fire_elev_min_waterproof_ip": "IPX5",
+    "cad_model_conversion": "总图车道长度/坡度/裙房进深按 m/% 计量；救援口净尺寸、前室短边（>=2400mm）与面积（>=6.0m²）在建筑图按 mm / m² 核验。"
+  },
+  "evidence_required": [
+    "check_mode",
+    "lane_slope_pct_and_dead_end_len_m_and_turnaround_and_podium_and_hv_line_if_lane_pad",
+    "is_exempt_class_a_and_floor_and_has_ext_windows_and_count_clear_size_glass_sign_if_rescue",
+    "is_exempt_and_shaft_wall_openings_and_sump_pump_load_ipx5_a_grade_cctv_if_elev"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 rescue 模式且 is_exempt_class_a_or_special==true -> N/A；若 elev 模式且 is_exempt_tunnel_or_unmanned_garage==true -> N/A；若 rescue 模式且 has_ext_windows==true 且 floor_number < 3 -> N/A",
+    "step_2_lane_pad": "lane_slope_pct > 10.0 或 (is_dead_end and dead_end_length_m > 40.0 and not has_turnaround) 或 podium_depth_m > 4.0 或 has_obstacles_or_hv_lines == true -> FAIL；缺核心字段返 REVIEW；全满足返 PASS",
+    "step_3_rescue": "count_per_zone < 2 或 clear_height_m < 1.0 或 clear_width_m < (0.8 if uses_door else 1.0) 或 not uses_safety_glass_if_window 或 not has_permanent_indoor_outdoor_sign -> FAIL；缺字段返 REVIEW；全满足返 PASS",
+    "step_4_elev": "shaft_wall_rating_h < 2.0 或 shaft_wall_opening_count > 0 或 sump_m3 < 2.0 或 pump_Ls < 10.0 或 rated_load_kg < 800 或 waterproof_ipx5_ok != true 或 interior_grade_a != true 或 has_first_floor_sign_switch_and_cab_intercom_cctv != true -> FAIL；缺字段返 REVIEW；全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁沿用旧 GB 50016 §7.3.6 在消防电梯井/机房 2.00h 隔墙上开甲级防火门（GB 55037 §2.2.9 已收紧为无开口防火隔墙）",
+      "严禁遗漏 GB 55037 §2.2.10(3)(6) 新增的 IPX5 防水等级与轿厢视频监控终端，以及 §2.2.3(5) 室内外双向永久性标志"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_mandatory_national_code",
+    "missing_local_sources": [],
+    "note": "GB 55037-2022 §2.2 & §3.4 现行全文强制，原图 p.8–11、14–15 已逐字核验。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["opening.create", "wall.create", "document.readback"],
+    "gap_note": "总图车道/高压线、3层起救援口安全玻璃与双面永久标志、井道无开口隔墙与 IPX5/视频监控须建筑+总图+机电联合审查。"
+  },
+  "tests_ref": "tests/boundary/FIRE-GEN-003.cases.json"
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 55038-2025@2025#6.3.3",
+  "source_id": "gb55038_2025",
+  "standard_code": "GB 55038-2025",
+  "version": "2025",
+  "standard_title": "住宅项目规范",
+  "effective_date": "2025-05-01",
+  "mandatory": true,
+  "chapter": "6",
+  "chapter_title": "室内环境",
+  "section": "6.3",
+  "section_title": "热环境",
+  "clause": "6.3.3",
+  "source_file": {
+    "relative_path": "住宅项目规范.pdf",
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "size_bytes": 3724937,
+    "total_pdf_pages": 26,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [20, 21],
+    "printed_pages": [17, 18],
+    "page_offset_formula": "printed_page = pdf_page - 3",
+    "cross_page_break": {
+      "occurs_in_subclause": "2",
+      "pdf_p20_printed_p17_end": "2 厨房的自然通风开口面积不应小于该房间地面面积的",
+      "pdf_p21_printed_p18_start": "10%，且不应小于0.60m²；当厨房外设置阳台时，阳台的自然通风开口面积不应小于厨房和阳台地面面积总和的10%，且不应小于0.60m²。"
+    }
+  },
+  "lead_in": "每套住宅的自然通风开口面积不应小于地面面积的5%。卧室、起居室、厨房应能自然通风，并应符合下列规定：",
+  "subclauses": [
+    {
+      "subclause": "1",
+      "canonical_id": "GB 55038-2025@2025#6.3.3(1)",
+      "pdf_pages": [20],
+      "printed_pages": [17],
+      "text": "卧室、起居室的直接自然通风开口面积不应小于该房间地面面积的5%；当房间外设置阳台时，阳台的自然通风开口面积不应小于房间和阳台地面面积总和的5%。",
+      "rule_ids": ["RES-SPACE-007"]
+    },
+    {
+      "subclause": "2",
+      "canonical_id": "GB 55038-2025@2025#6.3.3(2)",
+      "pdf_pages": [20, 21],
+      "printed_pages": [17, 18],
+      "text": "厨房的自然通风开口面积不应小于该房间地面面积的10%，且不应小于0.60m²；当厨房外设置阳台时，阳台的自然通风开口面积不应小于厨房和阳台地面面积总和的10%，且不应小于0.60m²。",
+      "rule_ids": ["RES-SPACE-007"]
+    }
+  ],
+  "full_text_verbatim": "每套住宅的自然通风开口面积不应小于地面面积的5%。卧室、起居室、厨房应能自然通风，并应符合下列规定：\n1 卧室、起居室的直接自然通风开口面积不应小于该房间地面面积的5%；当房间外设置阳台时，阳台的自然通风开口面积不应小于房间和阳台地面面积总和的5%。\n2 厨房的自然通风开口面积不应小于该房间地面面积的10%，且不应小于0.60m²；当厨房外设置阳台时，阳台的自然通风开口面积不应小于厨房和阳台地面面积总和的10%，且不应小于0.60m²。",
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 300 DPI renders of PDF p.20 and p.21 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb55038_residential_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": [
+        "旧索引第2款保留了跨页原始换行符（地面面积的\\n10%），且在 0.60 m² 前后加了多余空格；0 语义/数值差异"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

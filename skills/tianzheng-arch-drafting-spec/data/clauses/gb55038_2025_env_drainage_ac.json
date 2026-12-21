@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 55038-2025@2025#4.2.12",
+  "related_canonical_ids": [
+    "GB 55038-2025@2025#6.1.4",
+    "GB 55038-2025@2025#7.1.5",
+    "GB 55038-2025@2025#7.1.6"
+  ],
+  "source_id": "gb55038_2025",
+  "standard_code": "GB 55038-2025",
+  "version": "2025",
+  "standard_title": "住宅项目规范",
+  "effective_date": "2025-05-01",
+  "mandatory": true,
+  "chapter": "4、6、7",
+  "chapter_title": "公共空间 / 声环境 / 给水排水",
+  "clause": "4.2.12、6.1.4、7.1.5、7.1.6",
+  "source_file": {
+    "relative_path": "住宅项目规范.pdf",
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "size_bytes": 3724937,
+    "total_pdf_pages": 26,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [16, 17, 20, 22],
+    "printed_pages": [13, 14, 17, 19],
+    "page_offset_formula": "printed_page = pdf_page - 3",
+    "cross_page_break": {
+      "occurs_in": "4.2.12(2)",
+      "pdf_p16_end_fragment": "...不应设置在建筑天井等通",
+      "pdf_p17_start_fragment": "风不良的位置，且不应对室外人员和相邻窗口造成不利影响。"
+    }
+  },
+  "verified_clauses": {
+    "4.2.12": "当住宅建筑采用分体式空调时，室外机位置和安装应符合下列规定：\n1 应设置方便室外机安装和维护操作的可上人专用平台板或预留空间，专用平台板与主体建筑结构的连接应进行结构设计，且设计工作年限与主体结构相同。\n2 室外机位置应保障通风通畅，不应设置在建筑天井等通风不良的位置，且不应对室外人员和相邻窗口造成不利影响。当室外机位设置围护的格栅或墙体时，不应妨碍空调有效散热。\n3 室外机应采用坐式安装方式，且室外机底座应与专用平台板（架）连接牢固，并应采取防止坠落的措施。",
+    "6.1.4": "与卧室相邻的卫生间内，排水立管不应贴邻与卧室共用的墙体，且应采取隔声包覆处理措施。上层卫生间排水时，在卧室内测得的排水噪声等效声级不应大于33dB。",
+    "7.1.5": "厨房和卫生间的排水立管应分别设置。",
+    "7.1.6": "排水管道不应穿越卧室。"
+  },
+  "rule_ids": ["RES-ENV-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI renders of PDF p.16, 17, 20, 22 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb55038_residential_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["全部 4 条与旧索引 100% 逐字一致"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

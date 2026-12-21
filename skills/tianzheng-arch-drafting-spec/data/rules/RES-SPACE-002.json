@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-SPACE-002",
+  "title": "新建住宅卧室/起居室（含坡屋顶）及厨卫室内净高",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.2(2)",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#4.1.2(2)",
+    "GB 55038-2025@2025#4.1.2(3)",
+    "GB 55038-2025@2025#4.1.2(4)"
+  ],
+  "clause_card_ref": "data/clauses/gb55038_2025_4_1_2.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.1.2 第2款、第3款、第4款",
+    "pdf_pages": [12],
+    "printed_pages": [9],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 套内空间 / 室内净高",
+  "scope": {
+    "building": "residential",
+    "project_type": "new_build",
+    "room_types": ["bedroom", "living_room", "kitchen", "bathroom"]
+  },
+  "scope_notes": {
+    "applies_to": "新建住宅卧室、起居室（常规平顶及坡屋顶内空间）及厨房、卫生间室内净高",
+    "out_of_scope": [
+      "existing_renovation（既有住宅改造，判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）",
+      "storage_or_other_room（贮藏室等未在本条列名的套内辅助房间，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "pitched_roof_bedroom_or_living_room（第3款：利用坡屋顶内空间作卧室/起居室时，改按净高 >= 2200mm 的使用面积 >= 室内使用面积 1/2 核验，替代第2款常规平顶 2600mm 主体净高）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "metrics": {
+      "bedroom_living_flat": "主体净高 >= 2600mm，局部最低净高 >= 2200mm，且净高 < 2600mm 区域面积占比 <= 1/3",
+      "bedroom_living_pitched_roof": "净高 >= 2200mm 的使用面积占比 >= 1/2",
+      "kitchen_bathroom": "室内净高 >= 2200mm"
+    },
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（2.60m = 2600mm，2.20m = 2200mm）。"
+  },
+  "thresholds": {
+    "bedroom_living_main_min_mm": 2600,
+    "bedroom_living_local_min_mm": 2200,
+    "bedroom_living_low_area_ratio_max": 0.3333333333,
+    "pitched_roof_ge_2200_area_ratio_min": 0.5,
+    "kitchen_bathroom_min_mm": 2200
+  },
+  "evidence_required": [
+    "project_type",
+    "room_type",
+    "is_pitched_roof_space_if_bedroom_or_living",
+    "clear_height_mm",
+    "local_min_clear_height_mm_if_flat_bedroom_or_living",
+    "below_2600_area_ratio_if_flat_bedroom_or_living",
+    "ge_2200_area_ratio_if_pitched_roof"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 room_type 不在 [bedroom, living_room, kitchen, bathroom] -> N/A；若 project_type 缺失 -> REVIEW；若 project_type != 'new_build' -> N/A",
+    "step_2_kitchen_bathroom": "若 room_type 在 [kitchen, bathroom]：缺失 clear_height_mm -> REVIEW；clear_height_mm >= 2200 -> PASS，否则 FAIL",
+    "step_3_pitched_roof": "若 room_type 在 [bedroom, living_room] 且 is_pitched_roof_space 缺失 -> REVIEW；若为 true：缺失 ge_2200_area_ratio -> REVIEW；ge_2200_area_ratio >= 0.5 -> PASS，否则 FAIL",
+    "step_4_flat_bedroom_living": "若 is_pitched_roof_space == false：缺失 clear_height_mm / local_min_clear_height_mm / below_2600_area_ratio 任一 -> REVIEW；若 clear_height_mm < 2600 或 local_min_clear_height_mm < 2200 或 below_2600_area_ratio > 1/3 -> FAIL；否则 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁沿用旧规范 GB 50352-2019 §6.3.3 室内最低净高 2.00m 或旧住宅 2.40m 卧起净高",
+      "严禁用结构层高减去板厚直接推定净高（忽略吊顶、设备管线与地面饰面层厚度会导致误判）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 55038-2025 为现行全文强制住宅项目规范；与 GB 55031-2022 室内净高通用条款的交叉核销保持 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["space.create"],
+    "gap_note": "平面空间对象仅含面积不含吊顶/梁底净高与局部降顶面积占比，须由剖面与装修表吊顶净高联合提供证据。"
+  },
+  "tests_ref": "tests/boundary/RES-SPACE-002.cases.json"
+}

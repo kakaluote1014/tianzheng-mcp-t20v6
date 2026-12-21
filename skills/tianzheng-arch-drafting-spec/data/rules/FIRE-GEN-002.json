@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-GEN-002",
+  "title": "现行防火通规疏散楼梯间、前室、地上地下无开口分隔及避难层核心强制要求（GB 55037-2022 §7.1.8–7.1.16, §7.3.2, §7.4.4–7.4.8）",
+  "canonical_clause_id": "GB 55037-2022@2022#7.1.8",
+  "canonical_clause_ids": [
+    "GB 55037-2022@2022#7.1.8",
+    "GB 55037-2022@2022#7.1.10",
+    "GB 55037-2022@2022#7.1.13",
+    "GB 55037-2022@2022#7.1.14",
+    "GB 55037-2022@2022#7.1.15",
+    "GB 55037-2022@2022#7.3.2"
+  ],
+  "clause_card_ref": "data/clauses/gb55037_2022_7_1_8_16_and_7_3_7_4_stairs_refuge.json",
+  "source": {
+    "source_id": "gb55037_2022",
+    "doc_code": "GB 55037-2022",
+    "version": "2022",
+    "clause": "§7.1.8–7.1.10、§7.1.13–7.1.16、§7.3.2、§7.4.4–7.4.5、§7.4.8",
+    "pdf_pages": [38, 39, 40, 41, 43, 45, 46],
+    "printed_pages": [34, 35, 36, 37, 39, 41, 42],
+    "sha256": "60c0eff56e58994803df5661e122c5ce11c1e4dfd9057225d1f3bb8c5ef142ec",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑防火通用规范 / 疏散楼梯间、前室与避难层",
+  "scope": {
+    "check_modes": [
+      "stairwell_and_anteroom",
+      "underground_stair_separation",
+      "refuge_floor_gt_100m"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "现行 GB 55037-2022 三大核心疏散构架强条：1）防烟/封闭楼梯间及前室使用面积（公建/人防地下 6.0/10.0m²、住宅 4.5/6.0m²）、禁卷帘、前室内非消防电梯防火性能不低于消防电梯、住宅 <=33m 户门耐火完整性 >=1.00h；2）地下与地上疏散楼梯间直通室外层须 >=2.00h 无开口防火隔墙分隔，且埋深 >10m 或 >=3 层用防烟楼梯间；3）>100m 工业与民用建筑避难层（首层 <=50m、设备管井经防火隔间+甲级门、可开启外窗、至少一边投影位于登高操作场地内）",
+    "out_of_scope": [
+      "residential_in_unit_basement_stair（§7.1.10 明文豁免住宅套内自用楼梯，判 N/A）",
+      "building_height_le_100m_refuge_floor（建筑高度 <=100m 不触发 §7.1.14 避难层设置，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "residential_anteroom_pipe_shaft_door_allowed（§7.1.8(5)：明确允许住宅疏散楼梯间前室/合用前室内开设管道井检查门，且按 §6.4.4(3) 须 >=乙级防火门）"
+  ],
+  "measurement": {
+    "unit": "m_m2_h",
+    "anteroom_min_area_m2": {
+      "public_or_underground_standalone": 6.0,
+      "public_or_underground_shared_with_fire_elev": 10.0,
+      "residential_standalone": 4.5,
+      "residential_shared_with_fire_elev": 6.0
+    },
+    "underground_stair_wall_min_fire_rating_h": 2.0,
+    "underground_stair_wall_max_openings": 0,
+    "refuge_floor_trigger_height_gt_m": 100.0,
+    "first_refuge_floor_max_height_m": 50.0,
+    "cad_model_conversion": "前室使用面积由 CAD 1:1 净轮廓 mm²/1e6 计算 m²；首避难层高度按避难层楼面至消防车登高操作场地地面垂直标高差计量（m）。"
+  },
+  "evidence_required": [
+    "check_mode",
+    "building_category",
+    "anteroom_type_and_area_m2_and_uses_shutter_and_non_fire_elev_compliant_if_anteroom",
+    "is_in_unit_stair_and_underground_floors_depth_and_wall_rating_openings_if_underground",
+    "building_height_m_and_first_refuge_height_m_and_vestibule_window_pad_align_if_refuge"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 underground 模式且 is_in_unit_stair==true -> N/A；若 refuge 模式且 building_height_m <= 100.0 -> N/A",
+    "step_2_anteroom": "校验前室使用面积（公/地 6.0/10.0、住 4.5/6.0）、uses_fire_shutter==false、若前室内有非消防电梯须 non_fire_elev_matches_fire_elev_perf==true；缺字段返 REVIEW，违背返 FAIL",
+    "step_3_underground": "若 depth >10m 或 floors >=3 须 smokeproof_stairwell；直通室外层分隔墙须 rating >=2.00h 且 opening_count == 0（废止旧规乙级门！）；缺字段返 REVIEW，违背返 FAIL",
+    "step_4_refuge": "H >100m 须 has_refuge_floor==true、first_refuge_height_m <= 50.0、equipment_separated_via_fire_vestibule_class_a==true、has_operable_windows_and_extinguishers_and_lit_signs==true、has_one_side_aligned_with_ladder_pad==true；缺字段返 REVIEW，违背返 FAIL；全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁沿用旧 GB 50016 §6.4.4(3) 在地上与地下楼梯间首层 2.00h 隔墙上开乙级防火门（GB 55037 §7.1.10(3) 已强制改为无开口防火隔墙）",
+      "严禁在避难层将设备间/管道井直接向避难区开门（GB 55037 §7.1.15(2) 强制增设防火隔间+甲级防火门）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_mandatory_national_code",
+    "missing_local_sources": [],
+    "note": "GB 55037-2022 §7.1.8–7.1.16、§7.3.2、§7.4.4–7.4.8 现行全文强制，原图 p.38–41、43、45–46 已逐字核验。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["wall.create", "stair.rect_create", "document.readback"],
+    "gap_note": "可核查前室使用面积与地上地下分隔墙开口数，但非消防电梯防火性能、避难层防火隔间及登高操作场地投影对齐须跨图纸综合审查。"
+  },
+  "tests_ref": "tests/boundary/FIRE-GEN-002.cases.json"
+}

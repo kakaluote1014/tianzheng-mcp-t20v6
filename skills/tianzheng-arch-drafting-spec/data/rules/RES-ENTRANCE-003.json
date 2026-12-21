@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-ENTRANCE-003",
+  "title": "住宅公共出入口平台净深度（除平坡出入口外）",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.7(3)",
+  "clause_card_ref": "data/clauses/gb55038_2025_4_2_7.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.2.7 第3款",
+    "pdf_pages": [
+      15,
+      16
+    ],
+    "printed_pages": [
+      12,
+      13
+    ],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 公共空间 / 公共出入口平台",
+  "scope": {
+    "building": "residential",
+    "entrance": "public"
+  },
+  "scope_notes": {
+    "applies_to": "住宅建筑公共出入口平台（含单元主出入口、次公共出入口等有平台边缘高差的公共出入口）",
+    "out_of_scope": [
+      "residential_unit_entry_door（普通住宅套内户门，不适用本款，应判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，超出 GB 55038-2025 适用范围，须另查 GB 55031-2022 等，当前缺原件标 pending_source_verification）"
+    ]
+  },
+  "exceptions": [
+    "level_slope_entrance"
+  ],
+  "exception_handling": {
+    "level_slope_entrance": {
+      "label": "平坡出入口",
+      "verdict": "N/A",
+      "basis": "GB 55038-2025@2025#4.2.7(3) 原文显式前置例外“除平坡出入口外”"
+    }
+  },
+  "measurement": {
+    "from": "door_swing_farthest_point",
+    "to": "platform_edge",
+    "unit": "mm",
+    "definition": "自外门门扇开启轨迹中伸向平台边缘一侧的最远点，沿平台进深方向量至平台临空/踏步起始边缘的水平净距离。",
+    "source_value_raw": "1.50m",
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（1.50m = 1500mm），严禁乘比例分母 S。"
+  },
+  "operator": ">=",
+  "threshold": 1500,
+  "evidence_required": [
+    "entrance_type",
+    "door_swing_geometry",
+    "platform_geometry"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 entrance != 'public' -> N/A",
+    "step_2_exception": "若 entrance_type == 'level_slope_entrance' -> N/A；若 entrance_type 缺失/未知 -> REVIEW",
+    "step_3_evidence": "若 door_swing_geometry 缺失（含门扇开启方向/开启半径未知）或 platform_geometry 缺失（含平台边缘不可识别） -> REVIEW",
+    "step_4_threshold": "实测净深 net_depth_mm >= 1500 -> PASS；否则 net_depth_mm < 1500 -> FAIL"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁使用“门洞口宽 + 几何余量”机械替代真实门扇开启最远点至平台边缘的几何净深（双扇门/子母门/内开门/门框偏心均会导致最远点与洞口宽不一致）",
+      "严禁将 D-V2 最小组合图实测的平台余量 +180mm（platform_margin_mm=+180.0、encroaches_step=False）直接判为符合本条住宅公共出入口净深强条：+180mm 仅表明门弧未侵占台阶踏步的软件几何余量，远小于 1500mm 规范净深",
+      "严禁将天正 T20 TStep 内置平台默认锁定值 1200mm 或 stair.rect_create 宽度上限 1230mm 写入建筑规范阈值，二者均属软件能力边界而非规范指标"
+    ],
+    "legacy_skill_drift_register": {
+      "target_file": "SKILL.md",
+      "target_section": "四、高频制图反模式 · 规律 11（第 93 行）",
+      "action_taken": "corrected_in_skill_md_20261214",
+      "deviations_identified": [
+        "适用范围泛化：规律 11 写成“凡配外开疏散/入户门”，将住宅公共出入口强条越权泛化至套内户门（入户门）及一般疏散门",
+        "遗漏例外条件：未写明原文前置例外“除平坡出入口外”",
+        "公式简化失真：写成“≥ 门宽 + 1500 mm”，未区分单扇/双扇门扇开启最远点几何与内/外开关系，容易诱导用洞口宽代算",
+        "软件算式偏差：前半句写“总挑出深度 - (StepNum × StepWidth)”，而 D-V2 真机实证 TStep 为固定 1200mm 内置平台 + (StepNum - 1) × StepWidth 放脚（3 级踏步 2 踏面 600mm），建议修订时将软件几何行为与规范强条彻底解耦"
+      ]
+    }
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55019-2021（p.6-7）与 GB 55037-2022（p.38）已核销，完全吻合；仍收敛待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§2.4.1",
+          "§2.4.2",
+          "§2.5.7"
+        ],
+        "pdf_pages": [
+          6,
+          7
+        ],
+        "printed_pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§7.1.7"
+        ],
+        "pdf_pages": [
+          38
+        ],
+        "printed_pages": [
+          34
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55019-2021 §2.4.2 与 GB 55038-2025 §4.2.7(3) 完全一致：除平坡出入口（坡度 <=1:20，§2.4.1）外，门完全开启状态下平台净深度不应小于 1.50m，且上方应设雨篷；§2.5.7 连续多道门净间距亦 >=1.50m"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "opening.create",
+      "opening.mirror",
+      "step.create",
+      "document.readback"
+    ],
+    "geometry_check_ref": "tz_mcp/geometry_checks.py (candidate commit dfd5d0bd)",
+    "gap_note": "T20 TStep 忽略 P3 深度输入且固定生成 1200mm 内置平台；当前 COM/DXF 回读可计算门弧相对台阶余量（如 D-V2 +180mm），但未区分公共出入口/户门/平坡出入口语义，也未自动识别外延多段线平平台边界，无法独立完成本条规范合规判定。"
+  },
+  "tests_ref": "tests/boundary/RES-ENTRANCE-003.cases.json"
+}

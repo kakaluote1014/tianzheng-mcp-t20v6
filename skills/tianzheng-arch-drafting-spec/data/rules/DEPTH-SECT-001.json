@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "DEPTH-SECT-001",
+  "title": "建筑剖面图必画必标深度（外部竖向三道尺寸、净高与室外地坪标高）",
+  "status": "approved",
+  "canonical_clause_id": "09J801@2009#4.3.6",
+  "clause_card_ref": "data/clauses/atlas_09j801_2009_4_3_6.json",
+  "source": {
+    "source_id": "atlas_09j801_hd",
+    "doc_code": "09J801",
+    "unified_id": "GJBT-1117",
+    "version": "2009",
+    "clause": "§4.3.6 第1–7款及补充说明 4.3.1–4.3.6",
+    "pdf_pages": [31],
+    "atlas_pages": ["31"],
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "施工图深度 / 建筑剖面图",
+  "scope": {
+    "drawing_type": "arch_section",
+    "design_stage": "construction_drawing"
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑施工图全剖面图（及反映关键高差/楼梯净高的局部剖面图）",
+    "out_of_scope": [
+      "schematic_or_preliminary_section（非施工图阶段，判 N/A）",
+      "wall_detail_node_only（1:20 墙身节点大样按 §4.3.7/4.4.2 核查，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "stair_clear_height_shown_in_enlarged_stair_detail（4.3.5 允许当楼梯已另绘放大剖面详图并在详图中标清梯段及平台下通行净高时，全剖面不重复详标）"
+  ],
+  "measurement": {
+    "required_elements": [
+      "has_axes_and_numbers（剖切墙柱轴线与轴号）",
+      "has_vertical_three_line_dims（外部竖向三道尺寸：门窗洞高与楼面关系 / 各层层高与室内外高差 / 建筑总高度及出屋面构筑物高）",
+      "has_key_elevations（室外地坪、底层/各层楼地面、屋面板/女儿墙顶/屋顶最高处标高）",
+      "has_beam_ceiling_and_stair_headroom（顶棚净高、梁底净高及楼梯梯段/平台下通行净高，或在放大楼梯详图中标注）",
+      "has_drawing_title_and_scale（图纸名称与比例——已据 p.31 原图修复旧索引漏录“比例。”问题）"
+    ]
+  },
+  "evidence_required": [
+    "has_axes_and_numbers",
+    "has_vertical_three_line_dims",
+    "has_key_elevations_incl_exterior_grade",
+    "has_beam_or_stair_headroom_annotated",
+    "stair_headroom_in_enlarged_detail",
+    "has_drawing_title_and_scale"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 drawing_type != 'arch_section' 或 design_stage != 'construction_drawing' -> N/A",
+    "step_2_evidence": "若 has_axes_and_numbers / has_vertical_three_line_dims / has_key_elevations_incl_exterior_grade / has_beam_or_stair_headroom_annotated / has_drawing_title_and_scale 任一缺失 -> REVIEW",
+    "step_3_checks": "若轴号、外部竖向三道尺寸、关键标高（含室外地坪）或图名比例任一为 false -> FAIL；若 has_beam_or_stair_headroom_annotated == false 且 stair_headroom_in_enlarged_detail != true（缺失返 REVIEW，false 返 FAIL）-> FAIL；全通过 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁仅标建筑总高而不标外部竖向三道尺寸中的层高链与门窗洞高链",
+      "严禁仅凭剖面标注了净高就默认满足规范数值：剖面深度仅核“是否标注”，数值合规须另按 CIV-STAIR-001（2.0m/2.2m）及 RES-SPACE-001/002（3.0m/2.6m/2.2m）核验"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "剖面深度要素据 09J801 p.31 核实；具体净高规范指标按现行 GB 55038-2025 / GB 55031-2022 执行。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["symbol.elevation", "dim.linear"],
+    "gap_note": "当前 tianzheng-mcp 尚无自动三维生剖面图能力（GAP-DEPTH）。"
+  },
+  "tests_ref": "tests/boundary/DEPTH-SECT-001.cases.json"
+}

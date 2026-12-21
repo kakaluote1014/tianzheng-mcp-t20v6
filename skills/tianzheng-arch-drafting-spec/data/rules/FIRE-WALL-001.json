@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "FIRE-WALL-001",
+  "title": "防火墙构造（封至板底、转角窗距 >= 4.0m）与上下层窗间墙（1.2m / 0.8m）",
+  "status": "approved",
+  "canonical_clause_id": "18J811-1@2018#6.1.1",
+  "canonical_clause_ids": [
+    "18J811-1@2018#6.1.1",
+    "18J811-1@2018#6.1.3",
+    "18J811-1@2018#6.1.4",
+    "18J811-1@2018#6.2.5"
+  ],
+  "clause_card_ref": "data/clauses/atlas_18j811_1_2018_6_1_1_3_4_6_2_5.json",
+  "source": {
+    "source_id": "atlas_18j811_1",
+    "doc_code": "18J811-1",
+    "underlying_standard_code": "GB 50016-2014(2018)",
+    "version": "2018",
+    "clause": "§6.1.1、§6.1.3、§6.1.4、§6.2.5",
+    "pdf_pages": [
+      162,
+      163,
+      169
+    ],
+    "atlas_pages": [
+      "6-1",
+      "6-2",
+      "6-8"
+    ],
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory_in_2018_original": true,
+  "category": "建筑防火 / 防火墙构造与外墙上下层窗间墙",
+  "scope": {
+    "building_category": "civil",
+    "check_aspects": [
+      "firewall_continuity",
+      "firewall_corner_or_adjacent_openings",
+      "vertical_spandrel_wall"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑防火墙耐火极限与封至板底构造、防火墙紧靠两侧/内转角两侧洞口水平净距，以及建筑外墙上下层开口之间窗间墙高度",
+    "out_of_scope": [
+      "non_firewall_interior_partition（非防火墙且不涉及外墙上下层开口的普通内隔墙，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "fm_or_fc_yi_removes_horizontal_opening_distance_limit（§6.1.3/§6.1.4：采用乙级防火窗/门、防火卷帘或水幕等防水平蔓延措施时，两侧 2.0m / 内转角 4.0m 距离不限）",
+    "fire_eave_or_fire_glass_wall_replaces_spandrel（§6.2.5：外墙上下层开口可用挑出 >=1.0m 防火挑檐或耐火完整性 >=1.00h(高层)/0.50h(多层) 防火玻璃墙替代实体窗间墙；设自喷时实体墙可降至 >=0.8m）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "firewall_fire_resistance_h": ">= 3.00h（民建，且从楼地面基层封断至梁/楼板/屋面板底面基层）",
+    "straight_firewall_openings_gap_mm": ">= 2000mm（无乙级防火门窗等替代措施时）",
+    "inner_corner_firewall_openings_gap_mm": ">= 4000mm（无乙级防火门窗等替代措施时）",
+    "vertical_spandrel_height_mm": "无自喷 >= 1200mm；设自喷 >= 800mm（无防火挑檐 >=1000mm 或达标防火玻璃墙替代时）",
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（4.0m=4000mm, 2.0m=2000mm, 1.2m=1200mm, 1.0m=1000mm, 0.8m=800mm）。"
+  },
+  "evidence_required": [
+    "check_mode",
+    "firewall_sealed_to_slab_soffit_and_3h_if_firewall",
+    "is_inner_corner_if_firewall_openings",
+    "has_fm_fc_yi_protection_if_firewall_openings",
+    "opening_edge_gap_mm_if_firewall_openings",
+    "has_auto_sprinkler_if_spandrel",
+    "has_fire_eave_ge_1000mm_or_valid_fire_glass_if_spandrel",
+    "spandrel_solid_wall_height_mm_if_spandrel"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' 或 check_mode 不在 [firewall_openings, vertical_spandrel] -> N/A",
+    "step_2_firewall_openings": "若 check_mode == 'firewall_openings'：缺失 firewall_sealed_to_slab_soffit_and_3h / is_inner_corner / has_fm_fc_yi_protection -> REVIEW；若 sealed_3h == false -> FAIL；若 has_fm_fc_yi_protection == true -> PASS；否则缺失 opening_edge_gap_mm -> REVIEW，阈值 4000（内转角）else 2000（直墙），gap >= 阈值 -> PASS 否则 FAIL",
+    "step_3_spandrel": "若 check_mode == 'vertical_spandrel'：缺失 has_auto_sprinkler / has_fire_eave_ge_1000mm_or_valid_fire_glass -> REVIEW；若替代措施 == true -> PASS；否则缺失 spandrel_solid_wall_height_mm -> REVIEW，阈值 800（有自喷）else 1200（无自喷），height >= 阈值 -> PASS 否则 FAIL"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁使用旧索引对 §6.2.5 的错页 p.168（实为 p.169/6-8）或误 OCR 的 a>1.00h（实为 a≥1.00h）",
+      "严禁仅看平面转角洞口间距而忽略剖面防火墙是否从楼地面基层封断至梁/楼板底面基层（§6.1.1）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_against_current_mandatory_codes",
+    "missing_local_sources": [],
+    "note": "已对照本地官方原件 GB 55037-2022.pdf（p.29-32）核销完毕，现行覆写差异已登记。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§6.1.1-6.1.3",
+          "§6.2.1-6.2.4",
+          "§6.3.4",
+          "§6.4.2(1)",
+          "§6.4.6",
+          "§6.4.9"
+        ],
+        "pdf_pages": [
+          29,
+          30,
+          31,
+          32
+        ],
+        "printed_pages": [
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §6.1.3 保留 3.00h/4.00h 防火墙耐火极限；转角窗距 4.0m 与窗间墙 1.2m/0.8m 转为 §6.1.1/§6.2.3 性能化强条（原数值留存 GB 50016 支撑）；§6.2.2 新增住宅分户墙/单元墙交接处防火封堵；§6.2.3 新增外墙相邻开口实体分隔耐火性能不应低于外墙；§6.4.9 要求防火玻璃墙耐火性能不低于所在分隔部位"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "wall.create",
+      "opening.create",
+      "document.readback"
+    ],
+    "gap_note": "平面可测转角洞口边缘水平距，但防火墙封至板底、3.00h 耐火极限及外墙立面上下层窗间墙高须由剖面/立面/设计说明提供证据。"
+  },
+  "tests_ref": "tests/boundary/FIRE-WALL-001.cases.json"
+}

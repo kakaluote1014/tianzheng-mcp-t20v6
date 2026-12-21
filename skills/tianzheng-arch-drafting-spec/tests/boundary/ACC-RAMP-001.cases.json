@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "ACC-RAMP-001",
+  "canonical_clause_id": "GB 55019-2021@2021#2.3.1",
+  "description": "GB 55019-2021 轮椅坡道纵横坡度、单段提升高、净宽、平台净长与连贯扶手测试集",
+  "cases": [
+    {
+      "case_id": "ACC-RAMP-001-B01",
+      "category": "boundary",
+      "name": "常规轮椅坡道纵坡 1:12、横坡 1:50、提升高 750mm、净宽 1200mm、平台 1500mm、两侧扶手高 900mm 延伸 300mm（边界通过）",
+      "input": {
+        "is_wheelchair_ramp": true,
+        "cross_slope_ratio": 0.02,
+        "longitudinal_slope_ratio": 0.0833,
+        "is_site_constrained": false,
+        "segment_rise_mm": 750,
+        "clear_width_mm": 1200,
+        "landing_length_mm": 1500,
+        "landing_obstructed_by_door_or_object": false,
+        "has_both_side_continuous_handrails": true,
+        "handrail_height_mm": 900,
+        "handrail_horizontal_extension_mm": 300,
+        "has_dropoff_safety_barrier": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "WHEELCHAIR_RAMP_COMPLIANT",
+      "rationale": "全项参数恰好踩在 GB 55019-2021 §2.3.1–2.3.5 与 §2.8.1/2.8.3 边界，PASS。"
+    },
+    {
+      "case_id": "ACC-RAMP-001-B02",
+      "category": "boundary",
+      "name": "条件受限且高差恰好 150mm 的短坡道采用 1:10 纵坡（高 <=300mm 不强求扶手，例外通过）",
+      "input": {
+        "is_wheelchair_ramp": true,
+        "cross_slope_ratio": 0.015,
+        "longitudinal_slope_ratio": 0.1,
+        "is_site_constrained": true,
+        "segment_rise_mm": 150,
+        "clear_width_mm": 1200,
+        "landing_length_mm": 1500,
+        "landing_obstructed_by_door_or_object": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "CONSTRAINED_LOW_RISE_1_10_ALLOWED",
+      "rationale": "满足 §2.3.1(1) 受限且高差 <=150mm 放宽至 1:10，且高 <=300mm 不触发 §2.3.4 扶手强制，PASS。"
+    },
+    {
+      "case_id": "ACC-RAMP-001-N01",
+      "category": "negative",
+      "name": "高差 450mm 的轮椅坡道采用 1:10 纵坡（超 150mm 不可放宽，不通过）",
+      "input": {
+        "is_wheelchair_ramp": true,
+        "cross_slope_ratio": 0.01,
+        "longitudinal_slope_ratio": 0.1,
+        "is_site_constrained": true,
+        "segment_rise_mm": 450,
+        "clear_width_mm": 1200,
+        "landing_length_mm": 1500,
+        "landing_obstructed_by_door_or_object": false,
+        "has_both_side_continuous_handrails": true,
+        "handrail_height_mm": 880,
+        "handrail_horizontal_extension_mm": 300,
+        "has_dropoff_safety_barrier": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "RAMP_SLOPE_EXCEEDS_1_12",
+      "rationale": "高差 450mm > 150mm 不适用 1:10 例外，纵坡超 1:12，判 FAIL。"
+    },
+    {
+      "case_id": "ACC-RAMP-001-N02",
+      "category": "negative",
+      "name": "单段坡道提升高 800mm 且外开门扇扫掠占用顶部 1.50m 平台空间（不通过）",
+      "input": {
+        "is_wheelchair_ramp": true,
+        "cross_slope_ratio": 0.01,
+        "longitudinal_slope_ratio": 0.08,
+        "is_site_constrained": false,
+        "segment_rise_mm": 800,
+        "clear_width_mm": 1200,
+        "landing_length_mm": 1500,
+        "landing_obstructed_by_door_or_object": true,
+        "has_both_side_continuous_handrails": true,
+        "handrail_height_mm": 900,
+        "handrail_horizontal_extension_mm": 300,
+        "has_dropoff_safety_barrier": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "RAMP_RISE_GT_750_OR_LANDING_OBSTRUCTED",
+      "rationale": "违反 §2.3.1(2) 单段提升 <=750mm 与 §2.3.3 门扇不得占用平台 1.50m 空间，判 FAIL。"
+    },
+    {
+      "case_id": "ACC-RAMP-001-N03",
+      "category": "negative",
+      "name": "提升高 600mm 纵坡 1:12 的坡道扶手高 950mm（超 850~900mm 区间）且起终点未水平延伸 300mm（不通过）",
+      "input": {
+        "is_wheelchair_ramp": true,
+        "cross_slope_ratio": 0.01,
+        "longitudinal_slope_ratio": 0.0833,
+        "is_site_constrained": false,
+        "segment_rise_mm": 600,
+        "clear_width_mm": 1200,
+        "landing_length_mm": 1500,
+        "landing_obstructed_by_door_or_object": false,
+        "has_both_side_continuous_handrails": true,
+        "handrail_height_mm": 950,
+        "handrail_horizontal_extension_mm": 150,
+        "has_dropoff_safety_barrier": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "RAMP_HANDRAIL_HEIGHT_OR_EXTENSION_FAIL",
+      "rationale": "违反 §2.8.1 扶手高 850~900mm 及 §2.8.3 起终点水平延伸 >=300mm，判 FAIL。"
+    },
+    {
+      "case_id": "ACC-RAMP-001-E01",
+      "category": "out_of_scope",
+      "name": "地下车库非无障碍机动车坡道（不适用轮椅坡道）",
+      "input": {
+        "is_wheelchair_ramp": false,
+        "longitudinal_slope_ratio": 0.15
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "NOT_WHEELCHAIR_RAMP",
+      "rationale": "非无障碍轮椅坡道，判 N/A。"
+    },
+    {
+      "case_id": "ACC-RAMP-001-R01",
+      "category": "missing_evidence",
+      "name": "提升高 500mm 坡道未提供临空侧安全阻挡与扶手水平延伸长度参数（缺证）",
+      "input": {
+        "is_wheelchair_ramp": true,
+        "cross_slope_ratio": 0.015,
+        "longitudinal_slope_ratio": 0.0833,
+        "is_site_constrained": false,
+        "segment_rise_mm": 500,
+        "clear_width_mm": 1200,
+        "landing_length_mm": 1500,
+        "landing_obstructed_by_door_or_object": false,
+        "has_both_side_continuous_handrails": true,
+        "handrail_height_mm": 880,
+        "handrail_horizontal_extension_mm": null,
+        "has_dropoff_safety_barrier": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_RAMP_HANDRAIL_OR_BARRIER_EVIDENCE",
+      "rationale": "缺少扶手水平延伸与临空安全阻挡证据，返回 REVIEW。"
+    }
+  ]
+}

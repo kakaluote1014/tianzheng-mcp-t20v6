@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 50352-2019@2019#6.8.8",
+  "related_canonical_ids": [
+    "GB 50352-2019@2019#6.8.7",
+    "GB 50352-2019@2019#6.8.9",
+    "GB 50352-2019@2019#6.7.3",
+    "GB 50352-2019@2019#6.7.4"
+  ],
+  "source_id": "gb50352_2019",
+  "standard_code": "GB 50352-2019",
+  "version": "2019",
+  "standard_title": "民用建筑设计统一标准",
+  "effective_date": null,
+  "mandatory": true,
+  "is_bold_in_original": true,
+  "bold_clauses_in_2019_original": ["6.7.4", "6.8.9"],
+  "chapter": "6",
+  "chapter_title": "建筑物设计",
+  "section": "6.7 / 6.8",
+  "section_title": "台阶、坡道和栏杆 / 楼梯",
+  "clause": "6.7.3、6.7.4（原黑体强条）、6.8.7、6.8.8、6.8.9（原黑体强条）",
+  "source_file": {
+    "relative_path": "民用建筑设计统一标准.pdf",
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "size_bytes": 11061821,
+    "total_pdf_pages": 68,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [36, 37],
+    "printed_pages": [29, 30],
+    "page_offset_formula": "printed_page = pdf_page - 7",
+    "cross_page_break": "§6.7.3–6.7.4 在 PDF p.36（印刷页 29）；§6.8.7–6.8.9 在 PDF p.37（印刷页 30）"
+  },
+  "verified_clauses": {
+    "6.7.3": "阳台、外廊、室内回廊、内天井、上人屋面及室外楼梯等临空处应设置防护栏杆，并应符合下列规定：\n1 栏杆应以坚固、耐久的材料制作，并应能承受现行国家标准《建筑结构荷载规范》GB 50009及其他国家现行相关标准规定的水平荷载。\n2 当临空高度在24.0m以下时，栏杆高度不应低于1.05m；当临空高度在24.0m及以上时，栏杆高度不应低于1.1m。上人屋面和交通、商业、旅馆、医院、学校等建筑临开敞中庭的栏杆高度不应小于1.2m。\n3 栏杆高度应从所在楼地面或屋面至栏杆扶手顶面垂直高度计算，当底面有宽度大于或等于0.22m，且高度低于或等于0.45m的可踏部位时，应从可踏部位顶面起算。\n4 公共场所栏杆离地面0.1m高度范围内不宜留空。",
+    "6.7.4": "住宅、托儿所、幼儿园、中小学及其他少年儿童专用活动场所的栏杆必须采取防止攀爬的构造。当采用垂直杆件做栏杆时，其杆件净间距不应大于0.11m。（2019原版黑体强条）",
+    "6.8.7": "楼梯应至少于一侧设扶手，梯段净宽达三股人流时应两侧设扶手，达四股人流时宜加设中间扶手。",
+    "6.8.8": "室内楼梯扶手高度自踏步前缘线量起不宜小于0.9m。楼梯水平栏杆或栏板长度大于0.5m时，其高度不应小于1.05m。",
+    "6.8.9": "托儿所、幼儿园、中小学校及其他少年儿童专用活动场所，当楼梯井净宽大于0.2m时，必须采取防止少年儿童坠落的措施。（2019原版黑体强条）"
+  },
+  "rule_ids": ["CIV-STAIR-003"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI render of PDF p.36-37 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50352_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["旧索引缺少 6.7.4 与 6.8.9 的 2019 原版黑体强制性条文标记字段，文字与数值完全一致"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

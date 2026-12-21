@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "DEPTH-PLAN-002",
+  "title": "底层平面图与标准层/楼层平面图核心差异防错深度",
+  "status": "approved",
+  "canonical_clause_id": "09J801@2009#4.1.3",
+  "canonical_clause_ids": [
+    "09J801@2009#4.3.4(11)",
+    "09J801@2009#4.3.4(12)",
+    "09J801@2009#4.3.4(20)",
+    "09J801@2009#4.1.3",
+    "09J801@2009#4.1.4"
+  ],
+  "clause_card_refs": [
+    "data/clauses/atlas_09j801_2009_4_1_3_and_4_1_4.json",
+    "data/clauses/atlas_09j801_2009_4_3_4_and_4_1_1.json"
+  ],
+  "source": {
+    "source_id": "atlas_09j801_hd",
+    "doc_code": "09J801",
+    "unified_id": "GJBT-1117",
+    "version": "2009",
+    "clause": "§4.3.4 第11/12/20款、补充说明 4.1.3 & 4.1.4",
+    "pdf_pages": [
+      15,
+      17,
+      18,
+      19
+    ],
+    "atlas_pages": [
+      "15",
+      "17",
+      "18",
+      "19"
+    ],
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "施工图深度 / 建筑平面图 / 底层与标准层表达差异",
+  "scope": {
+    "drawing_type": "arch_floor_plan",
+    "design_stage": "construction_drawing",
+    "floor_roles": [
+      "ground_floor",
+      "typical_shared_floor"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑施工图底层（首层）平面图与共用多层的标准层平面图之差异要素核查",
+    "out_of_scope": [
+      "roof_plan_or_basement_plan（屋面或地下室平面图另按 4.1.2 / 4.1.5 核查，判 N/A）",
+      "schematic_or_preliminary_plan（非施工图阶段，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "upper_floor_local_partial_section_cut_explicitly_labeled（若仅因二层以上局部特殊构造增设局部剖切符并在图面明确说明，不在本规则“误复制底层全剖切符”禁令内）"
+  ],
+  "measurement": {
+    "ground_floor_required": [
+      "has_ground_000_elevation（底层室内地坪相对标高 ±0.000）",
+      "has_exterior_elevations（各主要出入口及建筑物四角室外地面标高）",
+      "has_section_cut_symbols（底层剖切线位置及编号）",
+      "has_north_arrow（指北针，纸面圆直径约 24mm，即半径 12mm）",
+      "has_ground_exterior_elements（室外散水、台阶/坡道等底层室外构配件）"
+    ],
+    "typical_shared_floor_required_and_forbidden": [
+      "has_floor_range_in_title（图名须写明层次范围，如“四～八层平面”）",
+      "has_stacked_multi_floor_elevations（须注明各共用楼层对应完成面标高）",
+      "retains_window_door_marks（窗号/门号必须保留以便统计数量）",
+      "no_copied_ground_section_cut（严禁直接复制保留底层剖切符）",
+      "no_copied_ground_apron_or_steps（严禁直接复制保留底层室外散水与室外台阶）"
+    ],
+    "paper_vs_model_conversion": "指北针圆直径约 24mm 为纸面 mm（对应天正原生 symbol.north_thumb_edit 传纸面半径 radius=12，1:100 自动渲染模型实径 2400mm，严禁乘比例分母 S）。"
+  },
+  "evidence_required": [
+    "floor_role",
+    "ground_floor_checklist_if_ground",
+    "typical_floor_checklist_if_typical"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 drawing_type != 'arch_floor_plan' 或 design_stage != 'construction_drawing' 或 floor_role 不在 [ground_floor, typical_shared_floor] -> N/A",
+    "step_2_ground_floor": "若 floor_role == 'ground_floor'：核查 has_ground_000_elevation / has_exterior_elevations / has_section_cut_symbols / has_north_arrow / has_ground_exterior_elements，任一缺失 -> REVIEW，任一为 false -> FAIL，全 true -> PASS",
+    "step_3_typical_floor": "若 floor_role == 'typical_shared_floor'：核查 has_floor_range_in_title / has_stacked_multi_floor_elevations / retains_window_door_marks / copied_ground_section_cut / copied_ground_apron_or_steps，任一缺失 -> REVIEW；若前三项任一为 false 或后两项任一为 true -> FAIL；否则 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁 CAD 直接“复制”底层平面作为标准层而不删除底层剖切符、室外散水、室外台阶（09J801 p.19 4.1.4(3) 明确警示“复制比删除更省力”导致的冗余错误）",
+      "严禁标准层平面仅标单层标高而漏标所涵盖各层堆叠标高，或图名不写明层次范围",
+      "严禁将指北针纸面直径 24mm 乘比例分母 S=100 传入天正 symbol.north_thumb_edit（应传纸面半径 12mm）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55019-2021 底层无障碍出入口表达要求（p.6）已核销；仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§2.3",
+          "§2.4.1",
+          "§2.4.2"
+        ],
+        "pdf_pages": [
+          6
+        ],
+        "printed_pages": [
+          3
+        ]
+      }
+    ],
+    "override_diffs": [
+      "底层平面图须协同表达 GB 55019-2021 §2.4 无障碍出入口（平坡 <=1:20 或台阶+1:12 轮椅坡道、门前 1.50m 平台与雨篷），标准层不得误复制"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "symbol.elevation",
+      "symbol.north_thumb_edit",
+      "symbol.section",
+      "step.create",
+      "document.readback"
+    ],
+    "gap_note": "天正 MCP 支持底层指北针、剖切符、标高与室外台阶生成，但多楼层纵向堆叠标高自动排布与跨图对比（检查标准层是否残留底层图元）尚需上层校验脚本。"
+  },
+  "tests_ref": "tests/boundary/DEPTH-PLAN-002.cases.json"
+}

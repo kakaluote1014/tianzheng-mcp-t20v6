@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 50352-2019@2019#6.6.4",
+  "related_canonical_ids": [
+    "GB 50352-2019@2019#6.6.3",
+    "GB 50352-2019@2019#6.6.5(6)",
+    "GB 50352-2019@2019#6.6.5(7)",
+    "GB 50352-2019@2019#6.6.5(8)"
+  ],
+  "source_id": "gb50352_2019",
+  "standard_code": "GB 50352-2019",
+  "version": "2019",
+  "standard_title": "民用建筑设计统一标准",
+  "effective_date": null,
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "chapter": "6",
+  "chapter_title": "建筑物设计",
+  "section": "6.6",
+  "section_title": "厕所、卫生间、盥洗室和浴室",
+  "clause": "6.6.3、6.6.4（表 6.6.4）、6.6.5 第6–8款",
+  "source_file": {
+    "relative_path": "民用建筑设计统一标准.pdf",
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "size_bytes": 11061821,
+    "total_pdf_pages": 68,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [33, 34, 35],
+    "printed_pages": [26, 27, 28],
+    "page_offset_formula": "printed_page = pdf_page - 7",
+    "cross_page_break": "§6.6.3 与 §6.6.4/表6.6.4 首行在 PDF p.33（印刷页 26）；续表6.6.4 与 §6.6.5(6)-(8) 主体在 p.34（印刷页 27）；§6.6.5(8) 末句括号注跨至 p.35（印刷页 28）"
+  },
+  "verified_clauses": {
+    "6.6.3": "厕所、卫生间、盥洗室和浴室的平面布置应符合下列规定：\n1 厕所、卫生间、盥洗室和浴室的平面设计应合理布置卫生洁具及其使用空间，管道布置应相对集中、隐蔽。有无障碍要求的卫生间应满足国家现行有关无障碍设计标准的规定。\n2 公共厕所、公共浴室应防止视线干扰，宜分设前室。\n3 公共厕所宜设置独立的清洁间。\n4 公共活动场所宜设置独立的无性别厕所，且同时设置成人和儿童使用的卫生洁具。无性别厕所可兼做无障碍厕所。",
+    "6.6.4": "厕所和浴室隔间的平面尺寸应根据使用特点合理确定，并不应小于表6.6.4的规定。交通客运站和大中型商店等建筑物的公共厕所，宜加设婴儿尿布台和儿童固定座椅。交通客运站厕位隔间应考虑行李放置空间，其进深尺寸宜加大0.2m，便于放置行李。儿童使用的卫生器具应符合幼儿人体工程学的要求。无障碍专用浴室隔间的尺寸应符合现行国家标准《无障碍设计规范》GB 50763的规定。",
+    "6.6.5(6)": "单侧厕所隔间至对面洗手盆或盥洗槽的距离，当采用内开门时，不应小于1.3m；当采用外开门时，不应小于1.5m。",
+    "6.6.5(7)": "单侧厕所隔间至对面墙面的净距，当采用内开门时不应小于1.1m，当采用外开门时不应小于1.3m；双侧厕所隔间之间的净距，当采用内开门时不应小于1.1m，当采用外开门时不应小于1.3m。",
+    "6.6.5(8)": "单侧厕所隔间至对面小便器或小便槽的外沿的净距，当采用内开门时不应小于1.1m，当采用外开门时不应小于1.3m；小便器或小便槽双侧布置时，外沿之间的净距不应小于1.3m（小便器的进深最小尺寸为350mm）。"
+  },
+  "verified_tables": {
+    "表 6.6.4": {
+      "title": "表 6.6.4 厕所和浴室隔间的平面尺寸",
+      "pdf_pages": [33, 34],
+      "printed_pages": [26, 27],
+      "unit": "m",
+      "rows": [
+        {"category": "外开门的厕所隔间（蹲便器）", "width_m": 0.9, "depth_m": 1.2},
+        {"category": "外开门的厕所隔间（坐便器）", "width_m": 0.9, "depth_m": 1.3},
+        {"category": "内开门的厕所隔间（蹲便器）", "width_m": 0.9, "depth_m": 1.4},
+        {"category": "内开门的厕所隔间（坐便器）", "width_m": 0.9, "depth_m": 1.5},
+        {"category": "医院患者专用厕所隔间（外开门）", "width_m": 1.1, "depth_m": 1.5, "note": "门闩应能里外开启"},
+        {"category": "无障碍厕所隔间（外开门）", "width_m": 1.5, "depth_m": 2.0, "min_fallback": "不应小于1.0×1.8"},
+        {"category": "外开门淋浴隔间", "width_m": 1.0, "depth_m": 1.2, "alt": "或1.1×1.1"},
+        {"category": "内设更衣凳的淋浴隔间", "width_m": 1.0, "depth_m": 1.6, "note": "1.0×（1.0+0.6）"}
+      ]
+    }
+  },
+  "scope_audit_notes": [
+    "条号纠偏：厕浴间布置与隔间尺寸位于 GB 50352-2019 第 6.6 节（而非第 6.7 节；6.7 节为台阶、坡道和栏杆）。",
+    "无门净宽量化数值确认：逐页核查 §6.6 与 §6.11.9 原图（p.33-35、p.43），GB 50352-2019 全文均未规定厕浴间门通行净宽数值（住宅卫生间门 >=0.70m 见 GB 55038-2025 §4.1.14 / RES-DOOR-001；无障碍厕浴门净宽转引 GB 50763 / 待补 GB 55019-2021）。"
+  ],
+  "rule_ids": ["CIV-DOOR-002"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI render of PDF p.33-35 & p.43 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50352_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["table_6_6_4.md 第1/2行将蹲便器与坐便器两行拼接无分隔符，且用半角括号；§6.6.5(8) 旧索引含跨页换行与半角括号，数值全部一致"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55019-2021"]
+  }
+}

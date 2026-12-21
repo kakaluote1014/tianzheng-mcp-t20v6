@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-ENTRANCE-003",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.7(3)",
+  "description": "GB 55038-2025 §4.2.7 第3款（住宅公共出入口平台净深度 >= 1500mm）边界、例外、缺证与非规范防混用测试集",
+  "cases": [
+    {
+      "case_id": "RES-ENTRANCE-003-B01",
+      "category": "boundary",
+      "name": "公共出入口实测净深恰好 1500mm（下限边界通过）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "entrance_type": "stepped_platform",
+        "door_swing_geometry": {
+          "swing_direction": "outward",
+          "leaf_count": 1,
+          "farthest_point_from_wall_mm": 1100
+        },
+        "platform_geometry": {
+          "edge_identifiable": true,
+          "platform_edge_from_wall_mm": 2600
+        },
+        "measured_net_depth_mm": 1500
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "NET_DEPTH_MEETS_THRESHOLD",
+      "rationale": "住宅公共出入口（非平坡），从门扇开启最远点至平台边缘净深 = 1500mm >= 1500mm，命中闭区间下限 PASS。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-003-B02",
+      "category": "boundary",
+      "name": "公共出入口实测净深 1499mm（低于下限 1mm 不通过）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "entrance_type": "stepped_platform",
+        "door_swing_geometry": {
+          "swing_direction": "outward",
+          "leaf_count": 1,
+          "farthest_point_from_wall_mm": 1100
+        },
+        "platform_geometry": {
+          "edge_identifiable": true,
+          "platform_edge_from_wall_mm": 2599
+        },
+        "measured_net_depth_mm": 1499
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "NET_DEPTH_BELOW_THRESHOLD",
+      "rationale": "住宅公共出入口（非平坡），实测净深 1499mm < 1500mm，违反 GB 55038-2025@2025#4.2.7(3) 强条。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-003-P01",
+      "category": "positive",
+      "name": "公共出入口实测净深 1800mm（充裕通过）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "entrance_type": "stepped_platform",
+        "door_swing_geometry": {
+          "swing_direction": "outward",
+          "leaf_count": 2,
+          "farthest_point_from_wall_mm": 900,
+          "note": "双扇门按开启扇最远点至墙面投影 900mm 计"
+        },
+        "platform_geometry": {
+          "edge_identifiable": true,
+          "platform_edge_from_wall_mm": 2700
+        },
+        "measured_net_depth_mm": 1800
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "NET_DEPTH_MEETS_THRESHOLD",
+      "rationale": "住宅公共出入口（非平坡），实测净深 1800mm >= 1500mm，满足强条。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-003-E01",
+      "category": "exception",
+      "name": "平坡公共出入口（显式例外豁免）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "entrance_type": "level_slope_entrance",
+        "door_swing_geometry": {
+          "swing_direction": "outward",
+          "leaf_count": 1,
+          "farthest_point_from_wall_mm": 1100
+        },
+        "platform_geometry": {
+          "edge_identifiable": false,
+          "note": "平坡出入口无台阶边缘高差"
+        },
+        "measured_net_depth_mm": null
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "EXCEPTION_LEVEL_SLOPE_ENTRANCE",
+      "rationale": "命中条款显式例外“除平坡出入口外”，不适用 1500mm 平台净深判定，输出 N/A。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-003-E02",
+      "category": "out_of_scope",
+      "name": "普通住宅套内户门（非公共出入口）",
+      "input": {
+        "building": "residential",
+        "entrance": "unit_entry_door",
+        "entrance_type": "interior_corridor_door",
+        "door_swing_geometry": {
+          "swing_direction": "outward",
+          "leaf_count": 1,
+          "farthest_point_from_wall_mm": 980
+        },
+        "platform_geometry": {
+          "edge_identifiable": true,
+          "platform_edge_from_wall_mm": 1300
+        },
+        "measured_net_depth_mm": 320
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_PUBLIC_ENTRANCE",
+      "rationale": "GB 55038-2025 §4.2.7 仅规制住宅“公共出入口”，不适用于普通套内户门，纠正旧 SKILL.md 规律 11 的泛化偏差。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-003-E03",
+      "category": "out_of_scope",
+      "name": "非住宅民用建筑公共出入口（办公建筑，超出 GB 55038-2025 范围）",
+      "input": {
+        "building": "office",
+        "entrance": "public",
+        "entrance_type": "stepped_platform",
+        "door_swing_geometry": {
+          "swing_direction": "outward",
+          "leaf_count": 2,
+          "farthest_point_from_wall_mm": 1000
+        },
+        "platform_geometry": {
+          "edge_identifiable": true,
+          "platform_edge_from_wall_mm": 2200
+        },
+        "measured_net_depth_mm": 1200
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_RESIDENTIAL",
+      "rationale": "GB 55038-2025 仅适用于住宅建筑，办公建筑公共出入口超出本规则适用范围（须另查 GB 55031-2022 等，当前缺原件标 pending_source_verification），本规则判 N/A。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-003-R01",
+      "category": "missing_evidence",
+      "name": "门扇开启方向未知（缺 door_swing_geometry）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "entrance_type": "stepped_platform",
+        "door_swing_geometry": null,
+        "platform_geometry": {
+          "edge_identifiable": true,
+          "platform_edge_from_wall_mm": 2600
+        },
+        "measured_net_depth_mm": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_DOOR_SWING_GEOMETRY",
+      "rationale": "门扇开启方向及最远点几何缺失，无法确定测距起点，不得用洞口宽猜测替代，必须返回 REVIEW。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-003-R02",
+      "category": "missing_evidence",
+      "name": "平台边缘不可识别（缺 platform_geometry）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "entrance_type": "stepped_platform",
+        "door_swing_geometry": {
+          "swing_direction": "outward",
+          "leaf_count": 1,
+          "farthest_point_from_wall_mm": 1100
+        },
+        "platform_geometry": null,
+        "measured_net_depth_mm": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_PLATFORM_GEOMETRY",
+      "rationale": "平台临空/踏步起始边缘无法从图元识别，测距终点缺失，必须返回 REVIEW。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-003-G01",
+      "category": "non_normative_guard",
+      "name": "D-V2 几何余量 +180mm 防误判用例（T20 默认 1200mm 平台 + 1020mm 门弧）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "entrance_type": "stepped_platform",
+        "door_swing_geometry": {
+          "swing_direction": "outward",
+          "leaf_count": 1,
+          "farthest_point_from_wall_mm": 1020
+        },
+        "platform_geometry": {
+          "edge_identifiable": true,
+          "platform_edge_from_wall_mm": 1200,
+          "encroaches_step": false,
+          "software_geometry_margin_mm": 180
+        },
+        "measured_net_depth_mm": 180
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "NET_DEPTH_BELOW_THRESHOLD",
+      "rationale": "防止将 D-V2 几何检查通过（encroaches_step=False, platform_margin_mm=+180mm）误判为满足住宅公共出入口强条：180mm << 1500mm，必须判 FAIL。"
+    },
+    {
+      "case_id": "RES-ENTRANCE-003-R03",
+      "category": "missing_evidence",
+      "name": "出入口类型未知（未区分平坡与台阶平台）",
+      "input": {
+        "building": "residential",
+        "entrance": "public",
+        "entrance_type": null,
+        "door_swing_geometry": {
+          "swing_direction": "outward",
+          "leaf_count": 1,
+          "farthest_point_from_wall_mm": 1100
+        },
+        "platform_geometry": {
+          "edge_identifiable": false
+        },
+        "measured_net_depth_mm": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_ENTRANCE_TYPE",
+      "rationale": "entrance_type 缺失，无法判定是否命中平坡出入口例外，必须返回 REVIEW。"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "CIV-STAIR-001",
+  "title": "民用建筑楼梯转向/直跑平台净宽与梯段/平台净高",
+  "status": "approved",
+  "canonical_clause_id": "GB 50352-2019@2019#6.8.4",
+  "canonical_clause_ids": [
+    "GB 50352-2019@2019#6.8.4",
+    "GB 50352-2019@2019#6.8.6"
+  ],
+  "clause_card_refs": [
+    "data/clauses/gb50352_2019_6_8_4.json",
+    "data/clauses/gb50352_2019_6_8_6.json"
+  ],
+  "source": {
+    "source_id": "gb50352_2019",
+    "doc_code": "GB 50352-2019",
+    "version": "2019",
+    "clause": "§6.8.4、§6.8.6",
+    "pdf_pages": [37],
+    "printed_pages": [30],
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory_note": "GB 50352-2019 原件中 §6.8.6 为黑体原强条、§6.8.4 为非黑体条文；因本地缺失 GB 55031-2022 官方原件，现行强条替代关系标 pending_source_verification。",
+  "category": "建筑物设计 / 楼梯 / 平台宽度与净高",
+  "scope": {
+    "building_category": "civil",
+    "stair_type": "civil_stair"
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑楼梯（转向楼梯扶手转向端平台最小宽度、直跑楼梯中间平台宽度，以及平台上部/下部过道净高与梯段净高）",
+    "out_of_scope": [
+      "industrial_factory_warehouse（工业厂房/仓库非民用建筑，超出 GB 50352-2019 范围，判 N/A）",
+      "non_stair_ramp_or_escalator（坡道/自动扶梯，不适用本条，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "straight_run_stair_no_direction_change（直跑楼梯中间平台适用 >= 900mm，而不适用转向平台 >= max(梯段净宽, 1200mm)）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "landing_width": {
+      "turning_stair": "扶手转向端处平台最小净宽 >= max(flight_clear_width_mm, 1200)",
+      "straight_run_stair": "中间平台净宽 >= 900"
+    },
+    "headroom": {
+      "landing_over_under_passage_headroom_mm": "楼梯平台上部及下部过道处净高 >= 2000",
+      "flight_headroom_mm": "梯段净高（自踏步前缘含首末踏步前缘线以外 300mm 范围内量至上方突出物下缘垂直高度）>= 2200"
+    },
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（1.2m=1200mm, 0.9m=900mm, 2.0m=2000mm, 2.2m=2200mm, 0.3m=300mm）。"
+  },
+  "thresholds": {
+    "turning_landing_min_mm": 1200,
+    "turning_landing_gte_flight_clear_width": true,
+    "straight_landing_min_mm": 900,
+    "landing_passage_headroom_min_mm": 2000,
+    "flight_headroom_min_mm": 2200,
+    "flight_headroom_extension_mm": 300
+  },
+  "evidence_required": [
+    "stair_layout_type",
+    "flight_clear_width_mm_if_turning",
+    "landing_clear_width_mm",
+    "landing_passage_headroom_mm",
+    "flight_headroom_mm"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' 或 stair_type != 'civil_stair' -> N/A",
+    "step_2_evidence": "若 stair_layout_type / landing_clear_width_mm / landing_passage_headroom_mm / flight_headroom_mm 任一缺失 -> REVIEW；若 stair_layout_type == 'turning' 且 flight_clear_width_mm 缺失 -> REVIEW",
+    "step_3_landing_width": "若 stair_layout_type == 'turning'，须 landing_clear_width_mm >= max(flight_clear_width_mm, 1200)；若 stair_layout_type == 'straight_run'，须 landing_clear_width_mm >= 900；不满足 -> FAIL",
+    "step_4_headroom": "须 landing_passage_headroom_mm >= 2000 且 flight_headroom_mm >= 2200；不满足 -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS（并附注 cross_standard_verification=pending_source_verification）"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁仅校核转向平台宽度 >= 1200mm 而忽略“不应小于梯段净宽”（例如梯段净宽 1400mm 时，转向平台 1300mm 仍判 FAIL）",
+      "严禁仅凭平面图忽略剖面梁底净高与首末踏步前缘线以外 300mm 范围的梯段净高校核，缺失剖面净高证据时必须返 REVIEW",
+      "严禁在缺失 GB 55031-2022 官方原件的情况下对外签发“已满足现行民建通规强条”结论"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 50352-2019 原强制性条文（含 §6.8.6 黑体条文）已由 GB 55031-2022（2023-03-01 实施）废止并整合；本地缺失 GB 55031-2022 官方原件，须保持 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": ["stair.rect_create", "document.readback"],
+    "gap_note": "当前天正 MCP 仅支持二维平面楼梯创建与回读，不具备剖面梁底/梯板底净高（§6.8.6）几何回读能力；平面仅可提供平台与梯段水平尺寸，净高须外部剖面证据输入。"
+  },
+  "tests_ref": "tests/boundary/CIV-STAIR-001.cases.json"
+}

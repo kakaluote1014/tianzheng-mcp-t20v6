@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "CIV-DOOR-002",
+  "canonical_clause_id": "GB 50352-2019@2019#6.6.4",
+  "description": "民建厕浴间隔间最小尺寸、门外开启通道净距、视线遮挡与无门宽数值诚实核验测试集",
+  "cases": [
+    {
+      "case_id": "CIV-DOOR-002-B01",
+      "category": "boundary",
+      "name": "内开门坐便器厕所隔间 900×1500mm（表 6.6.4 边界通过）",
+      "input": {
+        "building_category": "civil",
+        "check_mode": "stall_plan_dimensions",
+        "stall_type": "inward_seated",
+        "stall_width_mm": 900,
+        "stall_depth_mm": 1500
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "STALL_DIMENSIONS_COMPLIANT",
+      "rationale": "内开门坐便器隔间 >= 900×1500mm，满足表 6.6.4，PASS。"
+    },
+    {
+      "case_id": "CIV-DOOR-002-B02",
+      "category": "boundary",
+      "name": "外开门厕所隔间至对面洗手盆净距恰好 1500mm（§6.6.5(6) 边界通过）",
+      "input": {
+        "building_category": "civil",
+        "check_mode": "exterior_door_aisle_clearance",
+        "door_swing_direction": "outward",
+        "opposite_element_type": "washbasin",
+        "aisle_clear_distance_mm": 1500
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "TOILET_AISLE_CLEARANCE_OK",
+      "rationale": "外开门对洗手盆净距 1500mm >= 1500mm，满足 §6.6.5(6)，PASS。"
+    },
+    {
+      "case_id": "CIV-DOOR-002-N01",
+      "category": "negative",
+      "name": "内开门坐便器厕所隔间仅做 900×1400mm（深度不足 1500mm，不通过）",
+      "input": {
+        "building_category": "civil",
+        "check_mode": "stall_plan_dimensions",
+        "stall_type": "inward_seated",
+        "stall_width_mm": 900,
+        "stall_depth_mm": 1400
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "STALL_DEPTH_BELOW_MIN",
+      "rationale": "内开门坐便器隔间深度 1400mm < 1500mm（1400mm 仅适用于内开蹲便器），判 FAIL。"
+    },
+    {
+      "case_id": "CIV-DOOR-002-N02",
+      "category": "negative",
+      "name": "医院患者专用外开门厕所隔间门闩不能里外开启（不通过）",
+      "input": {
+        "building_category": "civil",
+        "check_mode": "stall_plan_dimensions",
+        "stall_type": "hospital_patient_outward",
+        "stall_width_mm": 1100,
+        "stall_depth_mm": 1500,
+        "latch_openable_both_sides": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "HOSPITAL_STALL_LATCH_NOT_DUAL_OPENABLE",
+      "rationale": "表 6.6.4 明确医院患者专用厕所隔间门闩应能里外开启，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-DOOR-002-N03",
+      "category": "negative",
+      "name": "双侧外开门厕所隔间之间净距仅 1200mm（低于 1300mm，不通过）",
+      "input": {
+        "building_category": "civil",
+        "check_mode": "exterior_door_aisle_clearance",
+        "door_swing_direction": "outward",
+        "opposite_element_type": "opposite_stalls",
+        "aisle_clear_distance_mm": 1200
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "TOILET_AISLE_BELOW_MIN",
+      "rationale": "§6.6.5(7) 规定双侧外开门厕所隔间净距不应小于 1300mm，1200mm 判 FAIL。"
+    },
+    {
+      "case_id": "CIV-DOOR-002-E01",
+      "category": "out_of_scope",
+      "name": "住宅套内卫生间门通行净宽校验（转 RES-DOOR-001 / GB 55038-2025 §4.1.14）",
+      "input": {
+        "building_category": "civil",
+        "building_subtype": "residential_in_unit",
+        "check_mode": "toilet_door_min_clear_width_check",
+        "door_clear_width_mm": 700
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "DEFERRED_TO_RES_DOOR_001",
+      "rationale": "住宅套内卫生间门通行净宽 >=700mm 归口 RES-DOOR-001，本卡判 N/A。"
+    },
+    {
+      "case_id": "CIV-DOOR-002-R01",
+      "category": "missing_evidence",
+      "name": "公共无障碍卫生间门通行净宽校验（GB 50352 无数值，缺本地 GB 55019-2021）",
+      "input": {
+        "building_category": "civil",
+        "building_subtype": "public_accessible",
+        "check_mode": "toilet_door_min_clear_width_check",
+        "door_clear_width_mm": 850
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "PENDING_SOURCE_VERIFICATION_GB55019_DOOR_WIDTH",
+      "rationale": "GB 50352-2019 原文不含厕浴门净宽数值，无障碍门宽须核对缺失的 GB 55019-2021，返回 REVIEW。"
+    }
+  ]
+}

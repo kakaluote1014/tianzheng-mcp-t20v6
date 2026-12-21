@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "DEPTH-SHEET-001",
+  "title": "建筑施工图成套封面、图纸目录、设计说明核心模块与室内装修做法表必含要素",
+  "status": "approved",
+  "canonical_clause_id": "09J801@2009#4.1.2",
+  "canonical_clause_ids": [
+    "09J801@2009#4.1.2",
+    "09J801@2009#4.3.2",
+    "09J801@2009#4.3.3"
+  ],
+  "clause_card_ref": "data/clauses/atlas_09j801_2009_cover_list_notes.json",
+  "source": {
+    "source_id": "atlas_09j801_hd",
+    "doc_code": "09J801",
+    "unified_id": "GJBT-1117",
+    "version": "2009",
+    "clause": "§4.1.2（总封面）、§4.3.2（图纸目录）、§4.3.3（设计说明与表4.3.3-1室内装修做法表）",
+    "pdf_pages": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "atlas_pages": [
+      "3",
+      "4",
+      "6",
+      "7"
+    ],
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "施工图深度 / 成套文件组织 / 封面、目录、设计说明与装修表",
+  "scope": {
+    "deliverable_type": "arch_construction_drawing_set",
+    "design_stage": "construction_drawing"
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑施工图完整成套交付文档包（封面、目录、设计说明及室内装修做法表）",
+    "out_of_scope": [
+      "single_detail_revision_sheet（单张局部设计变更图，判 N/A）",
+      "schematic_or_preliminary_package（方案或初步设计成套文件，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "secondary_interior_fitout_omits_finish_schedule（§4.3.3(4)-2 明确：属二次装修的房间可不列室内装修做法表，但应注明建筑做法边界与荷载/面层预留要求）"
+  ],
+  "measurement": {
+    "cover_required_6_items": [
+      "项目名称",
+      "设计单位名称",
+      "设计编号",
+      "设计阶段",
+      "法定代表人/技术总负责人/项目总负责人姓名与签章",
+      "设计日期"
+    ],
+    "sheet_list_rules": "先列新绘制图纸、后列标准图或重复利用图；图号从 1 开始不得从 0 开始；包含序号/图号/图纸名称/图幅/备注",
+    "design_notes_core_modules": "依据性文件、项目概况与指标、±0.000与绝对标高关系、用料与防水/墙体/屋面/门窗/幕墙/电梯、防火、无障碍、节能、安防隔声等核心模块",
+    "finish_schedule_columns": [
+      "名称\\部位",
+      "楼、地面",
+      "踢脚板",
+      "墙裙",
+      "内墙面",
+      "顶棚",
+      "备注"
+    ]
+  },
+  "evidence_required": [
+    "cover_has_6_mandatory_items",
+    "sheet_list_new_before_standard_and_starts_at_1",
+    "design_notes_has_core_modules",
+    "is_all_secondary_fitout",
+    "finish_schedule_present_and_complete_if_not_secondary"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 deliverable_type != 'arch_construction_drawing_set' 或 design_stage != 'construction_drawing' -> N/A",
+    "step_2_evidence": "若 cover_has_6_mandatory_items / sheet_list_new_before_standard_and_starts_at_1 / design_notes_has_core_modules / is_all_secondary_fitout 任一缺失 -> REVIEW",
+    "step_3_core": "若封面6项、图纸目录排序/编号规则或设计说明核心模块任一为 false -> FAIL",
+    "step_4_finish_schedule": "若 is_all_secondary_fitout == false：缺失 finish_schedule_present_and_complete -> REVIEW，若 == false -> FAIL；否则 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁在图纸目录中先列标准图集再列新绘图纸，或将图号从 0 开始编排（如 建施-0）",
+      "严禁将 09J801 推荐封面中的“设计资质证号”与 §4.1.2 强制 6 项混淆，亦严禁缺漏 §4.1.2 三类负责人签字/盖章",
+      "严禁套用 09J801 样例中的旧防火/旧节能/旧住宅技术参数（须按现行 GB 55038/55037/55031 更新设计说明正文）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022 与 GB 55019-2021 总说明强制依据已核销；民建通用设计依据仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§1.0.1-1.0.9",
+          "§2.2",
+          "§4.1",
+          "§6.1-6.4",
+          "§7.1-7.4"
+        ],
+        "pdf_pages": [
+          5,
+          8,
+          16,
+          29,
+          37
+        ],
+        "printed_pages": [
+          1,
+          4,
+          12,
+          25,
+          33
+        ]
+      },
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§1.0.2",
+          "§2.1-2.8",
+          "§3.1-3.4"
+        ],
+        "pdf_pages": [
+          4,
+          5,
+          12
+        ],
+        "printed_pages": [
+          1,
+          2,
+          9
+        ]
+      }
+    ],
+    "override_diffs": [
+      "施工图设计总说明须列明现行全文强制规范 GB 55037-2022 与 GB 55019-2021 专篇设计依据（不得仅引废止旧规强条）"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "annotation.mtext"
+    ],
+    "gap_note": "当前天正 MCP 尚无原生图框/封面/图纸目录表/室内装修做法表自动生成能力（GAP-DEPTH）。"
+  },
+  "tests_ref": "tests/boundary/DEPTH-SHEET-001.cases.json"
+}

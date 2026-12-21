@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-ENV-001",
+  "title": "住宅厨卫排水立管分设禁穿卧室、卫生间排水立管禁贴卧室共墙及空调外机坐式平台",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#6.1.4",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#4.2.12(1)",
+    "GB 55038-2025@2025#4.2.12(2)",
+    "GB 55038-2025@2025#4.2.12(3)",
+    "GB 55038-2025@2025#6.1.4",
+    "GB 55038-2025@2025#7.1.5",
+    "GB 55038-2025@2025#7.1.6"
+  ],
+  "clause_card_ref": "data/clauses/gb55038_2025_env_drainage_ac.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.2.12、§6.1.4、§7.1.5、§7.1.6",
+    "pdf_pages": [16, 17, 20, 22],
+    "printed_pages": [13, 14, 17, 19],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间与室内声环境 / 排水立管与空调外机平台",
+  "scope": {
+    "building": "residential",
+    "check_aspects": ["kitchen_bathroom_drainage_stacks", "bathroom_stack_bedroom_shared_wall", "split_ac_outdoor_unit_platform"]
+  },
+  "scope_notes": {
+    "applies_to": "住宅厨卫排水立管设置、排水管道穿卧室禁令、邻卧室卫生间排水立管防噪及分体式空调室外机平台设置",
+    "out_of_scope": [
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "central_hvac_no_split_ac_outdoor_unit（§4.2.12 仅在采用分体式空调时触发；非分体式集中空调住宅不触发空调外机平台子项）",
+    "bathroom_not_adjacent_to_bedroom（§6.1.4 仅在与卧室相邻的卫生间触发；不邻卧室的独立卫生间不触发贴卧室共墙与 33dB 子项）"
+  ],
+  "measurement": {
+    "drainage": {
+      "separate_kitchen_bathroom_stacks": "true（§7.1.5）",
+      "drainage_pipe_crosses_bedroom": "false（§7.1.6）",
+      "adjacent_bathroom_stack_on_bedroom_shared_wall": "false 且须隔声包覆、卧室内排水噪声 <= 33dB（§6.1.4）"
+    },
+    "split_ac_outdoor_unit": {
+      "accessible_structural_platform_same_design_life": "true（§4.2.12(1)）",
+      "well_ventilated_not_in_lightwell": "true（§4.2.12(2)）",
+      "seated_installation_anchored_anti_fall": "true（§4.2.12(3)）"
+    }
+  },
+  "thresholds": {
+    "bedroom_drainage_noise_max_db": 33
+  },
+  "evidence_required": [
+    "kitchen_bathroom_stacks_separate",
+    "drainage_pipe_crosses_bedroom",
+    "bathroom_adjacent_to_bedroom",
+    "stack_on_bedroom_shared_wall_if_adjacent",
+    "stack_acoustic_wrapping_if_adjacent",
+    "bedroom_drainage_noise_db_if_adjacent",
+    "uses_split_ac",
+    "ac_platform_accessible_same_life_if_split_ac",
+    "ac_not_in_poorly_ventilated_lightwell_if_split_ac",
+    "ac_seated_anchored_anti_fall_if_split_ac"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' -> N/A",
+    "step_2_drainage_basic": "若 kitchen_bathroom_stacks_separate / drainage_pipe_crosses_bedroom / bathroom_adjacent_to_bedroom / uses_split_ac 任一缺失 -> REVIEW；若 kitchen_bathroom_stacks_separate == false 或 drainage_pipe_crosses_bedroom == true -> FAIL",
+    "step_3_adjacent_bath": "若 bathroom_adjacent_to_bedroom == true：缺失 stack_on_bedroom_shared_wall / stack_acoustic_wrapping / bedroom_drainage_noise_db -> REVIEW；若 stack_on_bedroom_shared_wall == true 或 stack_acoustic_wrapping == false 或 bedroom_drainage_noise_db > 33 -> FAIL",
+    "step_4_split_ac": "若 uses_split_ac == true：缺失三项平台/通风/坐式防坠字段 -> REVIEW；任一为 false -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁把分体空调外机采用外挂铁架吊装或塞入不通风狭小天井（违反 §4.2.12 坐式可上人同寿命平台与通风通畅强条）",
+      "严禁仅凭排水立管远离卧室共墙就免除隔声包覆与 <=33dB 核验（§6.1.4 要求不贴邻共墙 AND 隔声包覆 AND <=33dB 三者并列满足）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 55038-2025 为现行全文强制住宅项目规范；与缺失原件 GB 55031-2022 的交叉核销保持 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["wall.create", "space.create"],
+    "gap_note": "建施平面仅可示意管井与空调板位置，排水立管系统分设、声学包覆（水施）及空调板同寿命结构连接（结施）须跨专业提资核验。"
+  },
+  "tests_ref": "tests/boundary/RES-ENV-001.cases.json"
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-SPACE-008",
+  "title": "新建住宅实心楼板厚度（>= 100mm）与分户墙/楼板隔声及撞击声限值",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#5.0.4",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#5.0.4",
+    "GB 55038-2025@2025#6.1.2(1)",
+    "GB 55038-2025@2025#6.1.2(2)"
+  ],
+  "clause_card_refs": [
+    "data/clauses/gb55038_2025_5_0_4.json",
+    "data/clauses/gb55038_2025_6_1_2.json"
+  ],
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§5.0.4、§6.1.2 第1–2款",
+    "pdf_pages": [18, 19],
+    "printed_pages": [15, 16],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "结构与室内声环境 / 实心楼板厚度与分户隔声",
+  "scope": {
+    "building": "residential",
+    "check_aspects": ["rc_solid_slab_thickness_new_build", "party_wall_slab_airborne_sound", "bedroom_living_impact_sound"]
+  },
+  "scope_notes": {
+    "applies_to": "新建住宅钢筋混凝土结构实心楼板厚度（§5.0.4，不限于现浇，含叠合等钢筋混凝土实心楼板），以及住宅分户墙/分户楼板空气声隔声与卧室/起居室楼板撞击声隔声（§6.1.2）",
+    "out_of_scope": [
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）",
+      "non_rc_or_hollow_slab_for_5_0_4（非钢筋混凝土结构或非实心楼板不直接套用 §5.0.4 实心板厚项，但 §6.1.2 隔声仍适用）"
+    ]
+  },
+  "exceptions": [
+    "existing_renovation_exempt_from_5_0_4_new_build_slab_thickness（既有住宅改造不适用 §5.0.4“新建住宅建筑”板厚项，但改造卧室/起居室分户隔声按 §6.1.2 核验）"
+  ],
+  "measurement": {
+    "slab_thickness_mm": "新建住宅钢筋混凝土结构实心楼板厚度 >= 100mm（1:1 模型空间直接按 mm 计）",
+    "airborne_sound_db": "卧室分户墙及分户楼板 D_{nT,w} + C >= 50dB；其他分户墙及分户楼板 D_{nT,w} + C >= 48dB",
+    "impact_sound_db": "卧室、起居室楼板计权标准化撞击声压级 <= 65dB（注：原条文未印 L'_{nT,w} 符号）"
+  },
+  "thresholds": {
+    "rc_solid_slab_thickness_min_mm": 100,
+    "bedroom_party_dn_tw_plus_c_min_db": 50,
+    "other_party_dn_tw_plus_c_min_db": 48,
+    "bedroom_living_impact_sound_max_db": 65
+  },
+  "evidence_required": [
+    "project_type",
+    "slab_type",
+    "rc_solid_slab_thickness_mm_if_new_rc_solid",
+    "party_element_room_role",
+    "airborne_dn_tw_plus_c_db",
+    "impact_sound_pressure_level_db_if_bedroom_or_living_slab"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' -> N/A",
+    "step_2_slab_thickness": "若 project_type 缺失 或 slab_type 缺失 -> REVIEW；若 project_type == 'new_build' 且 slab_type == 'rc_solid_slab'：缺失 rc_solid_slab_thickness_mm -> REVIEW，若 < 100 -> FAIL",
+    "step_3_airborne": "若 party_element_room_role 缺失 或 airborne_dn_tw_plus_c_db 缺失 -> REVIEW；若 role == 'bedroom_party' 须 >= 50dB，role == 'other_party' 须 >= 48dB，不满足 -> FAIL",
+    "step_4_impact": "若 party_element_room_role 为涉及卧室/起居室楼板（check_impact_sound == true）：缺失 impact_sound_pressure_level_db -> REVIEW；若 > 65dB -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁在 §5.0.4 条文适用范围中擅自限定“仅现浇”而漏检预制/叠合等钢筋混凝土结构实心楼板（已核原图无“现浇”二字）",
+      "严禁沿用旧规范住宅楼板撞击声 <= 75dB 或卧室分户墙 45dB 的过时限值",
+      "严禁仅凭 100mm 楼板厚度推定楼板撞击声 <= 65dB：结构板厚与声学隔声为独立指标，缺隔声做法/检测依据须返 REVIEW"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 55038-2025 为现行全文强制住宅项目规范；与缺失原件 GB 55031-2022 的交叉核销保持 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["wall.create"],
+    "gap_note": "二维建筑平面图不承载结构板厚（结施）与分户墙/楼板声学隔声构造参数（建施设计说明/声学计算书），缺证一律返 REVIEW。"
+  },
+  "tests_ref": "tests/boundary/RES-SPACE-008.cases.json"
+}

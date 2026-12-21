@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-ELEV-001",
+  "canonical_clause_id": "18J811-1@2018#7.3.1",
+  "description": "消防电梯设置门槛、前室使用面积/短边/乙级防火门及载重/运行时间/每层停靠测试集",
+  "cases": [
+    {
+      "case_id": "FIRE-ELEV-001-B01",
+      "category": "boundary",
+      "name": "36m 高层住宅每防火分区设消防电梯，合用前室 6.0m²、短边 2.4m、FM乙、载重 800kg、60s 每层停靠（边界通过）",
+      "input": {
+        "building_type": "residential",
+        "building_height_m": 36.0,
+        "has_fire_elevator_per_zone": true,
+        "anteroom_type": "shared_residential",
+        "anteroom_usable_area_m2": 6.0,
+        "anteroom_short_side_m": 2.4,
+        "anteroom_door_type": "FM_yi",
+        "stops_every_floor": true,
+        "rated_load_kg": 800,
+        "run_time_1f_to_top_s": 60,
+        "waterproof_firefighter_switch_noncombustible_intercom_ok": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FIRE_ELEVATOR_COMPLIANT",
+      "rationale": "全部指标恰好达到 §7.3.1/7.3.5/7.3.8 下限，PASS。"
+    },
+    {
+      "case_id": "FIRE-ELEV-001-B02",
+      "category": "boundary",
+      "name": "5 层 3200m² 老年人照料设施设消防电梯，独立前室 6.2m²、短边 2.45m、载重 1000kg、45s（触发且通过）",
+      "input": {
+        "building_type": "elderly_care",
+        "floors": 5,
+        "total_area_m2": 3200.0,
+        "has_fire_elevator_per_zone": true,
+        "anteroom_type": "independent",
+        "anteroom_usable_area_m2": 6.2,
+        "anteroom_short_side_m": 2.45,
+        "anteroom_door_type": "FM_yi",
+        "stops_every_floor": true,
+        "rated_load_kg": 1000,
+        "run_time_1f_to_top_s": 45,
+        "waterproof_firefighter_switch_noncombustible_intercom_ok": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "ELDERLY_CARE_FIRE_ELEVATOR_OK",
+      "rationale": "满足 2018 修订增补的老年人照料设施（>=5层且>3000m²）消防电梯要求，PASS。"
+    },
+    {
+      "case_id": "FIRE-ELEV-001-N01",
+      "category": "negative",
+      "name": "35m 住宅与剪刀防烟楼梯间共用前室仅 10.0m²（低于 12.0m² 要求，不通过）",
+      "input": {
+        "building_type": "residential",
+        "building_height_m": 35.0,
+        "has_fire_elevator_per_zone": true,
+        "anteroom_type": "shared_residential_scissor_stair",
+        "anteroom_usable_area_m2": 10.0,
+        "anteroom_short_side_m": 2.4,
+        "anteroom_door_type": "FM_yi",
+        "stops_every_floor": true,
+        "rated_load_kg": 800,
+        "run_time_1f_to_top_s": 50,
+        "waterproof_firefighter_switch_noncombustible_intercom_ok": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "SCISSOR_SHARED_ANTEROOM_BELOW_12M2",
+      "rationale": "§7.3.5(2) 联动 §5.5.28 及 p.213 汇总表要求住宅剪刀梯三合一前室 >=12.0m²，10.0m² 判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-ELEV-001-N02",
+      "category": "negative",
+      "name": "一类高层公建消防电梯前室短边 2.2m 且以防火卷帘替代乙级防火门（不通过）",
+      "input": {
+        "building_type": "public_class_1",
+        "building_height_m": 60.0,
+        "has_fire_elevator_per_zone": true,
+        "anteroom_type": "shared_public_or_highrise_factory",
+        "anteroom_usable_area_m2": 10.5,
+        "anteroom_short_side_m": 2.2,
+        "anteroom_door_type": "fire_shutter",
+        "stops_every_floor": true,
+        "rated_load_kg": 1000,
+        "run_time_1f_to_top_s": 55,
+        "waterproof_firefighter_switch_noncombustible_intercom_ok": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "ANTEROOM_SHORT_SIDE_AND_SHUTTER_FAIL",
+      "rationale": "前室短边 2.2m < 2.4m 且严禁设置防火卷帘，违反 §7.3.5(2)(4) 原强条，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-ELEV-001-N03",
+      "category": "negative",
+      "name": "40m 住宅消防电梯载重仅 630kg 且首层至顶层运行时间 75s（违反 §7.3.8）",
+      "input": {
+        "building_type": "residential",
+        "building_height_m": 40.0,
+        "has_fire_elevator_per_zone": true,
+        "anteroom_type": "independent",
+        "anteroom_usable_area_m2": 6.5,
+        "anteroom_short_side_m": 2.5,
+        "anteroom_door_type": "FM_yi",
+        "stops_every_floor": true,
+        "rated_load_kg": 630,
+        "run_time_1f_to_top_s": 75,
+        "waterproof_firefighter_switch_noncombustible_intercom_ok": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "FIRE_ELEVATOR_LOAD_OR_TIME_FAIL",
+      "rationale": "载重 630kg < 800kg 且运行时间 75s > 60s，违反 §7.3.8(2)(3)，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-ELEV-001-E01",
+      "category": "out_of_scope",
+      "name": "建筑高度 33.0m 的住宅建筑且无超标地下室（恰好不大于 33m，不触发设置）",
+      "input": {
+        "building_type": "residential",
+        "building_height_m": 33.0,
+        "has_underground_trigger": false
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "BELOW_FIRE_ELEVATOR_HEIGHT_THRESHOLD",
+      "rationale": "§7.3.1(1) 为“建筑高度大于 33m 的住宅建筑”，33.0m 不触发，判 N/A。"
+    },
+    {
+      "case_id": "FIRE-ELEV-001-R01",
+      "category": "missing_evidence",
+      "name": "38m 住宅设消防电梯但未提供载重与首层至顶层运行时间参数（缺证）",
+      "input": {
+        "building_type": "residential",
+        "building_height_m": 38.0,
+        "has_fire_elevator_per_zone": true,
+        "anteroom_type": "independent",
+        "anteroom_usable_area_m2": 6.5,
+        "anteroom_short_side_m": 2.5,
+        "anteroom_door_type": "FM_yi",
+        "stops_every_floor": true,
+        "rated_load_kg": null,
+        "run_time_1f_to_top_s": null,
+        "waterproof_firefighter_switch_noncombustible_intercom_ok": true
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_ELEVATOR_PERFORMANCE_SPECS",
+      "rationale": "缺少 §7.3.8(2)(3) 载重与运行时间证据，返回 REVIEW。"
+    }
+  ]
+}

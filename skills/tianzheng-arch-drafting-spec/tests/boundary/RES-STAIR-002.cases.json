@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-STAIR-002",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.2(2)",
+  "description": "住宅公共楼梯踏步宽/高、扶手及水平段栏杆高度、竖杆净距与楼梯井 >110mm 防坠测试集",
+  "cases": [
+    {
+      "case_id": "RES-STAIR-002-B01",
+      "category": "boundary",
+      "name": "踏步 260x175mm、水平段长 500mm、楼梯井 110mm（全边界通过）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "tread_width_mm": 260,
+        "riser_height_mm": 175,
+        "uniform_within_flight": true,
+        "first_last_step_marked": true,
+        "handrail_height_mm": 900,
+        "horizontal_railing_length_mm": 500,
+        "horizontal_railing_height_mm": 900,
+        "vertical_bar_clear_spacing_mm": 110,
+        "stairwell_clear_width_mm": 110,
+        "stairwell_fall_and_climb_protection": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "STAIR_STEP_AND_SAFETY_OK",
+      "rationale": "踏步 260>=260、175<=175，水平段 500mm 未超 500mm，楼梯井 110mm 未超 110mm，全部命中边界 PASS。"
+    },
+    {
+      "case_id": "RES-STAIR-002-P01",
+      "category": "positive",
+      "name": "水平段 600mm 配 1200mm 栏杆、楼梯井 150mm 配防坠防攀措施（触发后合规）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "tread_width_mm": 280,
+        "riser_height_mm": 165,
+        "uniform_within_flight": true,
+        "first_last_step_marked": true,
+        "handrail_height_mm": 950,
+        "horizontal_railing_length_mm": 600,
+        "horizontal_railing_height_mm": 1200,
+        "vertical_bar_clear_spacing_mm": 100,
+        "stairwell_clear_width_mm": 150,
+        "stairwell_fall_and_climb_protection": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "STAIR_STEP_AND_SAFETY_OK",
+      "rationale": "水平段 >500mm 满足 1200mm、楼梯井 >110mm 已配防坠防攀措施，PASS。"
+    },
+    {
+      "case_id": "RES-STAIR-002-B02",
+      "category": "boundary",
+      "name": "踏步宽 259mm（低 1mm 不通过）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "tread_width_mm": 259,
+        "riser_height_mm": 170,
+        "uniform_within_flight": true,
+        "first_last_step_marked": true,
+        "handrail_height_mm": 900,
+        "horizontal_railing_length_mm": 400,
+        "vertical_bar_clear_spacing_mm": 110,
+        "stairwell_clear_width_mm": 100
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "TREAD_WIDTH_BELOW_260",
+      "rationale": "踏步宽度 259mm < 260mm，判 FAIL。"
+    },
+    {
+      "case_id": "RES-STAIR-002-B03",
+      "category": "boundary",
+      "name": "踏步高 176mm（超 1mm 不通过）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "tread_width_mm": 260,
+        "riser_height_mm": 176,
+        "uniform_within_flight": true,
+        "first_last_step_marked": true,
+        "handrail_height_mm": 900,
+        "horizontal_railing_length_mm": 400,
+        "vertical_bar_clear_spacing_mm": 110,
+        "stairwell_clear_width_mm": 100
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "RISER_HEIGHT_EXCEEDS_175",
+      "rationale": "踏步高度 176mm > 175mm，判 FAIL。"
+    },
+    {
+      "case_id": "RES-STAIR-002-N01",
+      "category": "negative",
+      "name": "楼梯井净宽 120mm 未设防坠防攀措施（沿用旧规 200mm 陷阱不通过）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "tread_width_mm": 260,
+        "riser_height_mm": 170,
+        "uniform_within_flight": true,
+        "first_last_step_marked": true,
+        "handrail_height_mm": 900,
+        "horizontal_railing_length_mm": 400,
+        "vertical_bar_clear_spacing_mm": 110,
+        "stairwell_clear_width_mm": 120,
+        "stairwell_fall_and_climb_protection": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_STAIRWELL_FALL_CLIMB_PROTECTION",
+      "rationale": "住宅公共楼梯井净宽 120mm > 110mm 必须采取防坠落与儿童防攀登措施，判 FAIL。"
+    },
+    {
+      "case_id": "RES-STAIR-002-N02",
+      "category": "negative",
+      "name": "水平段栏杆长 600mm 但扶手高仅 1050mm（沿用旧规不通过）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "tread_width_mm": 260,
+        "riser_height_mm": 170,
+        "uniform_within_flight": true,
+        "first_last_step_marked": true,
+        "handrail_height_mm": 900,
+        "horizontal_railing_length_mm": 600,
+        "horizontal_railing_height_mm": 1050,
+        "vertical_bar_clear_spacing_mm": 110,
+        "stairwell_clear_width_mm": 100
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "HORIZONTAL_RAILING_HEIGHT_BELOW_1200",
+      "rationale": "水平段栏杆长度 600mm > 500mm，高度 1050mm < 1200mm，判 FAIL。"
+    },
+    {
+      "case_id": "RES-STAIR-002-E01",
+      "category": "out_of_scope",
+      "name": "套内自用楼梯（不适用公共楼梯条款）",
+      "input": {
+        "building": "residential",
+        "stair_type": "interior_private_stair",
+        "tread_width_mm": 240,
+        "riser_height_mm": 185
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_PUBLIC_STAIR",
+      "rationale": "套内自用楼梯不适用 §4.2.2 公共楼梯条款，判 N/A。"
+    },
+    {
+      "case_id": "RES-STAIR-002-R01",
+      "category": "missing_evidence",
+      "name": "仅平面图缺失剖面踏步高与扶手栏杆详图参数（缺证）",
+      "input": {
+        "building": "residential",
+        "stair_type": "public_stair",
+        "tread_width_mm": 260,
+        "riser_height_mm": null,
+        "uniform_within_flight": true,
+        "first_last_step_marked": null,
+        "handrail_height_mm": null,
+        "horizontal_railing_length_mm": 600,
+        "vertical_bar_clear_spacing_mm": null,
+        "stairwell_clear_width_mm": 100
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_STAIR_SECTION_AND_RAILING_EVIDENCE",
+      "rationale": "平面图缺少踏步高、首末步标志及扶手栏杆参数，必须返 REVIEW。"
+    }
+  ]
+}

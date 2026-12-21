@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "18J811-1@2018#5.5.2",
+  "related_canonical_ids": ["18J811-1@2018#5.5.8", "18J811-1@2018#5.5.25"],
+  "source_id": "atlas_18j811_1",
+  "standard_code": "18J811-1",
+  "underlying_standard_code": "GB 50016-2014(2018)",
+  "version": "2018",
+  "standard_title": "《建筑设计防火规范》图示（按 GB 50016-2014(2018年版)编制）",
+  "mandatory_in_2018_original": true,
+  "is_bold_in_original": {"5.5.2": false, "5.5.8": true, "5.5.25": true},
+  "chapter": "5",
+  "chapter_title": "民用建筑",
+  "section": "5.5",
+  "section_title": "安全疏散和避难",
+  "clause": "5.5.2、5.5.8（表 5.5.8）、5.5.25",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/18J811-1 《建筑设计防火规范》图示.pdf",
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "size_bytes": 98423847,
+    "total_pdf_pages": 276,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [115, 119, 151],
+    "atlas_pages": ["5-48", "5-52", "5-84"],
+    "page_offset_formula": "section_numbered",
+    "cross_page_break": null
+  },
+  "verified_clauses": {
+    "5.5.2": "建筑内的安全出口和疏散门应分散布置，且建筑内每个防火分区或一个防火分区的每个楼层、每个住宅单元每层相邻两个安全出口以及每个房间相邻两个疏散门最近边缘之间的水平距离不应小于5m。",
+    "5.5.8": "公共建筑内每个防火分区或一个防火分区的每个楼层，其安全出口的数量应经计算确定，且不应少于2个。设置1个安全出口或1部疏散楼梯的公共建筑应符合下列条件之一：\n1 除托儿所、幼儿园外，建筑面积不大于200m²且人数不超过50人的单层公共建筑或多层公共建筑的首层；\n2 除医疗建筑，老年人照料设施，托儿所、幼儿园的儿童用房，儿童游乐厅等儿童活动场所和歌舞娱乐放映游艺场所等外，符合表5.5.8规定的公共建筑。",
+    "5.5.25": "住宅建筑安全出口的设置应符合下列规定：\n1 建筑高度不大于27m的建筑，当每个单元任一层的建筑面积大于650m²，或任一户门至最近安全出口的距离大于15m时，每个单元每层的安全出口不应少于2个；\n2 建筑高度大于27m、不大于54m的建筑，当每个单元任一层的建筑面积大于650m²，或任一户门至最近安全出口的距离大于10m时，每个单元每层的安全出口不应少于2个；\n3 建筑高度大于54m的建筑，每个单元每层的安全出口不应少于2个。"
+  },
+  "verified_table_5_5_8": [
+    {"fire_resistance": "grade_1_2", "max_floors": 3, "max_floor_area_m2": 200, "max_upper_occupants": 50, "occupant_scope": "第二、三层的人数之和不超过50人"},
+    {"fire_resistance": "grade_3", "max_floors": 3, "max_floor_area_m2": 200, "max_upper_occupants": 25, "occupant_scope": "第二、三层的人数之和不超过25人"},
+    {"fire_resistance": "grade_4", "max_floors": 2, "max_floor_area_m2": 200, "max_upper_occupants": 15, "occupant_scope": "第二层人数不超过15人"}
+  ],
+  "rule_ids": ["FIRE-EXIT-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 150 DPI L/R split renders of PDF p.115, 119, 151 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50016_18j811_index.json + references/fire/tables/table_5_5_8.md",
+      "diffs_found": [
+        "【高优先级修复】旧表 table_5_5_8.md 彻底遗漏第3行（四级 | 2层 | 200m² | 第二层人数不超过15人）且混入 2 列边缘页签 OCR 乱码；本条文卡已据 p.119 原图完整恢复"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55037-2022"]
+  }
+}

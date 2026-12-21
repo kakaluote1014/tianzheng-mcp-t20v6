@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 55019-2021@2021#2.3.1",
+  "related_canonical_ids": [
+    "GB 55019-2021@2021#2.3.2",
+    "GB 55019-2021@2021#2.3.3",
+    "GB 55019-2021@2021#2.3.4",
+    "GB 55019-2021@2021#2.3.5",
+    "GB 55019-2021@2021#2.8.1",
+    "GB 55019-2021@2021#2.8.3",
+    "GB 55019-2021@2021#2.8.4"
+  ],
+  "source_id": "gb55019_2021",
+  "standard_code": "GB 55019-2021",
+  "version": "2021",
+  "standard_title": "建筑与市政工程无障碍通用规范",
+  "effective_date": "2022-04-01",
+  "mandatory": true,
+  "is_bold_in_original": true,
+  "chapter": "2",
+  "chapter_title": "无障碍通行设施",
+  "section": "2.3 / 2.8",
+  "section_title": "轮椅坡道 / 扶手",
+  "clause": "2.3.1–2.3.5；2.8.1–2.8.4",
+  "source_file": {
+    "relative_path": "GB 55019-2021.pdf",
+    "sha256": "ee78b16e1dec13b83f2361fb4a1bd6a07eb6320b6f82d9082fdbcb9f8c7416bb",
+    "size_bytes": 2930814,
+    "total_pdf_pages": 20,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [6, 9],
+    "printed_pages": [3, 6],
+    "page_offset_formula": "printed_page = pdf_page - 3",
+    "cross_page_break": "§2.3.1–2.3.5 全部在 PDF p.6（印刷页 3）；§2.8.1–2.8.4 全部在 PDF p.9（印刷页 6）"
+  },
+  "verified_clauses": {
+    "2.3.1": "轮椅坡道的坡度和坡段提升高度应符合下列规定：\n1 横向坡度不应大于1：50，纵向坡度不应大于1：12，当条件受限且坡段起止点的高差不大于150mm时，纵向坡度不应大于1：10；\n2 每段坡道的提升高度不应大于750mm。",
+    "2.3.2": "轮椅坡道的通行净宽不应小于1.20m。",
+    "2.3.3": "轮椅坡道的起点、终点和休息平台的通行净宽不应小于坡道的通行净宽，水平长度不应小于1.50m，门扇开启和物体不应占用此范围空间。",
+    "2.3.4": "轮椅坡道的高度大于300mm且纵向坡度大于1：20时，应在两侧设置扶手，坡道与休息平台的扶手应保持连贯。",
+    "2.3.5": "设置扶手的轮椅坡道的临空侧应采取安全阻挡措施。",
+    "2.8.1": "满足无障碍要求的单层扶手的高度应为850mm～900mm；设置双层扶手时，上层扶手高度应为850mm～900mm，下层扶手高度应为650mm～700mm。",
+    "2.8.3": "行动障碍者和视觉障碍者主要使用的楼梯和台阶、轮椅坡道的扶手起点和终点处应水平延伸，延伸长度不应小于300mm；扶手末端应向墙面或向下延伸，延伸长度不应小于100mm。",
+    "2.8.4": "扶手应固定且安装牢固，形状和截面尺寸应易于抓握，截面的内侧边缘与墙面的净距离不应小于40mm。"
+  },
+  "rule_ids": ["ACC-RAMP-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI render of GB 55019-2021.pdf p.6 & p.9 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": null,
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["GB 55019-2021 首次入库；核实 §2.3 无传统坡度分档表，统一简化为 1:12（受限且高差<=150mm 为 1:10）与单段提升 <=750mm"]
+    },
+    "cross_standard_conflict_status": "verified_mandatory_national_code",
+    "cross_standard_missing_sources": []
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "DEPTH-ELEV-001",
+  "canonical_clause_id": "09J801@2009#4.3.5",
+  "description": "建筑立面图必画必标深度（两端轴号、转角轴号、总高度/标高、外装修与图名比例）测试集",
+  "cases": [
+    {
+      "case_id": "DEPTH-ELEV-001-P01",
+      "category": "positive",
+      "name": "常规立面图两端轴号、总高/层次标高、外装修与图名比例齐全（通过）",
+      "input": {
+        "drawing_type": "arch_elevation", "design_stage": "construction_drawing",
+        "is_unfolded_complex_elevation": false, "has_end_axis_numbers": true,
+        "has_total_height_and_floor_elevations": true, "has_exterior_finish_materials": true,
+        "has_drawing_title_and_scale": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "ELEVATION_DEPTH_OK",
+      "rationale": "满足 09J801 §4.3.5 全部立面必标项，PASS。"
+    },
+    {
+      "case_id": "DEPTH-ELEV-001-B01",
+      "category": "boundary",
+      "name": "转折复杂展开立面同时注明两端轴号与转角轴号（通过）",
+      "input": {
+        "drawing_type": "arch_elevation", "design_stage": "construction_drawing",
+        "is_unfolded_complex_elevation": true, "has_end_axis_numbers": true,
+        "has_corner_axis_numbers": true, "has_total_height_and_floor_elevations": true,
+        "has_exterior_finish_materials": true, "has_drawing_title_and_scale": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "UNFOLDED_ELEVATION_DEPTH_OK",
+      "rationale": "展开立面准确注明转角处轴线编号，满足 §4.3.5(1)，PASS。"
+    },
+    {
+      "case_id": "DEPTH-ELEV-001-N01",
+      "category": "negative",
+      "name": "展开立面漏标转角处轴线编号（不通过）",
+      "input": {
+        "drawing_type": "arch_elevation", "design_stage": "construction_drawing",
+        "is_unfolded_complex_elevation": true, "has_end_axis_numbers": true,
+        "has_corner_axis_numbers": false, "has_total_height_and_floor_elevations": true,
+        "has_exterior_finish_materials": true, "has_drawing_title_and_scale": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "UNFOLDED_ELEVATION_MISSING_CORNER_AXES",
+      "rationale": "展开立面漏注转角轴线编号，违反 §4.3.5(1)，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-ELEV-001-N02",
+      "category": "negative",
+      "name": "立面图缺失外装修用料名称/代号标注（不通过）",
+      "input": {
+        "drawing_type": "arch_elevation", "design_stage": "construction_drawing",
+        "is_unfolded_complex_elevation": false, "has_end_axis_numbers": true,
+        "has_total_height_and_floor_elevations": true, "has_exterior_finish_materials": false,
+        "has_drawing_title_and_scale": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_EXTERIOR_FINISH_LABELS",
+      "rationale": "缺失外装修材料代号或索引，违反 §4.3.5(6)，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-ELEV-001-E01",
+      "category": "out_of_scope",
+      "name": "方案阶段建筑效果图立面（非施工图）",
+      "input": { "drawing_type": "arch_elevation", "design_stage": "schematic_design" },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_DESIGN_STAGE",
+      "rationale": "方案阶段不适用施工图深度基准，判 N/A。"
+    },
+    {
+      "case_id": "DEPTH-ELEV-001-R01",
+      "category": "missing_evidence",
+      "name": "未检测立面图是否标注建筑总高与层次控制标高（缺证）",
+      "input": {
+        "drawing_type": "arch_elevation", "design_stage": "construction_drawing",
+        "is_unfolded_complex_elevation": false, "has_end_axis_numbers": true,
+        "has_total_height_and_floor_elevations": null, "has_exterior_finish_materials": true,
+        "has_drawing_title_and_scale": true
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_ELEVATION_HEIGHT_CHECK",
+      "rationale": "缺失立面总高及标高核验结果，返回 REVIEW。"
+    }
+  ]
+}

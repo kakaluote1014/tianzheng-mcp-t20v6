@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "09J801@2009#4.3.7",
+  "related_canonical_ids": [
+    "09J801@2009#4.4.2",
+    "09J801@2009#4.4.3",
+    "09J801@2009#4.4.4"
+  ],
+  "source_id": "atlas_09j801_hd",
+  "standard_code": "09J801",
+  "version": "2009",
+  "standard_title": "民用建筑工程建筑施工图设计深度图样",
+  "effective_date": "2009-12-01",
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "chapter": "4.4",
+  "chapter_title": "详图",
+  "section": "4.3.7 / 4.4.1–4.4.6",
+  "section_title": "详图绘制说明",
+  "clause": "4.3.7（1–6）、4.4.2 墙身详图、4.4.3 楼梯详图、4.4.4 电梯自动扶梯详图",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/09J801_民用建筑工程建筑施工图设计深度图样(高清).pdf",
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "size_bytes": 7349953,
+    "total_pdf_pages": 62,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [33],
+    "atlas_pages": ["33"],
+    "page_offset_formula": "atlas_page = pdf_page",
+    "cross_page_break": null
+  },
+  "verified_clauses": {
+    "4.3.7": "详图。\n1 内外墙、屋面等节点，绘出不同构造层次，表达节能设计内容，标注各材料名称及具体技术要求，注明细部和厚度尺寸等；\n2 楼梯、电梯、厨房、卫生间等局部平面放大和构造详图，注明相关的轴线和轴线编号以及细部尺寸、设施的布置和定位、相互的构造关系及具体技术要求等；\n3 室内外装饰方面的构造、线脚、图案等：标注材料及细部尺寸、与主体结构的连接构造等；\n4 门、窗、幕墙绘制立面图，对开启面积大小和开启方式，与主体结构的连接方式、用料材质、颜色等作出规定；\n5 对另行委托的幕墙、特殊门窗，应提出相应的技术要求；\n6 其他凡在平、立、剖面图或文字说明中无法交待或交待不清的建筑构配件和建筑构造。",
+    "4.4.2": "墙身详图。多以1:20绘制完整的墙身详图（简单工程可在剖面图上用方或圆形框线引出，就近绘制节点详图）。墙身详图一般应表达墙身基础、勒脚墙、门窗口立樘及洞口构造、楼板、阳台、女儿墙、挑檐屋面等构造，并表示建筑节能要求。",
+    "4.4.3": "楼梯详图。楼梯平、剖面详图多以1:50绘制，所注尺寸均为建筑完成面尺寸，宜注明墙轴线号、墙厚与轴线关系尺寸。详图应绘制并标注梯段、休息平台、尺寸和标高，各梯段步数和尺寸，表示上下方向、扶手、栏杆（板）、踏步、梯段侧面、板底装修等做法索引。",
+    "4.4.4": "电梯、自动扶梯详图。1 电梯应绘标准层井道平面和机房层平面，机房楼板留洞先暂按业主选定的样本预留。同时应绘出厅门立面及留洞图。电梯剖面要绘出梯井坑道，不同层高楼层和机房层的剖面，机房顶板上预埋吊钩及荷载，井道墙上轨道预埋件，消防电梯要绘坑底排水和集水坑。2 自动扶梯（含自动人行道）平立剖面宜按1:50绘制，包括起始层平面、标准层平面和顶层平面，将起始层、底坑和标准层、顶层的梯井平面绘注清楚。剖面图应根据各层层高和扶梯速度、角度及厂家型号绘出，底坑宜做成与下层封闭式，以利于防火分隔。无论是电梯还是自动扶梯，均应在图中注明：土建施工应以最终订货后的厂家提供的技术资料作为依据。"
+  },
+  "rule_ids": ["DEPTH-DETAIL-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 200 DPI L/R split render of PDF p.33 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/09j801_depth_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["实质内容 100% 一致；仅 4.3.7 第4、5款分号在旧索引 OCR 误作冒号，4.4.1(3) 使用半角标点"]
+    },
+    "cross_standard_conflict_status": "verified_depth_atlas_note_2016_update",
+    "cross_standard_missing_sources": []
+  }
+}

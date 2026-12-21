@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "CIV-RAMP-001",
+  "title": "民建室内外台阶踏步与非无障碍步行坡道最大坡度、休息平台及临空防护（GB 50352-2019 §6.7.1–6.7.2）",
+  "status": "approved",
+  "canonical_clause_id": "GB 50352-2019@2019#6.7.1",
+  "canonical_clause_ids": [
+    "GB 50352-2019@2019#6.7.1(1)",
+    "GB 50352-2019@2019#6.7.1(2)",
+    "GB 50352-2019@2019#6.7.1(3)",
+    "GB 50352-2019@2019#6.7.1(4)",
+    "GB 50352-2019@2019#6.7.2(1)",
+    "GB 50352-2019@2019#6.7.2(2)",
+    "GB 50352-2019@2019#6.7.2(3)",
+    "GB 50352-2019@2019#6.7.2(4)"
+  ],
+  "clause_card_ref": "data/clauses/gb50352_2019_6_7_1_and_6_7_2.json",
+  "source": {
+    "source_id": "gb50352_2019",
+    "doc_code": "GB 50352-2019",
+    "version": "2019",
+    "clause": "§6.7.1、§6.7.2（纠偏自 §6.6）",
+    "pdf_pages": [
+      35,
+      36
+    ],
+    "printed_pages": [
+      28,
+      29
+    ],
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "verified": true
+  },
+  "level": "SHOULD_OR_MUST",
+  "mandatory": false,
+  "category": "建筑物设计 / 台阶与坡道 / 踏步尺寸、最大坡度与临空防护",
+  "scope": {
+    "building_category": "civil",
+    "element_types": [
+      "step",
+      "pedestrian_ramp"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑室内外普通台阶（公建踏步宽 >=300mm、高 100~150mm、室内 >=2 级、防滑、总高 >700mm 临空防护）与室内外步行坡道（室内坡度 <=1:8 [12.5%]、室外 <=1:10 [10%]、室内水平投影 >15.0m 设休息平台、防滑、总高 >700mm 临空防护）",
+    "out_of_scope": [
+      "vehicle_or_bicycle_ramp（§6.7.2(6) 机动车/非机动车坡道按 JGJ 100 执行，判 N/A）",
+      "auditorium_tiered_aisle_steps（§6.7.1(5) 阶梯教室/体育场馆/影剧院纵走道台阶按专用标准，判 N/A）",
+      "industrial_building（工业建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "wheelchair_accessible_ramp_routed_to_gb55019（§6.7.2(5)：供轮椅使用的无障碍坡道须按 GB 50763 / 现行 GB 55019-2021 执行，本地缺原件返 REVIEW）"
+  ],
+  "measurement": {
+    "unit": "mm_and_ratio",
+    "public_step_min_tread_mm": 300,
+    "public_step_riser_range_mm": [
+      100,
+      150
+    ],
+    "indoor_step_min_count": 2,
+    "indoor_ramp_max_slope_ratio": 0.125,
+    "outdoor_ramp_max_slope_ratio": 0.1,
+    "indoor_ramp_landing_trigger_length_mm": 15000,
+    "open_drop_guard_trigger_height_mm": 700,
+    "cad_model_conversion": "踏步宽高与总高度在 CAD 1:1 模型空间以 mm 实测；坡度 ratio = rise / horizontal_run（1:8 = 0.125, 1:10 = 0.100）。"
+  },
+  "evidence_required": [
+    "building_category",
+    "element_type",
+    "location",
+    "is_wheelchair_accessible_if_ramp",
+    "step_tread_mm_and_riser_mm_if_public_step",
+    "step_count_if_indoor_step",
+    "ramp_slope_ratio_if_ramp",
+    "ramp_horizontal_length_mm_and_has_landing_if_indoor_ramp",
+    "has_anti_slip",
+    "total_height_mm",
+    "has_open_drop_guard_if_height_gt_700"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' 或 element_type in ['vehicle_ramp', 'auditorium_aisle_step'] -> N/A",
+    "step_2_wheelchair": "若 element_type == 'pedestrian_ramp' 且 is_wheelchair_accessible == true -> REVIEW（§6.7.2(5) 须按缺失本地原件 GB 55019-2021 核验）",
+    "step_3_step": "若 element_type == 'step'：校验防滑、总高 >700mm 临空防护；室内校验 step_count >= 2；公建校验 tread >= 300 且 100 <= riser <= 150；缺核心字段返 REVIEW，不满足返 FAIL，全满足返 PASS",
+    "step_4_ramp": "若 element_type == 'pedestrian_ramp'：校验防滑、总高 >700mm 临空防护；室内坡度 <=0.125（1:8）且水平投影 >15000mm 须设休息平台；室外坡度 <=0.10（1:10）；缺字段返 REVIEW，不满足返 FAIL，全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁用普通室外坡道 1:10 替代无障碍轮椅坡道（无障碍坡道通常更缓如 1:12 且带单段高差限制，本地缺 GB 55019-2021 须返 REVIEW）",
+      "严禁将天正 TStep 默认自带平台深 1200mm 当作坡道休息平台规范值"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55019-2021（p.6）已核销并落地 ACC-RAMP-001；非无障碍普通台阶坡道仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§2.3.1-2.3.5",
+          "§2.4.1"
+        ],
+        "pdf_pages": [
+          6
+        ],
+        "printed_pages": [
+          3
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55019-2021 §2.3 已填补无障碍轮椅坡道缺口：纵坡 <=1:12（受限且高差 <=150mm 时 <=1:10）、横坡 <=1:50、单段提升高 <=750mm、净宽 >=1.20m、起终及休息平台长 >=1.50m，已独立建卡 ACC-RAMP-001"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "step.create",
+      "ramp.create",
+      "document.readback"
+    ],
+    "gap_note": "可读取台阶踏步数/宽高及坡道长高推算坡度，但防滑构造与临空面栏杆须结合详图核查。"
+  },
+  "tests_ref": "tests/boundary/CIV-RAMP-001.cases.json"
+}

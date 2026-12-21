@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-DOOR-002",
+  "title": "住宅厨卫/封闭阳台地面高差及户门门槛与内外高差",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.12",
+  "clause_card_ref": "data/clauses/gb55038_2025_4_1_12.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.1.12",
+    "pdf_pages": [
+      13
+    ],
+    "printed_pages": [
+      10
+    ],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 套内空间 / 室内高差与户门门槛",
+  "scope": {
+    "building": "residential",
+    "transition_locations": [
+      "unit_entry_door",
+      "kitchen_adjacent",
+      "bathroom_adjacent",
+      "enclosed_balcony_adjacent"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "住宅套内厨房、卫生间、封闭阳台与相邻空间地面高差，以及住宅户门的门槛高度与户门内外地面高差",
+    "out_of_scope": [
+      "open_balcony_adjacent（开敞式阳台未列入本条“封闭阳台”限定，本规则判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "zero_height_diff_no_slope_needed（当厨卫/封闭阳台与相邻空间地面高差为 0mm 时无需额外斜坡过渡；存在非零高差 0 < diff <= 15mm 时须以斜坡过渡）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "metrics": {
+      "wet_or_enclosed_balcony_level_diff_mm": "厨房/卫生间/封闭阳台完成面与相邻空间完成面绝对高差（mm），须 <= 15 且有高差时采用斜坡过渡",
+      "unit_entry_threshold_height_mm": "户门门槛凸出高度（mm），须 <= 15",
+      "unit_entry_indoor_outdoor_level_diff_mm": "户门内外完成面高差（mm），须 <= 15"
+    },
+    "source_value_raw": "0.015m",
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（0.015m = 15mm）。"
+  },
+  "operator": "<=",
+  "threshold": 15,
+  "evidence_required": [
+    "transition_location",
+    "level_diff_mm",
+    "slope_transition_provided_if_wet_or_enclosed_balcony_and_diff_gt_0",
+    "threshold_height_mm_if_unit_entry_door"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 transition_location 不在适用集合 -> N/A",
+    "step_2_unit_entry": "若 transition_location == 'unit_entry_door'：若 threshold_height_mm 或 level_diff_mm 缺失 -> REVIEW；若 threshold_height_mm > 15 或 level_diff_mm > 15 -> FAIL；否则 PASS",
+    "step_3_wet_or_balcony": "若 transition_location 在 [kitchen_adjacent, bathroom_adjacent, enclosed_balcony_adjacent]：若 level_diff_mm 缺失 -> REVIEW；若 level_diff_mm > 15 -> FAIL；若 level_diff_mm > 0 且 slope_transition_provided 缺失 -> REVIEW；若 level_diff_mm > 0 且 slope_transition_provided == false -> FAIL；否则 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁仅凭平面建筑完成面标高相同而忽略户门门槛构件高度（门槛高与内外高差须分别 <= 15mm）",
+      "严禁将开敞阳台套用本条“封闭阳台”条款，亦严禁把非零高差（如 15mm）做成直角台阶而不做斜坡过渡"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55019-2021 §2.5.3（p.7）已核销（补充无障碍斜面坡度 <=1:10 量化值）；仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§2.5.3"
+        ],
+        "pdf_pages": [
+          7
+        ],
+        "printed_pages": [
+          4
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55019-2021 §2.5.3 与 GB 55038-2025 §4.1.12 高度一致（高差 <=15mm 并斜面过渡），且进一步量化斜面纵向坡度不应大于 1:10 并明确不应设挡块和门槛"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "symbol.elevation",
+      "opening.create"
+    ],
+    "gap_note": "当前天正 MCP 平面回读无门槛截面高度、斜坡过渡详图构造及相邻房间完成面精细标高差语义，须由详图/建筑做法表参数输入或返 REVIEW。"
+  },
+  "tests_ref": "tests/boundary/RES-DOOR-002.cases.json"
+}

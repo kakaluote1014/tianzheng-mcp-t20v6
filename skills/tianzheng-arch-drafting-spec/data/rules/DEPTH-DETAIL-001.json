@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "DEPTH-DETAIL-001",
+  "title": "墙身剖面与楼梯/电梯及机房详图必画必标深度要求（09J801 §4.3.7 / §4.4.2–4.4.4）",
+  "canonical_clause_id": "09J801@2009#4.3.7",
+  "canonical_clause_ids": [
+    "09J801@2009#4.3.7(1)",
+    "09J801@2009#4.3.7(2)",
+    "09J801@2009#4.4.2",
+    "09J801@2009#4.4.3",
+    "09J801@2009#4.4.4"
+  ],
+  "clause_card_ref": "data/clauses/atlas_09j801_2009_4_3_7_and_4_4_2_4.json",
+  "source": {
+    "source_id": "atlas_09j801_hd",
+    "doc_code": "09J801",
+    "version": "2009",
+    "clause": "§4.3.7、§4.4.2、§4.4.3、§4.4.4",
+    "pdf_pages": [33],
+    "atlas_pages": ["33"],
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "施工图深度 / 详图 / 墙身、楼梯与电梯机房详图",
+  "scope": {
+    "design_stage": "construction_drawing",
+    "detail_types": ["wall_section", "stair_detail", "elevator_and_machine_room_detail"]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑施工图阶段墙身详图（1:20 构造层次+节能材料厚度）、楼梯平剖面详图（1:50 建筑完成面尺寸+轴号+步数/标高/上下方向/做法索引）与电梯及机房详图（井道与机房平面/楼板留洞/厅门立面/剖面底坑与变层高/顶板预埋吊钩及荷载/轨道预埋件/消防电梯底坑排水与集水坑/厂家资料施工确认注）",
+    "out_of_scope": [
+      "schematic_or_preliminary_stage（方案或初步设计阶段不强制达到施工图详图深度，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "simple_project_wall_node_callout_on_section（§4.4.2：简单工程可在剖面图上用方/圆形框线引出，就近绘制节点详图）",
+    "non_fire_elevator_pit_sump_not_mandatory_by_4_4_4（非消防电梯不强制触发 §4.4.4 消防电梯专用坑底排水和集水坑表达）"
+  ],
+  "measurement": {
+    "unit": "scale_and_completeness",
+    "typical_scales": {
+      "wall_section": "1:20",
+      "stair_detail": "1:50",
+      "escalator_detail": "1:50",
+      "local_room_detail": "1:50~1:20"
+    },
+    "cad_model_conversion": "详图尺寸标注均为建筑完成面实测尺寸（1:1 mm 模型空间）；图纸比例 1:20 / 1:50 仅影响文字字高与线宽乘数（如 1:50 下 3.5mm 纸面字高对应 175mm 模型字高）。"
+  },
+  "evidence_required": [
+    "design_stage",
+    "detail_type",
+    "wall_layers_energy_material_thickness_if_wall",
+    "stair_finished_dims_axis_steps_elevations_indices_if_stair",
+    "elevator_shaft_machineroom_plan_openings_section_hook_embeds_note_if_elevator",
+    "is_fire_elevator_and_pit_drainage_drawn_if_elevator"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 design_stage != 'construction_drawing' -> N/A",
+    "step_2_wall": "若 detail_type == 'wall_section'：缺失墙身构造层次/节能内容/材料厚度或节点范围核查字段 -> REVIEW；任一必标项为 false -> FAIL；全为 true -> PASS",
+    "step_3_stair": "若 detail_type == 'stair_detail'：须注明建筑完成面尺寸（非结构毛面尺寸）、轴线与墙厚关系、梯段/休息平台尺寸标高、各梯段步数、上下方向与栏杆踏步装修索引；缺失返 REVIEW，违背返 FAIL，全满足返 PASS",
+    "step_4_elevator": "若 detail_type == 'elevator_and_machine_room_detail'：须含井道及机房平面/楼板留洞、厅门立面留洞、含坑道与变层高剖面、机房顶板吊钩及荷载、轨道预埋件、厂家最终资料确认注（消防电梯另须绘坑底排水与集水坑）；缺失返 REVIEW，缺漏项为 false 返 FAIL，全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁在楼梯建筑详图中混标结构毛面尺寸而不注明建筑完成面尺寸（§4.4.3 明确“所注尺寸均为建筑完成面尺寸”）",
+      "严禁在电梯详图中遗漏“土建施工应以最终订货后的厂家提供的技术资料作为依据”声明及消防电梯坑底集水坑"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_depth_atlas",
+    "missing_local_sources": [],
+    "note": "09J801 HD p.33 原图逐字核实；需注意 2016 版《建筑工程设计文件编制深度规定》已发布，但 §4.3.7 详图核心深度要求完全延续。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["stair.rect_create", "document.readback"],
+    "gap_note": "墙身 1:20 节点、机房顶板吊钩荷载注记与厂家最终资料免责声明须结合详图图纸文本审查。"
+  },
+  "tests_ref": "tests/boundary/DEPTH-DETAIL-001.cases.json"
+}

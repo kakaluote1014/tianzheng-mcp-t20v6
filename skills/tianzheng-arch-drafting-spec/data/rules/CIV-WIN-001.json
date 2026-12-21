@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "CIV-WIN-001",
+  "title": "民建临空外窗低窗台防护（公建 >= 0.80m，住宅交由 GB 55038 0.90m）与公共走道外开窗防撞（>= 2.00m）",
+  "status": "approved",
+  "canonical_clause_id": "GB 50352-2019@2019#6.11.6",
+  "canonical_clause_ids": [
+    "GB 50352-2019@2019#6.11.6(2)",
+    "GB 50352-2019@2019#6.11.6(3)",
+    "GB 50352-2019@2019#6.11.6(4)",
+    "GB 50352-2019@2019#6.11.7"
+  ],
+  "clause_card_ref": "data/clauses/gb50352_2019_6_11_6_and_6_11_7.json",
+  "source": {
+    "source_id": "gb50352_2019",
+    "doc_code": "GB 50352-2019",
+    "version": "2019",
+    "clause": "§6.11.6 第2–4款、§6.11.7",
+    "pdf_pages": [42],
+    "printed_pages": [35],
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "建筑物设计 / 门窗 / 低窗台防护与公共走道外开窗防撞",
+  "scope": {
+    "building_category": "civil",
+    "window_contexts": ["public_corridor_opening_window", "public_building_open_drop_window", "non_residential_living_open_drop_window"]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑公共走道开向走道窗扇底面高度防撞（>= 2000mm）与公共建筑临空外窗低窗台防护（>= 800mm；凸窗 <=450mm 自窗台起 >=900mm、>450mm 起 >=600mm）；住宅建筑临空外窗/凸窗优先适用现行全文强制 GB 55038-2025 §4.1.16（RES-SPACE-006，0.90m 且凸窗须贴外窗设置）",
+    "out_of_scope": [
+      "residential_open_drop_window（住宅临空外窗须按现行全文强制 RES-SPACE-006 / GB 55038-2025 §4.1.16 核验，避免与公建 0.80m 混用，本规则路由判 N/A；但住宅公共走道窗防撞可适用 §6.11.6(2)）",
+      "industrial_building（工业建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "public_building_standard_window_sill_ge_800mm（公建普通临空外窗窗台距楼地面净高 >= 800mm 时不触发额外防护设施，判 PASS）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "corridor_window_clearance": "公共走道窗扇开启时不得影响人员通行，且窗扇底面距走道地面高度 >= 2000mm",
+    "public_building_open_drop_sill": "普通窗窗台净高 < 800mm 时须设防护设施，由地面起算 >= 800mm；凸窗窗台 <= 450mm 从窗台面起算 >= 900mm，> 450mm 从窗台面起算 >= 600mm",
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（2.0m=2000mm, 0.8m=800mm, 0.9m=900mm, 0.45m=450mm, 0.6m=600mm）。"
+  },
+  "evidence_required": [
+    "building_category",
+    "building_subtype",
+    "check_mode",
+    "corridor_sash_bottom_height_mm_if_corridor_window",
+    "corridor_sash_obstructs_passage_if_corridor_window",
+    "window_type_if_open_drop",
+    "sill_height_mm_if_open_drop",
+    "guard_present_and_height_mm_if_low_sill"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' -> N/A；若 check_mode == 'open_drop_sill' 且 building_subtype == 'residential' -> N/A（转 RES-SPACE-006 / GB 55038-2025）",
+    "step_2_corridor_window": "若 check_mode == 'public_corridor_window'：缺失 corridor_sash_bottom_height_mm 或 corridor_sash_obstructs_passage -> REVIEW；若 obstructs == true 或 bottom_height < 2000 -> FAIL；否则 PASS",
+    "step_3_open_drop_sill": "若 check_mode == 'open_drop_sill'（公建等非住宅民建）：缺失 window_type 或 sill_height_mm -> REVIEW；普通窗 sill >= 800 -> PASS，否则须 guard_present==true 且 guard_height_mm >= 800（缺失返 REVIEW，不满足返 FAIL）；凸窗缺失 guard_present/guard_height_mm -> REVIEW，sill <= 450 须 >= 900，sill > 450 须 >= 600，不满足返 FAIL，满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁把公建 800mm 低窗台标准错用到住宅建筑（住宅必须按 GB 55038-2025 §4.1.16 900mm 且贴外窗设置执行）",
+      "严禁在 GB 50352-2019 §6.11.6 原文中编造“可踏部位起算”字样（已核原图 p.42 为“由地面起算”；可登踏面起算源自 GB 55038-2025 §4.1.16 及待补 GB 55031-2022）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 50352-2019 原强条已由 GB 55031-2022 整合升级；公建低窗台与走道外开窗现行强条核销因本地缺 GB 55031-2022 原件保持 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": ["opening.create", "document.readback"],
+    "gap_note": "平面门窗对象可回读窗台高与窗洞宽，但开启扇向走道外开碰撞及护窗栏杆高度须结合门窗立面与墙身大样证据。"
+  },
+  "tests_ref": "tests/boundary/CIV-WIN-001.cases.json"
+}

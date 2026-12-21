@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "AUDIT-ERR-001",
+  "canonical_clause_id": "05SJ807@2005#2-3(2.1-3)",
+  "description": "05SJ807 施工图高频错漏防错核查（标高漏标、变层高/非剖切梯段楼梯净高、室内单级踏步、疏散门与变形缝防火门）测试集",
+  "cases": [
+    {
+      "case_id": "AUDIT-ERR-001-B01",
+      "category": "boundary",
+      "name": "底层与标准层层高不同处楼梯完成面平台净高 2000mm、梯段净高 2200mm（含 300mm 延伸且已复核非剖切梯段，通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "audit_mode": "stair_headroom_and_unsectioned_flight_trap",
+        "measured_from_finished_surface": true,
+        "includes_300mm_nosing_extension": true,
+        "unsectioned_flight_checked": true,
+        "landing_headroom_mm": 2000,
+        "flight_headroom_mm": 2200
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "STAIR_HEADROOM_AUDIT_PASS",
+      "rationale": "扣除建筑面层并复核非剖切面后，平台 >=2000mm 且梯段 >=2200mm，PASS。"
+    },
+    {
+      "case_id": "AUDIT-ERR-001-P01",
+      "category": "positive",
+      "name": "变形缝附近防火门设于楼层较多一侧且开启后不跨越变形缝，人员密集外开平开门内外 1400mm 无踏步（通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "audit_mode": "evac_door_swing_setback_and_deformation_joint",
+        "is_swing_door_outward": true,
+        "is_auto_or_revolving_only": false,
+        "is_assembly_exit": true,
+        "no_step_zone_mm": 1400,
+        "near_deformation_joint": true,
+        "fire_door_on_taller_side": true,
+        "door_leaf_crosses_joint": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "EVAC_DOOR_AND_JOINT_AUDIT_PASS",
+      "rationale": "满足 05SJ807 4-32~4-34 全部疏散门与变形缝防错要点，PASS。"
+    },
+    {
+      "case_id": "AUDIT-ERR-001-N01",
+      "category": "negative",
+      "name": "总图竖向布置漏标 ±0.00 绝对标高依据与地下车库出入口地面标高（不通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "audit_mode": "vertical_elevation_completeness",
+        "has_zero_absolute_basis": false,
+        "has_surrounding_and_building_ground_elevations": true,
+        "has_garage_and_civil_defense_exit_elevations": false,
+        "has_drainage_slope_arrows": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "VERTICAL_ELEVATION_OMISSION_ERROR",
+      "rationale": "命中 05SJ807 1-2② 高频标高漏标错漏，判 FAIL。"
+    },
+    {
+      "case_id": "AUDIT-ERR-001-N02",
+      "category": "negative",
+      "name": "办公楼大堂室内错层高差仅设 1 级踏步（未按坡道设置，不通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "audit_mode": "indoor_step_split_level_transition",
+        "indoor_step_count": 1,
+        "uses_ramp_instead": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "INDOOR_SINGLE_STEP_ERROR",
+      "rationale": "命中 05SJ807 2-5① 室内出现一级踏步高差错漏，判 FAIL。"
+    },
+    {
+      "case_id": "AUDIT-ERR-001-N03",
+      "category": "negative",
+      "name": "主门厅安全出口仅设电子感应自动门，且变形缝防火门开启后跨越变形缝（不通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "audit_mode": "evac_door_swing_setback_and_deformation_joint",
+        "is_swing_door_outward": false,
+        "is_auto_or_revolving_only": true,
+        "is_assembly_exit": true,
+        "no_step_zone_mm": 1000,
+        "near_deformation_joint": true,
+        "fire_door_on_taller_side": false,
+        "door_leaf_crosses_joint": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "EVAC_DOOR_AUTO_ONLY_AND_JOINT_CROSSING",
+      "rationale": "命中 05SJ807 4-33① 与 4-34② 多项严重防火疏散错漏，判 FAIL。"
+    },
+    {
+      "case_id": "AUDIT-ERR-001-E01",
+      "category": "out_of_scope",
+      "name": "概念方案草图阶段尚未出施工图（不适用施工图高频错漏终审）",
+      "input": {
+        "design_stage": "schematic_design",
+        "audit_mode": "vertical_elevation_completeness"
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NON_CD_STAGE",
+      "rationale": "本防错核查适用于施工图阶段，方案阶段判 N/A。"
+    },
+    {
+      "case_id": "AUDIT-ERR-001-R01",
+      "category": "missing_evidence",
+      "name": "变层高楼梯仅检查了剖切面梯段净高 2250mm，但未核查非剖切面梯段净高（缺证）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "audit_mode": "stair_headroom_and_unsectioned_flight_trap",
+        "measured_from_finished_surface": true,
+        "includes_300mm_nosing_extension": true,
+        "unsectioned_flight_checked": null,
+        "landing_headroom_mm": 2100,
+        "flight_headroom_mm": 2250
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "UNSECTIONED_FLIGHT_HEADROOM_UNVERIFIED",
+      "rationale": "05SJ807 2-3 提示3 明确变层高楼梯须同时复核非剖切面梯段净高，未核查返回 REVIEW。"
+    }
+  ]
+}

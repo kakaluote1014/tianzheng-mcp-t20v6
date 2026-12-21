@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-SPACE-002",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.2(2)",
+  "description": "新建住宅卧室/起居室（平顶含局部降顶与坡屋顶）及厨卫室内净高测试集",
+  "cases": [
+    {
+      "case_id": "RES-SPACE-002-B01",
+      "category": "boundary",
+      "name": "平顶卧室主体净高 2600mm、局部 2200mm 且占比 0.33（边界通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build", "room_type": "bedroom",
+        "is_pitched_roof_space": false, "clear_height_mm": 2600,
+        "local_min_clear_height_mm": 2200, "below_2600_area_ratio": 0.33
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "BEDROOM_LIVING_CLEAR_HEIGHT_OK",
+      "rationale": "主体 >= 2600mm，局部 >= 2200mm，局部低于 2600mm 占比 0.33 <= 1/3，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-002-P01",
+      "category": "positive",
+      "name": "坡屋顶起居室净高 >=2200mm 面积占比 0.50（第3款例外通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build", "room_type": "living_room",
+        "is_pitched_roof_space": true, "ge_2200_area_ratio": 0.5
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "PITCHED_ROOF_CLEAR_HEIGHT_OK",
+      "rationale": "坡屋顶空间净高不低于 2.20m 的使用面积占 1/2，满足 §4.1.2(3) PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-002-B02",
+      "category": "boundary",
+      "name": "平顶卧室局部净高 2200mm 但低于 2600mm 面积占比 0.34 > 1/3（不通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build", "room_type": "bedroom",
+        "is_pitched_roof_space": false, "clear_height_mm": 2650,
+        "local_min_clear_height_mm": 2200, "below_2600_area_ratio": 0.34
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "BELOW_2600_AREA_RATIO_EXCEEDS_ONE_THIRD",
+      "rationale": "局部低于 2.60m 面积占比超过 1/3，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-002-B03",
+      "category": "boundary",
+      "name": "厨房室内净高 2199mm（低 1mm 不通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build", "room_type": "kitchen",
+        "clear_height_mm": 2199
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "KITCHEN_BATHROOM_CLEAR_HEIGHT_BELOW_2200",
+      "rationale": "厨房净高 2199mm < 2200mm，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-002-N01",
+      "category": "negative",
+      "name": "坡屋顶卧室净高 >=2200mm 面积占比仅 0.45 < 1/2（不通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build", "room_type": "bedroom",
+        "is_pitched_roof_space": true, "ge_2200_area_ratio": 0.45
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "PITCHED_ROOF_AREA_RATIO_BELOW_HALF",
+      "rationale": "坡屋顶卧起室 >= 2.20m 使用面积占比 0.45 < 0.5，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-002-E01",
+      "category": "out_of_scope",
+      "name": "套内贮藏室（不在 §4.1.2 卧室/起居室/厨卫范围内）",
+      "input": {
+        "building": "residential", "project_type": "new_build", "room_type": "storage",
+        "clear_height_mm": 2100
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_ROOM_TYPE",
+      "rationale": "贮藏室未在 §4.1.2(2)-(4) 列明，判 N/A。"
+    },
+    {
+      "case_id": "RES-SPACE-002-R01",
+      "category": "missing_evidence",
+      "name": "平顶起居室缺局部最低净高与降顶面积占比（缺证）",
+      "input": {
+        "building": "residential", "project_type": "new_build", "room_type": "living_room",
+        "is_pitched_roof_space": false, "clear_height_mm": 2700,
+        "local_min_clear_height_mm": null, "below_2600_area_ratio": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_LOCAL_CLEAR_HEIGHT_EVIDENCE",
+      "rationale": "缺局部降顶净高及面积占比数据，返回 REVIEW。"
+    }
+  ]
+}

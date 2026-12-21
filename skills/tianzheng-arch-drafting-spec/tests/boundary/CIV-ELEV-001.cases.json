@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "CIV-ELEV-001",
+  "canonical_clause_id": "GB 50352-2019@2019#6.9.1(7)",
+  "description": "民用建筑候梯厅最小深度、公建4台梯群底线、双侧排列严格上限及转角贴邻禁区测试集",
+  "cases": [
+    {
+      "case_id": "CIV-ELEV-001-B01",
+      "category": "boundary",
+      "name": "公建4台单侧排列电梯（B_max=1500mm，1.5B=2250mm），候梯厅恰好 2400mm（满足4台 >=2400mm 底线）",
+      "input": {
+        "building_category": "civil",
+        "has_elevator": true,
+        "elevator_type": "public",
+        "arrangement": "multi_single_side",
+        "bank_elevator_count": 4,
+        "car_depth_b_mm": 1500,
+        "lobby_depth_mm": 2400,
+        "corner_adjacent_layout": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "ELEVATOR_LOBBY_DEPTH_COMPLIANT",
+      "rationale": "max(1.5*1500, 2400) = 2400mm，实测 2400mm >= 2400mm，PASS。"
+    },
+    {
+      "case_id": "CIV-ELEV-001-B02",
+      "category": "boundary",
+      "name": "住宅多台双侧对置电梯（两侧 B_max 均 1600mm，和 3200mm），候梯厅 3400mm（满足 >=3200 且 <3500）",
+      "input": {
+        "building_category": "civil",
+        "has_elevator": true,
+        "elevator_type": "residential",
+        "arrangement": "multi_double_side",
+        "car_depth_b_mm": 1600,
+        "opposite_car_depth_b_mm": 1600,
+        "lobby_depth_mm": 3400,
+        "corner_adjacent_layout": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RES_DOUBLE_SIDE_LOBBY_OK",
+      "rationale": "3200 <= 3400 < 3500mm，满足表 6.9.1 住宅双侧对置上下限，PASS。"
+    },
+    {
+      "case_id": "CIV-ELEV-001-N01",
+      "category": "negative",
+      "name": "公建4台单侧排列电梯（B_max=1500mm）候梯厅仅 2300mm（低于 4 台底线 2400mm，不通过）",
+      "input": {
+        "building_category": "civil",
+        "has_elevator": true,
+        "elevator_type": "public",
+        "arrangement": "multi_single_side",
+        "bank_elevator_count": 4,
+        "car_depth_b_mm": 1500,
+        "lobby_depth_mm": 2300,
+        "corner_adjacent_layout": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "PUBLIC_4_CAR_LOBBY_BELOW_2400",
+      "rationale": "表 6.9.1 规定公建 4 台单侧排列候梯厅应 >=2400mm，2300mm 判 FAIL。"
+    },
+    {
+      "case_id": "CIV-ELEV-001-N02",
+      "category": "negative",
+      "name": "住宅双侧对置电梯候梯厅宽达 3500mm（触犯表 6.9.1 严格上限 <3.5m，不通过）",
+      "input": {
+        "building_category": "civil",
+        "has_elevator": true,
+        "elevator_type": "residential",
+        "arrangement": "multi_double_side",
+        "car_depth_b_mm": 1600,
+        "opposite_car_depth_b_mm": 1600,
+        "lobby_depth_mm": 3500,
+        "corner_adjacent_layout": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "RES_DOUBLE_SIDE_LOBBY_EXCEEDS_MAX",
+      "rationale": "表 6.9.1 原文规定住宅双侧排列候梯厅深度严格 <3.5m，3500mm 不满足，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-ELEV-001-N03",
+      "category": "negative",
+      "name": "两台电梯在转角处呈 90° 贴邻布置（违反 §6.9.1(8)，不通过）",
+      "input": {
+        "building_category": "civil",
+        "has_elevator": true,
+        "elevator_type": "public",
+        "arrangement": "single",
+        "car_depth_b_mm": 1600,
+        "lobby_depth_mm": 2600,
+        "corner_adjacent_layout": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "ELEVATOR_CORNER_ADJACENT_FORBIDDEN",
+      "rationale": "§6.9.1(8) 规定电梯不应在转角处贴邻布置，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-ELEV-001-E01",
+      "category": "out_of_scope",
+      "name": "未设电梯的多层民用建筑（不适用）",
+      "input": {
+        "building_category": "civil",
+        "has_elevator": false
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "NO_ELEVATOR_PRESENT",
+      "rationale": "建筑未设置电梯，判 N/A。"
+    },
+    {
+      "case_id": "CIV-ELEV-001-R01",
+      "category": "missing_evidence",
+      "name": "仅给出候梯厅深度 2100mm 但缺失轿厢深度 B 参数（缺证）",
+      "input": {
+        "building_category": "civil",
+        "has_elevator": true,
+        "elevator_type": "public",
+        "arrangement": "single",
+        "car_depth_b_mm": null,
+        "lobby_depth_mm": 2100,
+        "corner_adjacent_layout": false
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_CAR_DEPTH_B",
+      "rationale": "无法核算 >=1.5B 条件，返回 REVIEW。"
+    }
+  ]
+}

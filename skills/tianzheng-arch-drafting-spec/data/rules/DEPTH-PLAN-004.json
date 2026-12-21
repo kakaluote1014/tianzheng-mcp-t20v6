@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "DEPTH-PLAN-004",
+  "title": "建筑平面图房间名称、住宅使用/阳台面积、防火分区界线与图名比例必标要素",
+  "status": "approved",
+  "canonical_clause_id": "09J801@2009#4.3.4(14)",
+  "canonical_clause_ids": [
+    "09J801@2009#4.3.4(1)",
+    "09J801@2009#4.3.4(14)",
+    "09J801@2009#4.3.4(15)",
+    "09J801@2009#4.3.4(19)",
+    "09J801@2009#4.1.1-4(10)",
+    "09J801@2009#4.1.1-4(11)",
+    "09J801@2009#4.1.1-4(13)"
+  ],
+  "clause_card_ref": "data/clauses/atlas_09j801_2009_4_3_4_and_4_1_1.json",
+  "source": {
+    "source_id": "atlas_09j801_hd",
+    "doc_code": "09J801",
+    "unified_id": "GJBT-1117",
+    "version": "2009",
+    "clause": "§4.3.4 第1/14/15/19款、补充说明 4.1.1-4(10)/(11)/(13)",
+    "pdf_pages": [
+      15,
+      17
+    ],
+    "atlas_pages": [
+      "15",
+      "17"
+    ],
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "施工图深度 / 建筑平面图 / 房间面积、防火分区与图名比例",
+  "scope": {
+    "drawing_type": "arch_floor_plan",
+    "design_stage": "construction_drawing"
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑施工图各层建筑平面图（住宅与公建）的房间名称、住宅使用/阳台面积、防火分区表达及图名比例标注",
+    "out_of_scope": [
+      "schematic_or_preliminary_plan（非施工图阶段，判 N/A）",
+      "roof_plan_without_rooms（无房间的屋面平面图不适用室内房间面积与多防火分区要求，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "single_fire_compartment_omits_boundary_line_and_area（4.3.4(14) 明确：如本层仅为一个防火分区，可不注防火分区面积且可不画内部分隔粗点划线）",
+    "fire_compartment_drawn_on_separate_sheet（4.3.4(14) 允许防火分区宜单独成图或以简图形式表示，若已单独出防火分区示意图并在图集目录/说明关联，平面本体不因未叠画粗点划线判 FAIL）",
+    "non_residential_omits_dwelling_usable_and_balcony_areas（非住宅建筑不强制标各房间使用面积/阳台面积，宜在图名下注本层建筑面积）"
+  ],
+  "measurement": {
+    "required_elements": {
+      "room_names_or_codes": "各类建筑平面均须注明房间名称或编号",
+      "residential_areas": "住宅平面须标注各房间使用面积、阳台面积（单元组合图并注套型及本层建筑面积）",
+      "fire_compartment_representation": "本层有 >=2 个防火分区且未单独出防火分区图时，须用粗点划线绘出分界线并标注分区序号、建筑面积及安全出口示意",
+      "drawing_title_and_scale": "每张平面图必须标注图纸名称与比例（如 1:100 / 1:50）"
+    },
+    "paper_vs_model_conversion": "图名字高在天正/CAD 普通文字 annotation.mtext 中须传模型 mm（model_mm = paper_mm × S，如 1:100 图名 500~700mm、房间名 250~350mm）；防火分区粗点划线打印线宽由 CTB/图层控制，严禁随 S 放大。"
+  },
+  "evidence_required": [
+    "building_type",
+    "floor_role",
+    "has_room_names_or_codes",
+    "has_drawing_title_and_scale",
+    "has_residential_room_and_balcony_areas_if_residential",
+    "fire_compartment_count",
+    "fire_compartment_separate_sheet_if_multi",
+    "has_fire_zone_dash_dot_boundary_and_area_if_multi_on_plan"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 drawing_type != 'arch_floor_plan' 或 design_stage != 'construction_drawing' 或 floor_role == 'roof_plan' -> N/A",
+    "step_2_basic": "若 building_type / has_room_names_or_codes / has_drawing_title_and_scale / fire_compartment_count 任一缺失 -> REVIEW；若 has_room_names_or_codes == false 或 has_drawing_title_and_scale == false -> FAIL",
+    "step_3_residential_areas": "若 building_type == 'residential'：缺失 has_residential_room_and_balcony_areas -> REVIEW；若 == false -> FAIL",
+    "step_4_fire_zones": "若 fire_compartment_count >= 2：若 fire_compartment_separate_sheet 缺失 -> REVIEW；若 == false（未单独成图）：缺失 has_fire_zone_dash_dot_boundary_and_area -> REVIEW，若 == false -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁在住宅施工图平面仅标房间名称而漏标各房间使用面积与阳台面积（4.3.4(15) 明确要求）",
+      "严禁把单一防火分区误判为漏画防火分区界线（4.3.4(14) 显式豁免单防火分区可不注分区面积），亦严禁多防火分区既无单独防火分区图又未在平面以粗点划线标界线与面积",
+      "严禁仅凭图面绘制了防火分区线就推定防火分区面积数值合规（防火分区面积限值合规须另按 GB 50016 / GB 55037 核验）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022 §4.1.2（p.16）已核销；房间面积与通用图示深度仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§4.1.2"
+        ],
+        "pdf_pages": [
+          16
+        ],
+        "printed_pages": [
+          12
+        ]
+      }
+    ],
+    "override_diffs": [
+      "平面图防火分区界线与面积核算须符合 GB 55037-2022 §4.1.2（含上下未封闭开口连通叠加及开敞外廊/阳台不计入面积规则）"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "supported",
+    "tools": [
+      "space.create",
+      "fire_zone.create",
+      "annotation.mtext",
+      "document.readback"
+    ],
+    "gap_note": "space.create、fire_zone.create 与 annotation.mtext 均已 verified_live，但面积口径（套内使用面积 vs 建筑面积）与图名防底栏遮压仍须审图校验。"
+  },
+  "tests_ref": "tests/boundary/DEPTH-PLAN-004.cases.json"
+}

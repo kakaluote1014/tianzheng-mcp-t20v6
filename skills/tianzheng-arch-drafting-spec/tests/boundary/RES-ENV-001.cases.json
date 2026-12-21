@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-ENV-001",
+  "canonical_clause_id": "GB 55038-2025@2025#6.1.4",
+  "description": "住宅厨卫排水立管分设禁穿卧室、卫生间排水立管禁贴卧室共墙（<=33dB）与空调外机坐式平台测试集",
+  "cases": [
+    {
+      "case_id": "RES-ENV-001-B01",
+      "category": "boundary",
+      "name": "厨卫立管分设不穿卧室、邻卧室卫生间立管远离共墙+包覆且噪声恰好 33dB、分体空调坐式平台合规（通过）",
+      "input": {
+        "building": "residential", "kitchen_bathroom_stacks_separate": true,
+        "drainage_pipe_crosses_bedroom": false, "bathroom_adjacent_to_bedroom": true,
+        "stack_on_bedroom_shared_wall": false, "stack_acoustic_wrapping": true,
+        "bedroom_drainage_noise_db": 33, "uses_split_ac": true,
+        "ac_platform_accessible_same_life": true, "ac_not_in_poorly_ventilated_lightwell": true,
+        "ac_seated_anchored_anti_fall": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RES_DRAINAGE_AND_AC_PLATFORM_OK",
+      "rationale": "全部排水防噪（33 <= 33dB）及分体空调坐式平台要求均满足，PASS。"
+    },
+    {
+      "case_id": "RES-ENV-001-P01",
+      "category": "positive",
+      "name": "集中空调住宅且卫生间不邻卧室，厨卫立管分设不穿卧室（例外豁免通过）",
+      "input": {
+        "building": "residential", "kitchen_bathroom_stacks_separate": true,
+        "drainage_pipe_crosses_bedroom": false, "bathroom_adjacent_to_bedroom": false,
+        "uses_split_ac": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RES_DRAINAGE_OK_NO_SPLIT_AC_OR_ADJ_BATH",
+      "rationale": "不邻卧室且非分体空调，触发例外，基本排水立管要求满足，PASS。"
+    },
+    {
+      "case_id": "RES-ENV-001-N01",
+      "category": "negative",
+      "name": "邻卧室卫生间排水立管贴邻卧室共墙（不通过）",
+      "input": {
+        "building": "residential", "kitchen_bathroom_stacks_separate": true,
+        "drainage_pipe_crosses_bedroom": false, "bathroom_adjacent_to_bedroom": true,
+        "stack_on_bedroom_shared_wall": true, "stack_acoustic_wrapping": true,
+        "bedroom_drainage_noise_db": 32, "uses_split_ac": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "BATHROOM_STACK_ON_BEDROOM_SHARED_WALL",
+      "rationale": "违反 GB 55038-2025 §6.1.4“不应贴邻与卧室共用的墙体”，判 FAIL。"
+    },
+    {
+      "case_id": "RES-ENV-001-N02",
+      "category": "negative",
+      "name": "厨房与卫生间合用一根排水立管或排水管穿越卧室（不通过）",
+      "input": {
+        "building": "residential", "kitchen_bathroom_stacks_separate": false,
+        "drainage_pipe_crosses_bedroom": false, "bathroom_adjacent_to_bedroom": false,
+        "uses_split_ac": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "KITCHEN_BATHROOM_STACKS_NOT_SEPARATE",
+      "rationale": "违反 GB 55038-2025 §7.1.5“厨房和卫生间的排水立管应分别设置”，判 FAIL。"
+    },
+    {
+      "case_id": "RES-ENV-001-N03",
+      "category": "negative",
+      "name": "分体空调室外机置于通风不良天井或采用悬空挂架非坐式安装（不通过）",
+      "input": {
+        "building": "residential", "kitchen_bathroom_stacks_separate": true,
+        "drainage_pipe_crosses_bedroom": false, "bathroom_adjacent_to_bedroom": false,
+        "uses_split_ac": true, "ac_platform_accessible_same_life": true,
+        "ac_not_in_poorly_ventilated_lightwell": false, "ac_seated_anchored_anti_fall": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "SPLIT_AC_PLATFORM_OR_VENTILATION_FAIL",
+      "rationale": "违反 GB 55038-2025 §4.2.12(2)-(3)，判 FAIL。"
+    },
+    {
+      "case_id": "RES-ENV-001-E01",
+      "category": "out_of_scope",
+      "name": "办公楼卫生间排水立管（非住宅建筑）",
+      "input": { "building": "office", "kitchen_bathroom_stacks_separate": false },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_RESIDENTIAL",
+      "rationale": "办公建筑超出 GB 55038-2025 范围，判 N/A。"
+    },
+    {
+      "case_id": "RES-ENV-001-R01",
+      "category": "missing_evidence",
+      "name": "仅建施平面未附水施隔声包覆与卧室排水噪声 <=33dB 核验资料（缺证）",
+      "input": {
+        "building": "residential", "kitchen_bathroom_stacks_separate": true,
+        "drainage_pipe_crosses_bedroom": false, "bathroom_adjacent_to_bedroom": true,
+        "stack_on_bedroom_shared_wall": false, "stack_acoustic_wrapping": null,
+        "bedroom_drainage_noise_db": null, "uses_split_ac": false
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_DRAINAGE_ACOUSTIC_EVIDENCE",
+      "rationale": "缺少排水立管隔声包覆及 <=33dB 声学证据，返回 REVIEW。"
+    }
+  ]
+}

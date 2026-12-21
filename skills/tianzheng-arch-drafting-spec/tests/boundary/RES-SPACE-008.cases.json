@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-SPACE-008",
+  "canonical_clause_id": "GB 55038-2025@2025#5.0.4",
+  "description": "新建住宅钢筋混凝土结构实心楼板厚度 >=100mm 与分户墙/楼板隔声及撞击声 <=65dB 测试集",
+  "cases": [
+    {
+      "case_id": "RES-SPACE-008-B01",
+      "category": "boundary",
+      "name": "新建住宅叠合钢筋混凝土实心楼板厚 100mm、卧室分户 50dB、撞击声 65dB（全边界通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "slab_type": "rc_solid_slab", "rc_solid_slab_thickness_mm": 100,
+        "party_element_room_role": "bedroom_party", "airborne_dn_tw_plus_c_db": 50,
+        "check_impact_sound": true, "impact_sound_pressure_level_db": 65
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "SLAB_AND_ACOUSTICS_OK",
+      "rationale": "实心楼板 100>=100（含非现浇叠合实心板）、卧室分户空气声 50>=50、撞击声 65<=65，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-008-P01",
+      "category": "positive",
+      "name": "其他分户墙 D_nT,w+C = 48dB（非卧室分户且不涉楼板撞击声，通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "slab_type": "rc_solid_slab", "rc_solid_slab_thickness_mm": 120,
+        "party_element_room_role": "other_party", "airborne_dn_tw_plus_c_db": 48,
+        "check_impact_sound": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "SLAB_AND_ACOUSTICS_OK",
+      "rationale": "其他分户墙空气声 48 >= 48dB 且实心楼板 120 >= 100mm，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-008-B02",
+      "category": "boundary",
+      "name": "新建住宅实心楼板厚 99mm（低 1mm 不通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "slab_type": "rc_solid_slab", "rc_solid_slab_thickness_mm": 99,
+        "party_element_room_role": "bedroom_party", "airborne_dn_tw_plus_c_db": 52,
+        "check_impact_sound": true, "impact_sound_pressure_level_db": 60
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "RC_SOLID_SLAB_THICKNESS_BELOW_100",
+      "rationale": "99mm < 100mm，违反 GB 55038-2025 §5.0.4，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-008-N01",
+      "category": "negative",
+      "name": "卧室分户墙空气声仅 49dB < 50dB（不通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "slab_type": "rc_solid_slab", "rc_solid_slab_thickness_mm": 120,
+        "party_element_room_role": "bedroom_party", "airborne_dn_tw_plus_c_db": 49,
+        "check_impact_sound": true, "impact_sound_pressure_level_db": 62
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "BEDROOM_PARTY_AIRBORNE_BELOW_50DB",
+      "rationale": "卧室分户墙/楼板 D_{nT,w}+C 须 >= 50dB，49dB 判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-008-N02",
+      "category": "negative",
+      "name": "起居室楼板撞击声 70dB > 65dB（沿用旧规 75dB 陷阱不通过）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "slab_type": "rc_solid_slab", "rc_solid_slab_thickness_mm": 120,
+        "party_element_room_role": "other_party", "airborne_dn_tw_plus_c_db": 50,
+        "check_impact_sound": true, "impact_sound_pressure_level_db": 70
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "IMPACT_SOUND_EXCEEDS_65DB",
+      "rationale": "卧室/起居室楼板撞击声压级须 <= 65dB，70dB 判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-008-E01",
+      "category": "out_of_scope",
+      "name": "办公建筑楼板隔声与板厚（非住宅）",
+      "input": {
+        "building": "office", "project_type": "new_build",
+        "slab_type": "rc_solid_slab", "rc_solid_slab_thickness_mm": 120
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_RESIDENTIAL",
+      "rationale": "非住宅建筑超出 GB 55038-2025 范围，判 N/A。"
+    },
+    {
+      "case_id": "RES-SPACE-008-R01",
+      "category": "non_normative_guard",
+      "name": "仅知实心板厚 120mm 但缺声学隔声构造/测试数据（防以板厚代隔声，缺证）",
+      "input": {
+        "building": "residential", "project_type": "new_build",
+        "slab_type": "rc_solid_slab", "rc_solid_slab_thickness_mm": 120,
+        "party_element_room_role": "bedroom_party", "airborne_dn_tw_plus_c_db": null,
+        "check_impact_sound": true, "impact_sound_pressure_level_db": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_ACOUSTIC_PERFORMANCE_EVIDENCE",
+      "rationale": "120mm 混凝土板厚不能自动证明撞击声 <=65dB 与分户隔声 >=50dB，必须返 REVIEW。"
+    }
+  ]
+}

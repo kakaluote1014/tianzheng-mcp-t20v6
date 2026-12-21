@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "DEPTH-SITE-001",
+  "canonical_clause_id": "24J804@2024#4.2.4",
+  "description": "24J804 总平面施工图定位坐标、绝对标高、道路坡度与消防间距/车道必标要素测试集",
+  "cases": [
+    {
+      "case_id": "DEPTH-SITE-001-P01",
+      "category": "positive",
+      "name": "总平面与竖向施工图齐全：X/Y 三位小数红线坐标、外墙轴交点定位、绝对标高/±0.00、道路坡度坡长及消防车道/邻建消防间距标高（通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "check_mode": "site_cd_completeness",
+        "has_survey_grid_xy_and_3dec_redline_coords": true,
+        "has_building_axis_intersection_coords_and_spacing_check": true,
+        "has_datum_system_and_zero_absolute_elevation": true,
+        "uses_absolute_elevation_or_has_conversion_note": true,
+        "has_road_key_elevations_slope_length_and_curb": true,
+        "has_fire_lane_and_rescue_pad_labeled_if_applicable": true,
+        "involves_adjacent_fire_spacing_or_sunlight": true,
+        "has_adjacent_building_height_and_elevations_if_involved": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "SITE_CD_DEPTH_COMPLETE",
+      "rationale": "完整满足 24J804 §4.2.4、§4.2.5、§3.2.2–3.2.5 及 §3.3.9，PASS。"
+    },
+    {
+      "case_id": "DEPTH-SITE-001-N01",
+      "category": "negative",
+      "name": "总平面施工图仅标相对标高未注绝对标高换算关系，且未标建筑物外墙轴线交点定位坐标（不通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "check_mode": "site_cd_completeness",
+        "has_survey_grid_xy_and_3dec_redline_coords": true,
+        "has_building_axis_intersection_coords_and_spacing_check": false,
+        "has_datum_system_and_zero_absolute_elevation": false,
+        "uses_absolute_elevation_or_has_conversion_note": false,
+        "has_road_key_elevations_slope_length_and_curb": true,
+        "has_fire_lane_and_rescue_pad_labeled_if_applicable": true,
+        "involves_adjacent_fire_spacing_or_sunlight": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_COORDS_OR_ABSOLUTE_ELEVATION",
+      "rationale": "违反 补充说明 4.2 轴线交点坐标定位与 §3.3.9/§4.2.4(9) 绝对标高及换算要求，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-SITE-001-N02",
+      "category": "negative",
+      "name": "竖向布置图遗漏道路变坡点标高、纵坡度/坡长及消防车道扑救场地标注（不通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "check_mode": "site_cd_completeness",
+        "has_survey_grid_xy_and_3dec_redline_coords": true,
+        "has_building_axis_intersection_coords_and_spacing_check": true,
+        "has_datum_system_and_zero_absolute_elevation": true,
+        "uses_absolute_elevation_or_has_conversion_note": true,
+        "has_road_key_elevations_slope_length_and_curb": false,
+        "has_fire_lane_and_rescue_pad_labeled_if_applicable": false,
+        "involves_adjacent_fire_spacing_or_sunlight": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_ROAD_SLOPE_OR_FIRE_LANE_LABEL",
+      "rationale": "违反 §4.2.5(5) 道路纵坡/坡距/关键标高与 §4.2.4(6) 消防车道扑救场地必注要求，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-SITE-001-E01",
+      "category": "out_of_scope",
+      "name": "初步设计阶段总平面图暂用相对尺寸定位（施工图坐标深审不适用）",
+      "input": {
+        "design_stage": "preliminary_design",
+        "check_mode": "site_cd_completeness"
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_PRELIMINARY_STAGE",
+      "rationale": "§3.2.4 允许初步设计阶段用相对尺寸定位，本施工图深度规则判 N/A。"
+    },
+    {
+      "case_id": "DEPTH-SITE-001-R01",
+      "category": "missing_evidence",
+      "name": "仅凭 24J804 核查新建高层与相邻多层建筑 9.0m 防火间距是否合法（图集不含防火间距法定数值）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "check_mode": "numeric_fire_separation_distance",
+        "measured_distance_m": 9.0
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "PENDING_SOURCE_VERIFICATION_FIRE_SEPARATION",
+      "rationale": "24J804 仅约束图面表达深度，防火间距数值须核对防火规范及缺失的 GB 55037-2022，返回 REVIEW。"
+    },
+    {
+      "case_id": "DEPTH-SITE-001-R02",
+      "category": "missing_evidence",
+      "name": "涉及与四邻现状建筑消防间距与日照遮挡，但未核查是否标注邻建高度与 ±0.00 标高（缺证）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "check_mode": "site_cd_completeness",
+        "has_survey_grid_xy_and_3dec_redline_coords": true,
+        "has_building_axis_intersection_coords_and_spacing_check": true,
+        "has_datum_system_and_zero_absolute_elevation": true,
+        "uses_absolute_elevation_or_has_conversion_note": true,
+        "has_road_key_elevations_slope_length_and_curb": true,
+        "has_fire_lane_and_rescue_pad_labeled_if_applicable": true,
+        "involves_adjacent_fire_spacing_or_sunlight": true,
+        "has_adjacent_building_height_and_elevations_if_involved": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_ADJACENT_BLDG_ELEVATION_EVIDENCE",
+      "rationale": "缺少 §3.2.3 四邻现状建筑高度与 ±0.00 标高标注核查证据，返回 REVIEW。"
+    }
+  ]
+}

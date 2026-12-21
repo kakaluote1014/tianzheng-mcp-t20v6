@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 50352-2019@2019#6.9.1(7)",
+  "related_canonical_ids": [
+    "GB 50352-2019@2019#6.9.1(1)",
+    "GB 50352-2019@2019#6.9.1(4)",
+    "GB 50352-2019@2019#6.9.1(5)",
+    "GB 50352-2019@2019#6.9.1(6)",
+    "GB 50352-2019@2019#6.9.1(8)"
+  ],
+  "source_id": "gb50352_2019",
+  "standard_code": "GB 50352-2019",
+  "version": "2019",
+  "standard_title": "民用建筑设计统一标准",
+  "effective_date": null,
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "chapter": "6",
+  "chapter_title": "建筑物设计",
+  "section": "6.9",
+  "section_title": "电梯、自动扶梯和自动人行道",
+  "clause": "6.9.1（含表 6.9.1）",
+  "source_file": {
+    "relative_path": "民用建筑设计统一标准.pdf",
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "size_bytes": 11061821,
+    "total_pdf_pages": 68,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [38, 39],
+    "printed_pages": [31, 32],
+    "page_offset_formula": "printed_page = pdf_page - 7",
+    "cross_page_break": "§6.9.1 第1–5款在 PDF p.38（印刷页 31）；第6–12款及表 6.9.1 在 PDF p.39（印刷页 32）"
+  },
+  "verified_clauses": {
+    "6.9.1(1)": "电梯不应作为安全出口；",
+    "6.9.1(4)": "电梯的设置，单侧排列时不宜超过4台，双侧排列时不宜超过2排×4台；",
+    "6.9.1(5)": "高层建筑电梯分区服务时，每服务区的电梯单侧排列时不宜超过4台，双侧排列时不宜超过2排×4台；",
+    "6.9.1(6)": "当建筑设有电梯目的地选层控制系统时，电梯单侧排列或双侧排列的数量可超出本条第4款、第5款的规定合理设置；",
+    "6.9.1(7)": "电梯候梯厅的深度应符合表6.9.1的规定；",
+    "6.9.1(8)": "电梯不应在转角处贴邻布置，且电梯井不宜被楼梯环绕设置；"
+  },
+  "verified_tables": {
+    "表 6.9.1": {
+      "title": "表 6.9.1 候梯厅深度",
+      "pdf_pages": [39],
+      "printed_pages": [32],
+      "footnote": "注：B为轿厢深度，B_max为电梯群中最大轿厢深度。",
+      "rows": [
+        {"elevator_type": "住宅电梯", "layout": "单台", "rule": ">=B，且>=1.5m"},
+        {"elevator_type": "住宅电梯", "layout": "多台单侧排列", "rule": ">=B_max，且>=1.8m"},
+        {"elevator_type": "住宅电梯", "layout": "多台双侧排列", "rule": ">=相对电梯B_max之和，且<3.5m"},
+        {"elevator_type": "公共建筑电梯", "layout": "单台", "rule": ">=1.5B，且>=1.8m"},
+        {"elevator_type": "公共建筑电梯", "layout": "多台单侧排列", "rule": ">=1.5B_max，且>=2.0m；当电梯群为4台时应>=2.4m"},
+        {"elevator_type": "公共建筑电梯", "layout": "多台双侧排列", "rule": ">=相对电梯B_max之和，且<4.5m"},
+        {"elevator_type": "病床电梯", "layout": "单台", "rule": ">=1.5B"},
+        {"elevator_type": "病床电梯", "layout": "多台单侧排列", "rule": ">=1.5B_max"},
+        {"elevator_type": "病床电梯", "layout": "多台双侧排列", "rule": ">=相对电梯B_max之和"}
+      ]
+    }
+  },
+  "rule_ids": ["CIV-ELEV-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI render of PDF p.38-39 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50352_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["table_6_9_1.md 全部 9 行数值（含双侧排列严格上限 <3.5m 与 <4.5m）及注均一致，仅标点与折行差异"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

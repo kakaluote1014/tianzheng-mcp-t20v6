@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "CIV-DOOR-001",
+  "canonical_clause_id": "GB 50352-2019@2019#6.11.9(7)",
+  "description": "民建门不跨越变形缝、门斗两门同时开启间距 >=800mm 及旋转/电动门疏散禁止（旁设平开门待补通规原件）测试集",
+  "cases": [
+    {
+      "case_id": "CIV-DOOR-001-B01",
+      "category": "boundary",
+      "name": "常规平开门不跨变形缝，普通门斗两门同时开启净距恰好 800mm（下限通过）",
+      "input": {
+        "building_category": "civil", "door_swing_crosses_expansion_joint": false,
+        "has_vestibule": true, "has_accessibility_requirement": false,
+        "vestibule_open_leaves_gap_mm": 800, "is_revolving_or_electric_door": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "DOOR_JOINT_AND_VESTIBULE_OK",
+      "rationale": "不跨越变形缝且非无障碍门斗两门同时开启间距 800mm >= 800mm，PASS。"
+    },
+    {
+      "case_id": "CIV-DOOR-001-N01",
+      "category": "negative",
+      "name": "门扇开启轨迹跨越建筑变形缝（不通过）",
+      "input": {
+        "building_category": "civil", "door_swing_crosses_expansion_joint": true,
+        "has_vestibule": false, "is_revolving_or_electric_door": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "DOOR_SWING_CROSSES_EXPANSION_JOINT",
+      "rationale": "违反 GB 50352-2019 §6.11.9(7)“门的开启不应跨越变形缝”，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-DOOR-001-B02",
+      "category": "boundary",
+      "name": "普通门斗两门同时开启净距 799mm（低 1mm 不通过）",
+      "input": {
+        "building_category": "civil", "door_swing_crosses_expansion_joint": false,
+        "has_vestibule": true, "has_accessibility_requirement": false,
+        "vestibule_open_leaves_gap_mm": 799, "is_revolving_or_electric_door": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "VESTIBULE_GAP_BELOW_800",
+      "rationale": "门斗两道门扇同时开启间距 799mm < 800mm，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-DOOR-001-N02",
+      "category": "negative",
+      "name": "将旋转门/电动门直接作为疏散门（不通过）",
+      "input": {
+        "building_category": "civil", "door_swing_crosses_expansion_joint": false,
+        "has_vestibule": false, "is_revolving_or_electric_door": true,
+        "is_evacuation_door": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "REVOLVING_OR_ELECTRIC_DOOR_AS_EVAC_DOOR",
+      "rationale": "违反 GB 50352-2019 §6.11.9(4)，旋转门/电动门不应作为疏散门，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-DOOR-001-E01",
+      "category": "out_of_scope",
+      "name": "工业厂房大门（非民用建筑）",
+      "input": { "building_category": "industrial", "door_swing_crosses_expansion_joint": false },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_CIVIL_BUILDING",
+      "rationale": "工业建筑超出 GB 50352-2019 适用范围，判 N/A。"
+    },
+    {
+      "case_id": "CIV-DOOR-001-R01",
+      "category": "missing_evidence",
+      "name": "非疏散旋转门/电动门是否需旁设平开门（GB 50352-2019 p.43 未载，待补 GB 55031/55019 核销）",
+      "input": {
+        "building_category": "civil", "door_swing_crosses_expansion_joint": false,
+        "has_vestibule": false, "is_revolving_or_electric_door": true,
+        "is_evacuation_door": false
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "PENDING_SOURCE_VERIFICATION_ADJACENT_SWING_DOOR",
+      "rationale": "已核 GB 50352-2019 p.43 无旁设平开门条文，因本地缺 GB 55031-2022/GB 55019-2021 官方原件，诚实返回 REVIEW。"
+    },
+    {
+      "case_id": "CIV-DOOR-001-R02",
+      "category": "missing_evidence",
+      "name": "有无障碍要求的门斗（需核 GB 55019-2021 原件，本地缺失）",
+      "input": {
+        "building_category": "civil", "door_swing_crosses_expansion_joint": false,
+        "has_vestibule": true, "has_accessibility_requirement": true,
+        "vestibule_open_leaves_gap_mm": 1200, "is_revolving_or_electric_door": false
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "PENDING_SOURCE_VERIFICATION_GB55019_VESTIBULE",
+      "rationale": "无障碍门斗须核现行 GB 55019-2021，缺原件返 REVIEW。"
+    }
+  ]
+}

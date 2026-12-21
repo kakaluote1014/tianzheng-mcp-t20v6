@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "09J801@2009#4.1.3",
+  "related_canonical_ids": ["09J801@2009#4.1.4"],
+  "source_id": "atlas_09j801_hd",
+  "standard_code": "09J801",
+  "unified_id": "GJBT-1117",
+  "version": "2009",
+  "standard_title": "民用建筑工程建筑施工图设计深度图样",
+  "effective_date": "2009-12-01",
+  "mandatory": false,
+  "doc_role": "drafting_depth_baseline_atlas",
+  "chapter": "4",
+  "chapter_title": "设计图纸 / 4.1.3 底层平面图 & 4.1.4 楼层平面图",
+  "clause": "4.1.3、4.1.4",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/09J801_民用建筑工程建筑施工图设计深度图样(高清).pdf",
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "size_bytes": 7349953,
+    "total_pdf_pages": 62,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [18, 19],
+    "atlas_pages": ["18", "19"],
+    "page_offset_formula": "atlas_page = pdf_page",
+    "cross_page_break": {
+      "occurs_in": "4.1.4(3)",
+      "pdf_p18_end_fragment": "3 除开间、跨度等主要尺寸和轴线编号外，与底层或下一层相同的尺寸可省略，但",
+      "pdf_p19_start_fragment": "应在图注中说明。窗号应保留，以便统计数量。……由于计算机制图已普遍，操作时“复制”比“删除”更省力。绘图时应避免尺寸和索引重复标注，便于校审、施工、监理人员阅图。"
+    }
+  },
+  "verified_items": {
+    "4.1.3(1)": "建筑物的底层（此为《深度规定》的称谓，很多设计单位通称为一层或首层）是地下与地上的相邻层，并与室外相通，是建筑物上下和内外交通的枢纽。应绘制出室外台阶、坡道、散水、花池、平台、落水管和室内的暖气沟、人孔等位置。底层平面为各层平面和立、剖面的基本图。地上层的柱网及尺寸、房间布置、交通组织、主要图纸的索引，应在底层平面图表示；",
+    "4.1.3(2)": "底层地坪的相对标高一般为±0.000，其相应的绝对标高值应分别在总平面图、设计说明中表示；各主要出入口处的室内、室外应注标高，在室外地面有高低变化时，应在典型处分别注出设计标高（如踏步起步处、坡道起始处、挡土墙上、下处等）。在剖面的剖切位置也宜注出，以便与剖面图上的标高及尺寸相对应。",
+    "4.1.3(3)": "剖切面应选在层高、层数、空间变化较多，最具有代表性的部位。复杂者应画多个剖视方向的全剖面或局部剖面。剖视方向宜在图面上向左、向上。剖切线编号一般用粗线按照《建筑制图标准》GB50104注在底层平面图上。",
+    "4.1.3(4)": "指北针应画在底层平面图上，宜位于图面的右上角，圆直径24mm左右，其标准画法见《房屋建筑制图统一标准》GB/T50001。",
+    "4.1.4(1)": "这里所称的楼层平面，是指建筑物二层和二层以上的各层平面。",
+    "4.1.4(2)": "完全相同的多个楼层平面（也称标准层），可以共用一个平面图，但需注明各层的标高，且图名应写明层次范围（如：四～八层平面）。",
+    "4.1.4(3)": "除开间、跨度等主要尺寸和轴线编号外，与底层或下一层相同的尺寸可省略，但应在图注中说明。窗号应保留，以便统计数量。……由于计算机制图已普遍，操作时“复制”比“删除”更省力。绘图时应避免尺寸和索引重复标注，便于校审、施工、监理人员阅图。",
+    "4.1.4(8)": "各层相同的详图索引，均在最初出现的层次上标注，其后各层则可省略，只注变化和新出现者。"
+  },
+  "rule_ids": ["DEPTH-PLAN-002"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 220 DPI L/R split renders of PDF p.18-19 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/09j801_depth_index.json",
+      "diffs_found": [
+        "旧索引将 p.19 顶部的 4.1.4(3) 续文误置于 [p.18] 标记下，且 key_points 举例误写为“三~八层”（原图 p.18 为“四～八层平面”）",
+        "旧索引在 4.1.5(1)（p.19）因水印漏录了“排烟道、”三字"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55019-2021"]
+  }
+}

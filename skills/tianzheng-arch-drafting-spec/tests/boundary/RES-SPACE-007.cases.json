@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-SPACE-007",
+  "canonical_clause_id": "GB 55038-2025@2025#6.3.3",
+  "description": "住宅卧室/起居室/厨房自然通风有效开口面积（含外设阳台合并面积与厨房 0.60m² 底线）测试集",
+  "cases": [
+    {
+      "case_id": "RES-SPACE-007-B01",
+      "category": "boundary",
+      "name": "起居室 20m² 外设阳台 6m²，起居室开口 1.00m²、阳台开口 1.30m²（5% 合并边界通过）",
+      "input": {
+        "building": "residential", "target_type": "living_room",
+        "room_floor_area_m2": 20.0, "has_exterior_balcony": true,
+        "balcony_floor_area_m2": 6.0, "vent_opening_source_type": "operable_vent_area",
+        "vent_opening_area_m2": 1.0, "balcony_vent_opening_area_m2": 1.3
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "VENTILATION_OPENING_AREA_OK",
+      "rationale": "房间开口 1.00 >= 20*5% (=1.00)，阳台开口 1.30 >= (20+6)*5% (=1.30)，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-007-B02",
+      "category": "boundary",
+      "name": "小厨房 5.0m² 无阳台，有效通风开口 0.60m²（命中 0.60m² 绝对底线通过）",
+      "input": {
+        "building": "residential", "target_type": "kitchen",
+        "room_floor_area_m2": 5.0, "has_exterior_balcony": false,
+        "vent_opening_source_type": "operable_vent_area", "vent_opening_area_m2": 0.60
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "VENTILATION_OPENING_AREA_OK",
+      "rationale": "max(5.0*10%, 0.60) = 0.60m²，0.60 >= 0.60，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-007-N01",
+      "category": "negative",
+      "name": "小厨房 5.0m² 仅满足 10%（0.50m²）但低于 0.60m² 绝对底线（不通过）",
+      "input": {
+        "building": "residential", "target_type": "kitchen",
+        "room_floor_area_m2": 5.0, "has_exterior_balcony": false,
+        "vent_opening_source_type": "operable_vent_area", "vent_opening_area_m2": 0.55
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "KITCHEN_VENT_BELOW_0_60_M2",
+      "rationale": "厨房自然通风开口面积既须 >= 10% 又须 >= 0.60m²，0.55 < 0.60 判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-007-N02",
+      "category": "negative",
+      "name": "卧室 14m² 外设阳台 6m²，阳台开口仅按卧室 5% 设 0.70m² 未计入阳台面积（不通过）",
+      "input": {
+        "building": "residential", "target_type": "bedroom",
+        "room_floor_area_m2": 14.0, "has_exterior_balcony": true,
+        "balcony_floor_area_m2": 6.0, "vent_opening_source_type": "operable_vent_area",
+        "vent_opening_area_m2": 0.80, "balcony_vent_opening_area_m2": 0.70
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "BALCONY_MERGED_VENT_AREA_BELOW_5_PERCENT",
+      "rationale": "阳台有效开口须 >= (14+6)*5% = 1.00m²，0.70 < 1.00 判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-007-E01",
+      "category": "out_of_scope",
+      "name": "住宅暗卫/卫生间（不适用 §6.3.3 卧室/起居室/厨房自然通风比例条款）",
+      "input": {
+        "building": "residential", "target_type": "bathroom",
+        "room_floor_area_m2": 4.5, "vent_opening_source_type": "operable_vent_area",
+        "vent_opening_area_m2": 0.0
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_TARGET_TYPE",
+      "rationale": "卫生间不在 §6.3.3 自然通风开口比例对象内，判 N/A。"
+    },
+    {
+      "case_id": "RES-SPACE-007-R01",
+      "category": "non_normative_guard",
+      "name": "仅提供外窗洞口总面积 1.8m²、未提供可开启扇有效通风面积（防洞口充通风面积，缺证）",
+      "input": {
+        "building": "residential", "target_type": "bedroom",
+        "room_floor_area_m2": 15.0, "has_exterior_balcony": false,
+        "vent_opening_source_type": "window_opening_area_only",
+        "window_opening_area_m2": 1.8, "vent_opening_area_m2": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_OPERABLE_VENT_AREA",
+      "rationale": "严禁拿整窗洞口面积替代可开启扇自然通风开口面积，必须返 REVIEW。"
+    }
+  ]
+}

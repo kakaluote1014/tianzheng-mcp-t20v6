@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "09J801@2009#4.4.7",
+  "source_id": "atlas_09j801_hd",
+  "standard_code": "09J801",
+  "unified_id": "GJBT-1117",
+  "version": "2009",
+  "standard_title": "民用建筑工程建筑施工图设计深度图样",
+  "effective_date": "2009-12-01",
+  "mandatory": false,
+  "doc_role": "drafting_depth_baseline_atlas",
+  "chapter": "4",
+  "chapter_title": "设计图纸 / 4.4.7 门窗表及门窗立面（含玻璃隔断）",
+  "clause": "4.4.7",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/09J801_民用建筑工程建筑施工图设计深度图样(高清).pdf",
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "size_bytes": 7349953,
+    "total_pdf_pages": 62,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [45],
+    "atlas_pages": ["45"],
+    "page_offset_formula": "atlas_page = pdf_page",
+    "cross_page_break": null
+  },
+  "verified_items": {
+    "4.4.7(1)": "门窗立面的画法：画门窗立面均为由外向内视画，开启线虚线时为内开，实线为外开。",
+    "4.4.7(2)": "门窗设计号编号法：含常用类别代号（M/GM/SM/LM/JM/FDM/FM甲乙丙/FGM甲乙丙/FJM/MLC/MC/GC/LC/MBC/GBC/LBC/SC/FC甲乙丙/GSC/QBC/MQ/GD）及两套编号方法（方法1：类别代号+顺序号如 LC-1/M1；方法2：类别代号+洞口宽高缩写及代号如 GC1215/GM1021）。",
+    "4.4.7(3)": "门窗表的编制方法：方法1：门窗表随门窗立面列出在其前或后，是常用的绘制方法。方法2：见右表。",
+    "4.4.7(4)": "门窗名称在《深度规定》中的“类别”，按照以下顺序编排：1）外门、外窗、外门联窗；2）内门、内门联窗；3）内窗、内玻璃隔断；4）人防门窗应单独列表或列于此表下部。",
+    "4.4.7(5)": "门窗设计说明及注意事项（9项）：1）标准图改动；2）加工尺寸按洞口减饰面/保温层厚度；3）立樘位置；4）外门窗附纱及形式；5）玻璃颜色材质；6）框材质颜色；7）安全玻璃部位；8）外门窗五性（抗风压/气密/水密/保温/隔声）；9）单块玻璃最大允许面积。"
+  },
+  "verified_schedule_table_columns": [
+    "类别(门窗名称)",
+    "设计编号",
+    "洞口尺寸(mm) - 宽×高",
+    "各层樘数（分层列）",
+    "总樘数",
+    "采用标准图集及编号（图集代号、编号）",
+    "备注"
+  ],
+  "rule_ids": ["DEPTH-PLAN-003"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 220 DPI L/R split renders of PDF p.45 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/09j801_depth_index.json",
+      "semantic_or_structural_diff_count": 1,
+      "diffs_found": [
+        "【高优先级遗漏】旧索引 4.4.7 因水印遮挡完全漏录了“3 门窗表的编制方法：”标题及“方法2：见右表。”，导致“方法1：门窗表随门窗立面列出...”错挂到第2项编号法之下且条目序号由 2 跳至 4；本条文卡已据 p.45 原图完整恢复。"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55037-2022", "GB 55019-2021"]
+  }
+}

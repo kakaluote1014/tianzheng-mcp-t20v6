@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 55038-2025@2025#6.1.2",
+  "source_id": "gb55038_2025",
+  "standard_code": "GB 55038-2025",
+  "version": "2025",
+  "standard_title": "住宅项目规范",
+  "effective_date": "2025-05-01",
+  "mandatory": true,
+  "chapter": "6",
+  "chapter_title": "室内环境",
+  "section": "6.1",
+  "section_title": "声环境",
+  "clause": "6.1.2",
+  "source_file": {
+    "relative_path": "住宅项目规范.pdf",
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "size_bytes": 3724937,
+    "total_pdf_pages": 26,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [19],
+    "printed_pages": [16],
+    "page_offset_formula": "printed_page = pdf_page - 3",
+    "cross_page_break": null
+  },
+  "lead_in": "住宅卧室、起居室与相邻房间之间墙、楼板的隔声性能应符合下列规定：",
+  "subclauses": [
+    {
+      "subclause": "1",
+      "canonical_id": "GB 55038-2025@2025#6.1.2(1)",
+      "pdf_pages": [19],
+      "printed_pages": [16],
+      "text": "卧室分户墙及分户楼板两侧房间之间的计权标准化声压级差与粉红噪声频谱修正量之和（D_{nT,w} + C）不应小于50dB；其他分户墙及分户楼板两侧房间之间的计权标准化声压级差与粉红噪声频谱修正量之和（D_{nT,w} + C）不应小于48dB。",
+      "rule_ids": ["RES-SPACE-008"]
+    },
+    {
+      "subclause": "2",
+      "canonical_id": "GB 55038-2025@2025#6.1.2(2)",
+      "pdf_pages": [19],
+      "printed_pages": [16],
+      "text": "卧室、起居室楼板的计权标准化撞击声压级不应大于65dB。",
+      "rule_ids": ["RES-SPACE-008"]
+    }
+  ],
+  "full_text_verbatim": "住宅卧室、起居室与相邻房间之间墙、楼板的隔声性能应符合下列规定：\n1 卧室分户墙及分户楼板两侧房间之间的计权标准化声压级差与粉红噪声频谱修正量之和（D_{nT,w} + C）不应小于50dB；其他分户墙及分户楼板两侧房间之间的计权标准化声压级差与粉红噪声频谱修正量之和（D_{nT,w} + C）不应小于48dB。\n2 卧室、起居室楼板的计权标准化撞击声压级不应大于65dB。",
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 300 DPI render of PDF p.19 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb55038_residential_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": [
+        "第1款原图采用全角括号与下标排版（D_{nT,w} + C），旧索引简写为半角 (D_nT,w+C)；第2款原图仅用中文“计权标准化撞击声压级”，未印出 L'_{nT,w} 符号"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

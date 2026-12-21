@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-SITE-001",
+  "title": "新建住宅建筑控制高度、外墙退道路最小距离与日照/集中绿地底线（GB 55038-2025 Ch.3 全文强制）",
+  "canonical_clause_id": "GB 55038-2025@2025#3.1.1",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#3.1.1",
+    "GB 55038-2025@2025#3.1.2",
+    "GB 55038-2025@2025#3.2.2",
+    "GB 55038-2025@2025#3.2.6"
+  ],
+  "clause_card_ref": "data/clauses/gb55038_2025_ch3_site_controls.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§3.1.1（表 3.1.1-1/2）、§3.1.2（表 3.1.2）、§3.2.2、§3.2.6（表 3.2.6）",
+    "pdf_pages": [8, 9, 10, 11],
+    "printed_pages": [5, 6, 7, 8],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "居住环境 / 总图控制 / 建筑限高、退道路距离、日照与绿地",
+  "scope": {
+    "building_category": "residential",
+    "check_modes": ["height_control", "road_setback", "sunlight_standard", "centralized_green_space"]
+  },
+  "scope_notes": {
+    "applies_to": "住宅项目居住街坊建筑控制高度（表 3.1.1-1 标准上限 18/27/36/54/80m，表 3.1.1-2 高密度 11/20m）、建筑高度 >10m 外墙面至道路红线/附属道路路面边线最小距离（表 3.2.6）、气候区划与人口分级日照时数（表 3.1.2 与旧改 >=1h 大寒日）以及集中绿地人均面积（0.50/0.35m²）、宽度 >=8m 与 >=1/3 阴影外占比（§3.2.2）",
+    "out_of_scope": [
+      "non_residential_building（非住宅项目，判 N/A）",
+      "road_setback_for_height_le_10m（§3.2.6 仅针对住宅建筑高度大于 10m 的建筑，<=10m 时 road_setback 判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "old_town_redevelopment_relaxed_thresholds（旧区改建项目日照 >=1h 大寒日 [§3.1.2]，人均集中绿地 >=0.35m² [§3.2.2(1)]）"
+  ],
+  "measurement": {
+    "unit": "m_h_m2",
+    "height_max_m_standard": {
+      "low_1_3": 18.0,
+      "multi_1_4_6": 27.0,
+      "multi_2_7_9": 36.0,
+      "high_1_10_17": 54.0,
+      "high_2_18_26": 80.0
+    },
+    "height_max_m_high_density": {
+      "low_1_3": 11.0,
+      "multi_1_4_6": 20.0
+    },
+    "road_setback_min_m": {
+      "urban_road": {"no_entrance": 3.0, "with_entrance": 5.0, "gable": 2.0},
+      "internal_road": {"no_entrance": 2.0, "with_entrance": 2.5, "gable": 1.5}
+    },
+    "centralized_green_min": {
+      "new_area_per_capita_m2": 0.5,
+      "redevelopment_per_capita_m2": 0.35,
+      "min_width_m": 8.0,
+      "min_outside_shadow_ratio": 0.3333
+    },
+    "cad_model_conversion": "外墙退距按外墙面至城镇道路红线或附属道路路面边线在总图按 m 实测；底层窗台面日照计算起点距室内地坪 0.9m（900mm）。"
+  },
+  "evidence_required": [
+    "building_category",
+    "check_mode",
+    "layout_density_and_story_class_and_height_m_if_height_control",
+    "building_height_m_and_road_type_and_wall_relation_and_setback_m_if_road_setback",
+    "climate_zone_and_population_10k_and_is_redevelopment_and_sunlight_hours_if_sunlight",
+    "is_redevelopment_and_green_per_capita_m2_and_width_m_and_outside_shadow_ratio_if_green"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'residential' -> N/A；若 check_mode == 'road_setback' 且 building_height_m <= 10.0 -> N/A",
+    "step_2_height": "若 check_mode == 'height_control'：缺失 layout_density / story_class / building_height_m -> REVIEW；查表 3.1.1-1/2 上限（标准最高 80m），<= 上限返 PASS，> 上限返 FAIL",
+    "step_3_setback": "若 check_mode == 'road_setback'（H>10m）：缺失 road_type / wall_relation / setback_m -> REVIEW；查表 3.2.6 下限，>= 返 PASS，< 返 FAIL",
+    "step_4_sunlight": "若 check_mode == 'sunlight_standard'：缺失气候区划/人口（非 V/VI/旧改）/日照时数或标准日不匹配 -> REVIEW/FAIL；按表 3.1.2 及旧改 >=1h 判定",
+    "step_5_green": "若 check_mode == 'centralized_green_space'：缺失任一关键参数 -> REVIEW；人均面积 >=0.50（旧改 >=0.35）、宽 >=8.0m、阴影外占比 >=1/3 且设老幼活动场地，全满足返 PASS，否则 FAIL"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁把城镇道路退距起算点误取道路中心线或路缘石边线（表 3.2.6 注1 明确城镇道路边缘指道路红线，注2 附属道路指路面边线）",
+      "严禁遗漏 GB 55038-2025 表 3.1.1-1 对居住街坊住宅建筑高度控制最大值 80m 上限"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_mandatory_national_code",
+    "missing_local_sources": [],
+    "note": "GB 55038-2025 为现行全文强制工程建设规范，本地原图 p.8-11 已全部逐字逐格核验。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["document.readback"],
+    "gap_note": "建筑限高、退道路红线、日照分析成果与集中绿地阴影线统计属总图与日照计算书审查范畴。"
+  },
+  "tests_ref": "tests/boundary/RES-SITE-001.cases.json"
+}

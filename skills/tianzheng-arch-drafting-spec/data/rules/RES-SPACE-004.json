@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-SPACE-004",
+  "title": "新建住宅电梯设置门槛与担架/无障碍兼容轿厢核心尺寸",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.4(1)",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#4.2.4(1)",
+    "GB 55038-2025@2025#4.2.4(2)",
+    "GB 55038-2025@2025#4.2.4(3)",
+    "GB 55038-2025@2025#4.2.4(4)"
+  ],
+  "clause_card_ref": "data/clauses/gb55038_2025_4_2_4.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.2.4 第1款至第4款",
+    "pdf_pages": [
+      15
+    ],
+    "printed_pages": [
+      12
+    ],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 公共空间 / 住宅电梯配置与轿厢尺寸",
+  "scope": {
+    "building": "residential",
+    "project_type": "new_build"
+  },
+  "scope_notes": {
+    "applies_to": "新建住宅建筑各住宅单元的电梯数量门槛及担架兼容轿厢核心尺寸、紧急呼叫按钮高度",
+    "out_of_scope": [
+      "existing_renovation（既有住宅加装电梯适用 GB 55038-2025 §4.2.5，本规则判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "low_rise_under_4_floors_and_height_le_9m（最高入户层 <= 3 层且距室外设计地面高度 <= 9000mm 的新建住宅单元不强制设电梯；若未设电梯直接 PASS，若仍选配电梯则第3/4款轿厢与按钮尺寸要求仍适用）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "elevator_count_tiers": {
+      "tier_2_min_2_elevators": "max_entry_floor >= 12 OR max_entry_floor_height_mm > 33000 -> elevator_count_per_unit >= 2",
+      "tier_1_min_1_elevator": "max_entry_floor >= 4 OR max_entry_floor_height_mm > 9000 -> elevator_count_per_unit >= 1",
+      "tier_0_optional": "max_entry_floor <= 3 AND max_entry_floor_height_mm <= 9000 -> min 0"
+    },
+    "compliant_car_dimensions": {
+      "door_clear_width_mm": ">= 900",
+      "wide_car": "long_side_mm >= 1600 AND short_side_mm >= 1500",
+      "deep_car": "width_mm >= 1100 AND depth_mm >= 2100",
+      "emergency_button_center_height_mm": "850 <= h <= 1100"
+    },
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（9m=9000mm, 33m=33000mm, 0.90m=900mm, 1.60×1.50m=1600×1500mm, 1.10×2.10m=1100×2100mm, 0.85~1.10m=850~1100mm）。"
+  },
+  "evidence_required": [
+    "project_type",
+    "max_entry_floor",
+    "max_entry_floor_height_mm",
+    "elevator_count_per_unit",
+    "has_compliant_stretcher_car_details_if_elevator_present"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' -> N/A；若 project_type 缺失 -> REVIEW；若 project_type != 'new_build' -> N/A",
+    "step_2_count_threshold": "若 max_entry_floor / max_entry_floor_height_mm / elevator_count_per_unit 任一缺失 -> REVIEW；计算所需台数 req = 2（>=12层或>33000mm）else 1（>=4层或>9000mm）else 0；若 elevator_count_per_unit < req -> FAIL",
+    "step_3_car_dims": "若 elevator_count_per_unit == 0 -> PASS；若 > 0，须至少 1 台满足：door_clear_width_mm >= 900，且满足宽轿厢（long>=1600 & short>=1500）或深轿厢（width>=1100 & depth>=2100），且 emergency_button_center_height_mm 在 [850, 1100]；关键字段缺失 -> REVIEW，不满足 -> FAIL，全部满足 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁沿用旧规 7 层 / 16m 才设电梯的过时门槛：GB 55038-2025 已强制收严为 4 层及以上或 > 9m 设 >=1 台、12 层及以上或 > 33m 设 >=2 台",
+      "严禁拿电梯井道毛尺寸替代轿厢内净尺寸，亦严禁拿厅门洞口宽替代轿厢门净宽 >= 900mm"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55019-2021（p.8）与 GB 55037-2022（p.9-11）已核销；仍收敛待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§2.6.1",
+          "§2.6.2",
+          "§2.6.3"
+        ],
+        "pdf_pages": [
+          8
+        ],
+        "printed_pages": [
+          5
+        ]
+      },
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§2.2.6(1)",
+          "§2.2.8",
+          "§2.2.10"
+        ],
+        "pdf_pages": [
+          9,
+          10,
+          11
+        ],
+        "printed_pages": [
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55019-2021 §2.6.2 明确担架+轮椅轿厢宽型 >=1.50×1.60m / 深型 >=2.10×1.10m、新建门净宽 >=900mm（§2.6.3）、候梯厅门前 Φ1.50m 回转空间与按钮盲文/提示盲道（§2.6.1）；GB 55037-2022 §2.2.6(1) 确认 >33m 住宅每防火分区 >=1 部消防电梯且新增 IPX5 防水与视频监控（§2.2.10）"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "wall.create",
+      "document.readback"
+    ],
+    "gap_note": "平面图仅可绘制电梯井道轮廓，轿厢内净长宽深、轿厢门净宽及呼叫按钮中心高度须由电梯选型表及厂家土建资料核验。"
+  },
+  "tests_ref": "tests/boundary/RES-SPACE-004.cases.json"
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "CIV-STAIR-003",
+  "canonical_clause_id": "GB 50352-2019@2019#6.8.8",
+  "description": "民建楼梯扶手侧数、斜段与水平栏杆高度及少儿场所防攀爬/竖杆净距/梯井防坠测试集",
+  "cases": [
+    {
+      "case_id": "CIV-STAIR-003-B01",
+      "category": "boundary",
+      "name": "办公楼三股人流楼梯双侧设扶手，斜段高 900mm，水平栏杆长 600mm 高 1050mm（边界通过）",
+      "input": {
+        "building_category": "civil",
+        "building_subtype": "office",
+        "crowd_flow_count": 3,
+        "handrail_sides_count": 2,
+        "inclined_handrail_height_mm": 900,
+        "horizontal_railing_length_mm": 600,
+        "horizontal_railing_height_mm": 1050,
+        "is_children_venue": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "STAIR_HANDRAIL_AND_GUARD_COMPLIANT",
+      "rationale": "满足 §6.8.7（3股双侧扶手）及 §6.8.8（斜段 >=900mm、水平段 >500mm 高 >=1050mm），PASS。"
+    },
+    {
+      "case_id": "CIV-STAIR-003-B02",
+      "category": "boundary",
+      "name": "小学教学楼楼梯竖杆净距恰好 110mm、防攀爬构造且梯井宽 220mm 已设防坠网（通过）",
+      "input": {
+        "building_category": "civil",
+        "building_subtype": "primary_school",
+        "crowd_flow_count": 3,
+        "handrail_sides_count": 2,
+        "inclined_handrail_height_mm": 900,
+        "horizontal_railing_length_mm": 1200,
+        "horizontal_railing_height_mm": 1100,
+        "is_children_venue": true,
+        "anti_climb_design": true,
+        "vertical_bar_clear_gap_mm": 110,
+        "stairwell_clear_width_mm": 220,
+        "fall_protection_present": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "CHILDREN_STAIR_PROTECTION_OK",
+      "rationale": "满足 §6.7.4（防攀爬、竖杆净距 <=110mm）及 §6.8.9（梯井 >200mm 设防坠措施），PASS。"
+    },
+    {
+      "case_id": "CIV-STAIR-003-N01",
+      "category": "negative",
+      "name": "商场三股人流楼梯仅靠梯井单侧设扶手（违反 §6.8.7，不通过）",
+      "input": {
+        "building_category": "civil",
+        "building_subtype": "mall",
+        "crowd_flow_count": 3,
+        "handrail_sides_count": 1,
+        "inclined_handrail_height_mm": 900,
+        "horizontal_railing_length_mm": 400,
+        "is_children_venue": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "THREE_FLOW_MISSING_BOTH_HANDRAILS",
+      "rationale": "§6.8.7 规定达三股人流应两侧设扶手，单侧判 FAIL。"
+    },
+    {
+      "case_id": "CIV-STAIR-003-N02",
+      "category": "negative",
+      "name": "办公楼楼梯水平栏杆长 800mm 但高度仅 950mm（低于 1050mm，不通过）",
+      "input": {
+        "building_category": "civil",
+        "building_subtype": "office",
+        "crowd_flow_count": 2,
+        "handrail_sides_count": 1,
+        "inclined_handrail_height_mm": 900,
+        "horizontal_railing_length_mm": 800,
+        "horizontal_railing_height_mm": 950,
+        "is_children_venue": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "HORIZONTAL_RAILING_BELOW_1050",
+      "rationale": "水平栏杆长 800mm > 500mm，高度 950mm < 1050mm，违反 §6.8.8，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-STAIR-003-N03",
+      "category": "negative",
+      "name": "幼儿园楼梯竖杆净距 120mm 且梯井净宽 250mm 无防坠措施（违反原强条 §6.7.4/§6.8.9）",
+      "input": {
+        "building_category": "civil",
+        "building_subtype": "kindergarten",
+        "crowd_flow_count": 2,
+        "handrail_sides_count": 2,
+        "inclined_handrail_height_mm": 900,
+        "horizontal_railing_length_mm": 300,
+        "is_children_venue": true,
+        "anti_climb_design": true,
+        "vertical_bar_clear_gap_mm": 120,
+        "stairwell_clear_width_mm": 250,
+        "fall_protection_present": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "CHILDREN_BALUSTER_OR_WELL_FAIL",
+      "rationale": "竖杆净距 120mm > 110mm 且梯井 250mm > 200mm 未设防坠措施，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-STAIR-003-E01",
+      "category": "out_of_scope",
+      "name": "住宅公共楼梯井防坠专项核验（路由至现行全文强制 RES-STAIR-002 / GB 55038-2025）",
+      "input": {
+        "building_category": "civil",
+        "building_subtype": "residential_public_stairwell_or_balcony",
+        "stairwell_clear_width_mm": 150
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "DEFERRED_TO_GB55038_RES_STAIR_002",
+      "rationale": "住宅公共楼梯井 >110mm 归口 RES-STAIR-002，防止误套 200mm 阈值，判 N/A。"
+    },
+    {
+      "case_id": "CIV-STAIR-003-R01",
+      "category": "missing_evidence",
+      "name": "四股人流大厅楼梯未提供是否加设中间扶手信息（缺证）",
+      "input": {
+        "building_category": "civil",
+        "building_subtype": "museum",
+        "crowd_flow_count": 4,
+        "handrail_sides_count": 2,
+        "has_middle_handrail": null,
+        "inclined_handrail_height_mm": 950,
+        "horizontal_railing_length_mm": 400,
+        "is_children_venue": false
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_MIDDLE_HANDRAIL_EVIDENCE",
+      "rationale": "四股人流楼梯缺少中间扶手设置证据，返回 REVIEW。"
+    }
+  ]
+}

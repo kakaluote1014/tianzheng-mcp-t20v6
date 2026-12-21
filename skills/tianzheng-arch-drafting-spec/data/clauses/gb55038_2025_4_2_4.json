@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 55038-2025@2025#4.2.4",
+  "source_id": "gb55038_2025",
+  "standard_code": "GB 55038-2025",
+  "version": "2025",
+  "standard_title": "住宅项目规范",
+  "effective_date": "2025-05-01",
+  "mandatory": true,
+  "chapter": "4",
+  "chapter_title": "建筑空间",
+  "section": "4.2",
+  "section_title": "公共空间",
+  "clause": "4.2.4",
+  "source_file": {
+    "relative_path": "住宅项目规范.pdf",
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "size_bytes": 3724937,
+    "total_pdf_pages": 26,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [15],
+    "printed_pages": [12],
+    "page_offset_formula": "printed_page = pdf_page - 3",
+    "cross_page_break": null
+  },
+  "lead_in": "新建住宅建筑电梯设置应符合下列规定：",
+  "subclauses": [
+    {
+      "subclause": "1",
+      "canonical_id": "GB 55038-2025@2025#4.2.4(1)",
+      "pdf_pages": [15],
+      "printed_pages": [12],
+      "text": "最高入户层为四层及四层以上，或最高入户层楼面距室外设计地面高度超过9m的住宅建筑，每个住宅单元应至少设置1台电梯。",
+      "rule_ids": ["RES-SPACE-004"]
+    },
+    {
+      "subclause": "2",
+      "canonical_id": "GB 55038-2025@2025#4.2.4(2)",
+      "pdf_pages": [15],
+      "printed_pages": [12],
+      "text": "最高入户层为十二层及十二层以上，或最高入户层楼面距室外设计地面高度超过33m的住宅建筑，每个住宅单元应至少设置2台电梯。",
+      "rule_ids": ["RES-SPACE-004"]
+    },
+    {
+      "subclause": "3",
+      "canonical_id": "GB 55038-2025@2025#4.2.4(3)",
+      "pdf_pages": [15],
+      "printed_pages": [12],
+      "text": "设有电梯的住宅单元，应至少有1台电梯满足下列尺寸要求：轿厢门净宽不应小于0.90m；采用宽轿厢时，轿厢长边尺寸不应小于1.60m，短边尺寸不应小于1.50m，采用深轿厢时，轿厢宽度不应小于1.10m，深度不应小于2.10m。",
+      "rule_ids": ["RES-SPACE-004"]
+    },
+    {
+      "subclause": "4",
+      "canonical_id": "GB 55038-2025@2025#4.2.4(4)",
+      "pdf_pages": [15],
+      "printed_pages": [12],
+      "text": "电梯紧急呼叫按钮的中心距地面高度应为0.85m～1.10m。",
+      "rule_ids": ["RES-SPACE-004"]
+    }
+  ],
+  "full_text_verbatim": "新建住宅建筑电梯设置应符合下列规定：\n1 最高入户层为四层及四层以上，或最高入户层楼面距室外设计地面高度超过9m的住宅建筑，每个住宅单元应至少设置1台电梯。\n2 最高入户层为十二层及十二层以上，或最高入户层楼面距室外设计地面高度超过33m的住宅建筑，每个住宅单元应至少设置2台电梯。\n3 设有电梯的住宅单元，应至少有1台电梯满足下列尺寸要求：轿厢门净宽不应小于0.90m；采用宽轿厢时，轿厢长边尺寸不应小于1.60m，短边尺寸不应小于1.50m，采用深轿厢时，轿厢宽度不应小于1.10m，深度不应小于2.10m。\n4 电梯紧急呼叫按钮的中心距地面高度应为0.85m～1.10m。",
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 300 DPI render of PDF p.15 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb55038_residential_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["旧索引第1–4款数字旁多了半角空格，0 语义/数值/标点差异"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55019-2021", "GB 55037-2022"]
+  }
+}

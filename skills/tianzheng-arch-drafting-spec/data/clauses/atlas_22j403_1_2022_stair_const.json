@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "22J403-1@2022#5-1(3.1)",
+  "related_canonical_ids": [
+    "22J403-1@2022#1-2(2.2.3)",
+    "22J403-1@2022#1-5(3.3)",
+    "22J403-1@2022#1-6",
+    "22J403-1@2022#5-1(3.3)",
+    "22J403-1@2022#5-7",
+    "22J403-1@2022#5-8"
+  ],
+  "source_id": "atlas_22j403_1",
+  "standard_code": "22J403-1",
+  "version": "2022",
+  "standard_title": "楼梯 栏杆 栏板（一）",
+  "effective_date": null,
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "chapter": "1 / 5",
+  "chapter_title": "基本技术要求说明 / 构造详图说明与楼梯踏步防滑条详图",
+  "section": "1-2, 1-5~1-7, 5-1, 5-7~5-8",
+  "section_title": "楼梯踏步防滑、栏杆扶手技术要求与构造详图",
+  "clause": "1-2 §2.2.3；1-5 §3.1–3.9；1-6~1-7 栏杆栏板扶手基本技术设计要求表；5-1 §3.1–3.3；5-7~5-8 防滑条/包角详图及注",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/22J403-1楼梯、栏杆、栏板（一）(OCR带书签).pdf",
+    "sha256": "156d745ead4bdf6519c3d944f27b36f21e40b93e82925343015fcc273bc17d62",
+    "size_bytes": 30985842,
+    "total_pdf_pages": 208,
+    "text_layer_type": "ocr_embedded_text"
+  },
+  "page_anchor": {
+    "pdf_pages": [15, 18, 19, 20, 181, 187, 188],
+    "atlas_pages": ["1-2", "1-5", "1-6", "1-7", "5-1", "5-7", "5-8"],
+    "printed_seq_pages": [5, 8, 9, 10, 171, 177, 178],
+    "page_offset_formula": "pdf_page = printed_seq_page + 10",
+    "cross_page_break": "基本技术要求表跨 1-6（p.19）与 1-7（p.20）；踏步防滑条详图跨 5-7（p.187）与 5-8（p.188）"
+  },
+  "verified_clauses": {
+    "1-2_2.2.3": "楼梯踏步应采取防滑措施。防滑措施应采用防滑条、饰面防滑等防滑构造技术措施，并应满足现行行业标准《建筑地面工程防滑技术规程》JGJ/T 331的要求。",
+    "1-5_3.3": "室内楼梯扶手高度应计算至扶手顶面，自踏步前缘量起不宜小于0.9m。楼梯水平栏杆、栏板长度大于0.5m时，其扶手高度不应小于1.1m。",
+    "1-5_3.9": "住宅、托儿所、幼儿园、中小学及其他少年儿童专用活动场所的栏杆必须采取防止攀爬的构造；当采用垂直杆件做栏杆时，住宅、中小学及其他少年儿童专用活动场所的栏杆其杆件净距不应大于0.11m；托儿所、幼儿园的栏杆其杆件净距不应大于0.09m。",
+    "1-6_1-7_table_key_requirements": "常规室内公用楼梯扶手应连续且易于抓握、宽度或直径 <=80mm（老年人照料设施圆形 Ø35~50mm、矩形 35~50mm 且距墙 >=40mm）；垂直杆件净距不大于 110mm（托幼 <=90mm）且不小于 30mm；水平荷载常规 1.0kN/m，学校宿舍与中小学 1.5kN/m。",
+    "5-1_3.1": "靠墙扶手适用于楼梯和有安全、防撞要求的走廊等场所。靠墙扶手与墙面之间的净空不应小于40mm。楼梯靠墙扶手的形式与选材应与楼梯栏杆、栏板扶手的形式与选材相匹配。",
+    "5-1_3.3": "栏杆、栏板立柱与混凝土结构连接时应按受力预埋件进行设计，并应符合现行国家标准《工程结构通用规范》GB 55001的相关规定。",
+    "5-7_5-8_anti_slip_and_nosing": "成品金属（铝合金/铜/不锈钢）防滑包角典型规格：水平宽 50mm、垂直包边高 20mm，用 Ø3.5 塑料膨胀管固定且中距 <=300mm；金刚砂/橡胶/金属防滑条常规距踏步前缘 30~40mm，突出踏面 1.5~2mm；5-7 注3 & 5-8 注4 明确强制提示：视觉障碍者主要使用的楼梯和台阶踏步防滑条，不应突出踏面。"
+  },
+  "scope_audit_notes": [
+    "本图集 5-8 详图⑯~⑱ 石材板厚原图印为 '板厚≥2.5'（疑为 25mm / 2.5cm 印刷小数点笔误），按零编造原则如实记录而不擅改。",
+    "无障碍双层扶手端部延伸详规（1-8 / p.21）及栏板安全玻璃厚度（未见于 1-5~1-7）若触发核查须标 pending_source_verification。"
+  ],
+  "rule_ids": ["CONST-STAIR-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 180 DPI L/R split render of PDF p.15, 18-20, 181, 187-188 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": null,
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["22J403-1 未被既有 4 套旧索引覆盖，本次为首次从原图蒸馏建卡"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55019-2021"]
+  }
+}

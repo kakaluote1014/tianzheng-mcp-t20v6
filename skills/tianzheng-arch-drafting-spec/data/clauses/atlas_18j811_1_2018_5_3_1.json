@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "18J811-1@2018#5.3.1",
+  "source_id": "atlas_18j811_1",
+  "standard_code": "18J811-1",
+  "underlying_standard_code": "GB 50016-2014(2018)",
+  "version": "2018",
+  "standard_title": "《建筑设计防火规范》图示（按 GB 50016-2014(2018年版)编制）",
+  "mandatory_in_2018_original": true,
+  "is_bold_in_original": true,
+  "chapter": "5",
+  "chapter_title": "民用建筑",
+  "section": "5.3",
+  "section_title": "防火分区和层数",
+  "clause": "5.3.1（表 5.3.1）",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/18J811-1 《建筑设计防火规范》图示.pdf",
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "size_bytes": 98423847,
+    "total_pdf_pages": 276,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [81],
+    "atlas_pages": ["5-14"],
+    "page_offset_formula": "section_numbered",
+    "cross_page_break": null
+  },
+  "full_text_verbatim": "5.3.1 除本规范另有规定外，不同耐火等级建筑的允许建筑高度或层数、防火分区最大允许建筑面积应符合表5.3.1的规定。",
+  "verified_table_5_3_1_m2": [
+    {"building_class": "high_rise_civil", "fire_resistance": "grade_1_2", "max_area_m2": 1500, "remark": "体育馆、剧场观众厅可适当增加"},
+    {"building_class": "single_multi_civil", "fire_resistance": "grade_1_2", "max_area_m2": 2500, "remark": "体育馆、剧场观众厅可适当增加"},
+    {"building_class": "single_multi_civil", "fire_resistance": "grade_3", "max_floors": 5, "max_area_m2": 1200},
+    {"building_class": "single_multi_civil", "fire_resistance": "grade_4", "max_floors": 2, "max_area_m2": 600},
+    {"building_class": "underground_semi_underground", "fire_resistance": "grade_1", "max_area_m2": 500, "equipment_room_max_area_m2": 1000}
+  ],
+  "notes_verbatim": [
+    "注：1 表中规定的防火分区最大允许建筑面积，当建筑内设置自动灭火系统时，可按本表的规定增加1.0倍；局部设置时，防火分区的增加面积可按该局部面积的1.0倍计算。",
+    "2 裙房与高层建筑主体之间设置防火墙时，裙房的防火分区可按单、多层建筑的要求确定。"
+  ],
+  "rule_ids": ["FIRE-ZONE-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 150 DPI L/R split renders of PDF p.81 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50016_18j811_index.json + references/fire/tables/table_5_3_1.md",
+      "diffs_found": [
+        "旧索引 5.3.1 正文为缩略改写版，遗漏“局部设置按该局部面积的1.0倍计算”与体育馆/剧场观众厅跨行备注",
+        "旧表 table_5_3_1.md 三级/四级行存在 rowspan 列左移错位，本条文卡已据 p.81 原图精确核正"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55037-2022"]
+  }
+}

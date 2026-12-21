@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "ACC-DOOR-001",
+  "canonical_clause_id": "GB 55019-2021@2021#2.4.1",
+  "description": "GB 55019-2021 无障碍出入口平坡/门前平台净深/雨篷、门净宽、禁旋转门与门斗 1.50m 净距测试集",
+  "cases": [
+    {
+      "case_id": "ACC-DOOR-001-B01",
+      "category": "boundary",
+      "name": "新建公建无障碍出入口：平开门净宽 900mm、高差 15mm 斜面 1:10、门前全开净深 1500mm、设雨篷、门斗净距 1500mm（边界通过）",
+      "input": {
+        "is_accessible_entrance_or_door": true,
+        "project_type": "new",
+        "door_type": "manual_hinged",
+        "door_clear_width_mm": 900,
+        "has_threshold_or_stop": false,
+        "level_diff_mm": 15,
+        "bevel_slope_ratio": 0.1,
+        "is_entrance": true,
+        "entrance_form": "steps_and_ramp",
+        "platform_clear_depth_excl_swing_mm": 1500,
+        "has_canopy": true,
+        "has_consecutive_doors": true,
+        "vestibule_clear_spacing_excl_swing_mm": 1500
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "ACCESSIBLE_ENTRANCE_AND_DOOR_COMPLIANT",
+      "rationale": "全项参数精准踩在 GB 55019-2021 §2.4.2、§2.5.3、§2.5.4、§2.5.7 边界，PASS。"
+    },
+    {
+      "case_id": "ACC-DOOR-001-B02",
+      "category": "boundary",
+      "name": "平坡无障碍出入口（坡度 1:20）设自动门净宽 1000mm 与上方雨篷（无需 1.50m 独立平台，通过）",
+      "input": {
+        "is_accessible_entrance_or_door": true,
+        "project_type": "new",
+        "door_type": "automatic",
+        "door_clear_width_mm": 1000,
+        "has_threshold_or_stop": false,
+        "level_diff_mm": 0,
+        "is_entrance": true,
+        "entrance_form": "flat_slope",
+        "flat_slope_ratio": 0.05,
+        "has_canopy": true,
+        "has_consecutive_doors": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FLAT_SLOPE_AUTO_DOOR_ENTRANCE_OK",
+      "rationale": "满足 §2.4.1(1) 平坡 <=1:20、§2.4.2 雨篷及 §2.5.5(1) 自动门 >=1000mm，PASS。"
+    },
+    {
+      "case_id": "ACC-DOOR-001-N01",
+      "category": "negative",
+      "name": "无障碍通道主入口直接采用旋转门且旁侧无独立无障碍门（违反 §2.5.2，不通过）",
+      "input": {
+        "is_accessible_entrance_or_door": true,
+        "project_type": "new",
+        "door_type": "revolving",
+        "door_clear_width_mm": 1100,
+        "has_threshold_or_stop": false,
+        "level_diff_mm": 0,
+        "is_entrance": true,
+        "entrance_form": "flat_slope",
+        "flat_slope_ratio": 0.02,
+        "has_canopy": true,
+        "has_consecutive_doors": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "REVOLVING_DOOR_FORBIDDEN_ON_ACCESSIBLE_ROUTE",
+      "rationale": "§2.5.2 明确在无障碍通道上不应使用旋转门，判 FAIL。"
+    },
+    {
+      "case_id": "ACC-DOOR-001-N02",
+      "category": "negative",
+      "name": "新建无障碍手动外门开启净宽仅 820mm（900 洞口扣框扇）且连续两道门斗净距仅 1200mm（不通过）",
+      "input": {
+        "is_accessible_entrance_or_door": true,
+        "project_type": "new",
+        "door_type": "manual_hinged",
+        "door_clear_width_mm": 820,
+        "has_threshold_or_stop": false,
+        "level_diff_mm": 0,
+        "is_entrance": true,
+        "entrance_form": "steps_and_ramp",
+        "platform_clear_depth_excl_swing_mm": 1500,
+        "has_canopy": true,
+        "has_consecutive_doors": true,
+        "vestibule_clear_spacing_excl_swing_mm": 1200
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "NEW_MANUAL_DOOR_LT_900_OR_VESTIBULE_LT_1500",
+      "rationale": "违反 §2.5.4(1) 新建手动门 >=900mm 与 §2.5.7 连续多道门除摆动净距 >=1500mm，判 FAIL。"
+    },
+    {
+      "case_id": "ACC-DOOR-001-N03",
+      "category": "negative",
+      "name": "无障碍出入口上方未设雨篷且门口设 20mm 门槛挡块（违反 §2.4.2 & §2.5.3）",
+      "input": {
+        "is_accessible_entrance_or_door": true,
+        "project_type": "new",
+        "door_type": "manual_hinged",
+        "door_clear_width_mm": 950,
+        "has_threshold_or_stop": true,
+        "level_diff_mm": 20,
+        "bevel_slope_ratio": 0.1,
+        "is_entrance": true,
+        "entrance_form": "steps_and_ramp",
+        "platform_clear_depth_excl_swing_mm": 1600,
+        "has_canopy": false,
+        "has_consecutive_doors": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_CANOPY_OR_THRESHOLD_FORBIDDEN",
+      "rationale": "§2.4.2 强制上方设雨篷，§2.5.3 禁设门槛且高差 <=15mm，判 FAIL。"
+    },
+    {
+      "case_id": "ACC-DOOR-001-E01",
+      "category": "out_of_scope",
+      "name": "非无障碍通道上的地下室风机房检修门（不适用）",
+      "input": {
+        "is_accessible_entrance_or_door": false,
+        "door_type": "manual_hinged",
+        "door_clear_width_mm": 800
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "NOT_ACCESSIBLE_ROUTE_DOOR",
+      "rationale": "非无障碍通行流线用门，判 N/A。"
+    },
+    {
+      "case_id": "ACC-DOOR-001-R01",
+      "category": "missing_evidence",
+      "name": "连续门斗仅标墙间总深 2400mm 未提供扣除两道门扇摆动空间后的净间距（缺证）",
+      "input": {
+        "is_accessible_entrance_or_door": true,
+        "project_type": "new",
+        "door_type": "manual_hinged",
+        "door_clear_width_mm": 950,
+        "has_threshold_or_stop": false,
+        "level_diff_mm": 0,
+        "is_entrance": true,
+        "entrance_form": "steps_and_ramp",
+        "platform_clear_depth_excl_swing_mm": 1600,
+        "has_canopy": true,
+        "has_consecutive_doors": true,
+        "vestibule_clear_spacing_excl_swing_mm": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_VESTIBULE_NET_SPACING_EXCL_SWING",
+      "rationale": "缺少扣除门扇摆动空间后的净间距，返回 REVIEW。"
+    }
+  ]
+}

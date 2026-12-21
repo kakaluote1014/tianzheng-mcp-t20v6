@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 55038-2025@2025#4.2.7",
+  "source_id": "gb55038_2025",
+  "standard_code": "GB 55038-2025",
+  "version": "2025",
+  "standard_title": "住宅项目规范",
+  "effective_date": "2025-05-01",
+  "mandatory": true,
+  "chapter": "4",
+  "chapter_title": "建筑空间",
+  "section": "4.2",
+  "section_title": "公共空间",
+  "clause": "4.2.7",
+  "source_file": {
+    "relative_path": "住宅项目规范.pdf",
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "size_bytes": 3724937,
+    "total_pdf_pages": 26,
+    "text_layer_type": "watermark_only_image_body",
+    "watermark_text_observed": "住房城乡建设部信息公开 浏览专用"
+  },
+  "page_anchor": {
+    "pdf_pages": [15, 16],
+    "printed_pages": [12, 13],
+    "page_offset_formula": "printed_page = pdf_page - 3",
+    "cross_page_break": {
+      "occurs_in_subclause": "3",
+      "pdf_p15_printed_p12_end_fragment": "3 除平坡出入口外，公共出入口平台的净深度（从门扇开",
+      "pdf_p16_printed_p13_start_fragment": "启时的最远点至平台边缘的距离）不应小于 1.50m。",
+      "joined_verbatim": "除平坡出入口外，公共出入口平台的净深度（从门扇开启时的最远点至平台边缘的距离）不应小于 1.50m。",
+      "verification_note": "PDF 第 15 页（印刷页码 12，左下角可见斜体页码 12）末行在“从门扇开”处分页，PDF 第 16 页（印刷页码 13）首行自“启时的最远点至平台边缘的距离）不应小于 1.50m。”续接；已由 PyMuPDF 350 DPI 局部裁图直接视觉核对确认无缝断行拼接，无缺字、无错数。"
+    }
+  },
+  "lead_in": "公共出入口设置应符合下列规定：",
+  "subclauses": [
+    {
+      "subclause": "1",
+      "canonical_id": "GB 55038-2025@2025#4.2.7(1)",
+      "pdf_pages": [15],
+      "printed_pages": [12],
+      "text": "每个住宅单元至少应有 1 个无障碍公共出入口。",
+      "rule_ids": []
+    },
+    {
+      "subclause": "2",
+      "canonical_id": "GB 55038-2025@2025#4.2.7(2)",
+      "pdf_pages": [15],
+      "printed_pages": [12],
+      "text": "公共出入口的外门通行净宽不应小于 1.10m。当外门为双扇门时，至少应有 1 扇门的通行净宽不小于 0.80m。",
+      "rule_ids": ["RES-ENTRANCE-002"]
+    },
+    {
+      "subclause": "3",
+      "canonical_id": "GB 55038-2025@2025#4.2.7(3)",
+      "pdf_pages": [15, 16],
+      "printed_pages": [12, 13],
+      "text": "除平坡出入口外，公共出入口平台的净深度（从门扇开启时的最远点至平台边缘的距离）不应小于 1.50m。",
+      "rule_ids": ["RES-ENTRANCE-003"]
+    },
+    {
+      "subclause": "4",
+      "canonical_id": "GB 55038-2025@2025#4.2.7(4)",
+      "pdf_pages": [16],
+      "printed_pages": [13],
+      "text": "公共出入口位于阳台、外廊及开敞楼梯平台的下部时，应采取防止坠物伤害的安全措施。公共出入口上方应设雨篷，雨篷的宽度不应小于门洞的宽度，雨篷的挑出长度应超过门扇开启时的最远点，且不应小于 1.00m。",
+      "rule_ids": ["RES-ENTRANCE-004"]
+    },
+    {
+      "subclause": "5",
+      "canonical_id": "GB 55038-2025@2025#4.2.7(5)",
+      "pdf_pages": [16],
+      "printed_pages": [13],
+      "text": "当公共出入口台阶总高度超过 0.70m 且侧面临空时，台阶和平台的临空侧面应设防护设施，且防护设施净高不应低于 1.20m。",
+      "rule_ids": ["RES-ENTRANCE-004"]
+    }
+  ],
+  "full_text_verbatim": "公共出入口设置应符合下列规定：\n1 每个住宅单元至少应有 1 个无障碍公共出入口。\n2 公共出入口的外门通行净宽不应小于 1.10m。当外门为双扇门时，至少应有 1 扇门的通行净宽不小于 0.80m。\n3 除平坡出入口外，公共出入口平台的净深度（从门扇开启时的最远点至平台边缘的距离）不应小于 1.50m。\n4 公共出入口位于阳台、外廊及开敞楼梯平台的下部时，应采取防止坠物伤害的安全措施。公共出入口上方应设雨篷，雨篷的宽度不应小于门洞的宽度，雨篷的挑出长度应超过门扇开启时的最远点，且不应小于 1.00m。\n5 当公共出入口台阶总高度超过 0.70m 且侧面临空时，台阶和平台的临空侧面应设防护设施，且防护设施净高不应低于 1.20m。",
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 350 DPI clipped render of PDF p.15 bottom and p.16 top + multimodal visual check",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb55038_residential_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": [
+        "旧索引第3款保留了原跨页折行符（从门扇开\\n启时的最远点...），本条文卡已无缝还原并在 cross_page_break 中留痕",
+        "旧索引第4款“不应小于1.00m”省略了数字前空格，原图排版与其他条款一致带半角窄距，无语义差异"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": [
+      "GB 55031-2022",
+      "GB 55037-2022",
+      "GB 55019-2021"
+    ]
+  }
+}

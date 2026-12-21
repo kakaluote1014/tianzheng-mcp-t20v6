@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-SPACE-003",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.1(1)",
+  "description": "住宅公共走廊净宽 >=1200mm、净高 >=2200mm 及封闭外廊可开启窗扇测试集",
+  "cases": [
+    {
+      "case_id": "RES-SPACE-003-B01",
+      "category": "boundary",
+      "name": "住宅公共内走廊净宽 1200mm、净高 2200mm（下限通过）",
+      "input": {
+        "building": "residential", "space_type": "public_corridor",
+        "corridor_type": "interior_corridor", "corridor_clear_width_mm": 1200,
+        "corridor_clear_height_mm": 2200
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "PUBLIC_CORRIDOR_OK",
+      "rationale": "净宽 1200 >= 1200、净高 2200 >= 2200，非封闭外廊不触发第 2 款，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-003-P01",
+      "category": "positive",
+      "name": "封闭外廊净宽 1350mm、净高 2400mm 且设可开启窗扇（通过）",
+      "input": {
+        "building": "residential", "space_type": "public_corridor",
+        "corridor_type": "enclosed_exterior_corridor", "corridor_clear_width_mm": 1350,
+        "corridor_clear_height_mm": 2400, "operable_window_provided": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "PUBLIC_CORRIDOR_OK",
+      "rationale": "满足净宽、净高及封闭外廊可开启窗扇全部要求，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-003-B02",
+      "category": "boundary",
+      "name": "住宅公共走廊净宽 1199mm（低 1mm 不通过）",
+      "input": {
+        "building": "residential", "space_type": "public_corridor",
+        "corridor_type": "interior_corridor", "corridor_clear_width_mm": 1199,
+        "corridor_clear_height_mm": 2300
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "CORRIDOR_CLEAR_WIDTH_BELOW_1200",
+      "rationale": "1199mm < 1200mm，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-003-N01",
+      "category": "negative",
+      "name": "住宅封闭外廊采用全固定玻璃无开启扇（不通过）",
+      "input": {
+        "building": "residential", "space_type": "public_corridor",
+        "corridor_type": "enclosed_exterior_corridor", "corridor_clear_width_mm": 1300,
+        "corridor_clear_height_mm": 2300, "operable_window_provided": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "ENCLOSED_EXTERIOR_CORRIDOR_NO_OPERABLE_WINDOW",
+      "rationale": "封闭外廊未设可开启窗扇，违反 §4.2.1(2)，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-003-E01",
+      "category": "out_of_scope",
+      "name": "套内过道（不适用公共走廊条款）",
+      "input": {
+        "building": "residential", "space_type": "interior_unit_corridor",
+        "corridor_type": "interior_corridor", "corridor_clear_width_mm": 1100,
+        "corridor_clear_height_mm": 2200
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_PUBLIC_CORRIDOR",
+      "rationale": "套内过道适用 §4.1.13，本规则判 N/A。"
+    },
+    {
+      "case_id": "RES-SPACE-003-E02",
+      "category": "out_of_scope",
+      "name": "办公楼公共走道（非住宅）",
+      "input": {
+        "building": "office", "space_type": "public_corridor",
+        "corridor_type": "interior_corridor", "corridor_clear_width_mm": 1500,
+        "corridor_clear_height_mm": 2400
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_RESIDENTIAL",
+      "rationale": "办公建筑超出 GB 55038-2025 范围，判 N/A。"
+    },
+    {
+      "case_id": "RES-SPACE-003-R01",
+      "category": "missing_evidence",
+      "name": "仅平面图提供走廊净宽 1250mm，缺失吊顶/梁底净高（缺证）",
+      "input": {
+        "building": "residential", "space_type": "public_corridor",
+        "corridor_type": "interior_corridor", "corridor_clear_width_mm": 1250,
+        "corridor_clear_height_mm": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_CORRIDOR_CLEAR_HEIGHT",
+      "rationale": "缺少净高剖面/装修表证据，返回 REVIEW。"
+    }
+  ]
+}

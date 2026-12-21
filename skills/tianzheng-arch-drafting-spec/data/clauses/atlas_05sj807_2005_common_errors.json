@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "05SJ807@2005#2-3(2.1-3)",
+  "related_canonical_ids": [
+    "05SJ807@2005#1-2(1.1-2)",
+    "05SJ807@2005#2-2(2.1-2)",
+    "05SJ807@2005#2-5(2.2-1)",
+    "05SJ807@2005#4-32(4.10-1)",
+    "05SJ807@2005#4-33(4.10-1)",
+    "05SJ807@2005#4-34(4.10-2)"
+  ],
+  "source_id": "atlas_05sj807",
+  "standard_code": "05SJ807",
+  "version": "2005",
+  "standard_title": "民用建筑工程设计常见问题分析及图示——建筑专业",
+  "effective_date": "2005-03-01",
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "historical_reference_only": true,
+  "chapter": "1 / 2 / 4",
+  "chapter_title": "总平面与场地设计 / 设计基本规定 / 建筑防火设计",
+  "section": "1.1, 2.1, 2.2, 4.10",
+  "section_title": "施工图高频错漏防错核查（标高漏标、楼梯净高与变层高、室内一级台阶与高差、疏散门开启/踏步/变形缝）",
+  "clause": "1-2②、2-2②、2-3③、2-5①②、4-32①、4-33①续、4-34②",
+  "source_file": {
+    "relative_path": "05SJ807 民用建筑工程设计常见问题分析及图示(建筑专业).pdf",
+    "sha256": "644a6bc206dc26cd447c9afcdd0e7b7f3d62e6e745688ad65f99ca762d80562e",
+    "size_bytes": 16474497,
+    "total_pdf_pages": 147,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [8, 17, 18, 20, 68, 69, 70],
+    "printed_pages": [6, 15, 16, 18, 66, 67, 68],
+    "atlas_pages": ["1-2", "2-2", "2-3", "2-5", "4-32", "4-33", "4-34"],
+    "page_offset_formula": "printed_page = pdf_page - 2",
+    "cross_page_break": "4.10 ① 跨 4-32（p.68）与 4-33（p.69）；4.10 ② 在 4-34（p.70）"
+  },
+  "verified_clauses": {
+    "1-2_item2_elevation_omissions": "竖向布置图缺项：无竖向设计说明；未标明用地周边市政道路和相邻场地、水面等的控制标高；无建筑物室内外地面设计标高；未表明地下车库和人防等出入口的地面标高；未表明场地设计排水坡向、道路纵坡、坡距以及路面排水设施；坡地建设未表明挡土墙、护坡和截水沟位置；总图与竖向合并时须标明 ±0.00 绝对标高及其设计依据。",
+    "2-3_item3_stair_headroom_and_height_change": "常见问题：楼梯平台净高小于 2.0m；梯段净高小于 2.20m（梯段净高自踏步前缘含最低和最高一级踏步前缘线以外 0.30m 范围内量至上方突出物下缘）。关键审图提示：1）净高指建筑完成面至上方结构梁/板底垂直高度；2）高频出现于与标准层层高不同、层高变化/错层、楼梯间层高 <2.4m 部位（如地下层、底层、设备层和单元住宅楼梯间北入口）；3）上下梯段踏步位置/数量变化时，除剖切梯段外还必须复核非剖切面梯段净高。",
+    "2-5_item1_single_step_and_drop": "常见问题：室外台阶踏步过陡；室内出现一级踏步台阶（高差不足 2 级应按坡道设置）；台阶总高超过 0.70m 临空侧未设防护；室内外坡道过陡（室内 >1:8、室外 >1:10）且无防滑。",
+    "4-32_4-33_item1_evac_door_errors": "常见问题：疏散门采用推拉门/卷帘门/转门或仅设电子感应自动门；常开防火门无自闭和信号反馈装置；疏散门开启方向错误（含转门两侧平开门内开错误）；人员密集场所疏散门净宽 <1.4m 或紧靠门口内外 1.4m 范围内设踏步。",
+    "4-34_item2_deformation_joint_fire_door": "常见问题：设置在变形缝附近的防火门，未设置在楼层较多的一侧，且门开启后跨越变形缝。"
+  },
+  "scope_audit_notes": [
+    "历史旧图集声明：05SJ807 为 2005 年历史图集，所引 GB 50352-2005、GB 50016-2006、GB 50045-95、GB 50096-1999 等条款均已废止/升级，严禁直接把 2005 条号当作现行法律条款，须锚定现行 GB 50352-2019 / GB 55038-2025 及待补 GB 55031-2022 / GB 55037-2022。",
+    "原图诚实补注：已核 4-32~4-34 原图，未直接出现“门扇开启碰撞侵占楼梯平台/走道净宽”图示（该项在现行规则体系中由 FIRE-DOOR-001 / GB 50352-2019 §6.11.9(5) 及 22J403-1 §2.5–2.6 刚性覆盖）；此外复杂结构错层专篇未见于已核页，遇专项错层审查返回 REVIEW。"
+  ],
+  "rule_ids": ["AUDIT-ERR-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 180 DPI L/R split render of PDF p.8, 17, 18, 19, 20, 68, 69, 70 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": null,
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["05SJ807 未被既有 4 套旧索引覆盖，本次为首次从原图蒸馏建卡"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55037-2022", "GB 55019-2021"]
+  }
+}

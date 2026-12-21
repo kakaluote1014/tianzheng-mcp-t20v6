@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 50352-2019@2019#6.11.6(1)",
+  "related_canonical_ids": [
+    "GB 50352-2019@2019#6.11.6(5)",
+    "GB 50352-2019@2019#6.11.8",
+    "GB 50352-2019@2019#6.12.5"
+  ],
+  "source_id": "gb50352_2019",
+  "standard_code": "GB 50352-2019",
+  "version": "2019",
+  "standard_title": "民用建筑设计统一标准",
+  "effective_date": null,
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "chapter": "6",
+  "chapter_title": "建筑物设计",
+  "section": "6.11",
+  "section_title": "门窗",
+  "clause": "6.11.6 第1、5款；6.11.8；6.12.5",
+  "source_file": {
+    "relative_path": "民用建筑设计统一标准.pdf",
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "size_bytes": 11061821,
+    "total_pdf_pages": 68,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [42, 43],
+    "printed_pages": [35, 36],
+    "page_offset_formula": "printed_page = pdf_page - 7",
+    "cross_page_break": "§6.11.6 与 §6.11.8 位于 PDF p.42（印刷页 35）；§6.12.5 位于 PDF p.43（印刷页 36）"
+  },
+  "verified_clauses": {
+    "6.11.6(1)": "窗扇的开启形式应方便使用、安全和易于维修、清洗；",
+    "6.11.6(5)": "当防火墙上必须开设窗洞口时，应按现行国家标准《建筑设计防火规范》GB 50016执行。",
+    "6.11.8": "天窗的设置应符合下列规定：\n1 天窗应采用防破碎伤人的透光材料；\n2 天窗应有防冷凝水产生或引泄冷凝水的措施，多雪地区应考虑积雪对天窗的影响；\n3 天窗应设置方便开启清洗、维修的设施。",
+    "6.12.5": "建筑幕墙工程宜有安装清洗装置的条件。"
+  },
+  "scope_audit_notes": [
+    "已逐字核对 PDF p.42（印刷页 35）：GB 50352-2019 §6.11.6(1) 仅作定性规定，并未写入“高层/七层及以上禁止外平开窗”的量化层数或高度禁令；涉及高层外开窗禁令或限位器/安全玻璃要求须核查地方规定或待补 GB 55031-2022。",
+    "§6.11.6(2)（公共走道窗扇底高 >=2.0m 防撞）与 §6.11.6(3)-(4)/§6.11.7（低窗台防护）已由 CIV-WIN-001 独立覆盖，本卡不重复。"
+  ],
+  "rule_ids": ["CIV-WIN-002"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI render of PDF p.42-43 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50352_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["逐字完全一致；核实 §6.11.6(1)、(5) 与 §6.11.8 在 2019 原件中均非黑体强条"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

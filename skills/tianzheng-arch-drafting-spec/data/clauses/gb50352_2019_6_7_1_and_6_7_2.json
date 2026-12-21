@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 50352-2019@2019#6.7.1",
+  "related_canonical_ids": [
+    "GB 50352-2019@2019#6.7.2"
+  ],
+  "source_id": "gb50352_2019",
+  "standard_code": "GB 50352-2019",
+  "version": "2019",
+  "standard_title": "民用建筑设计统一标准",
+  "effective_date": null,
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "chapter": "6",
+  "chapter_title": "建筑物设计",
+  "section": "6.7",
+  "section_title": "台阶、坡道和栏杆",
+  "clause": "6.7.1、6.7.2",
+  "source_file": {
+    "relative_path": "民用建筑设计统一标准.pdf",
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "size_bytes": 11061821,
+    "total_pdf_pages": 68,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [35, 36],
+    "printed_pages": [28, 29],
+    "page_offset_formula": "printed_page = pdf_page - 7",
+    "cross_page_break": "§6.7.1 全部及 §6.7.2 第1–4款在 PDF p.35（印刷页 28）；§6.7.2 第5款跨 p.35–36，第6款在 p.36（印刷页 29）"
+  },
+  "verified_clauses": {
+    "6.7.1": "台阶设置应符合下列规定：\n1 公共建筑室内外台阶踏步宽度不宜小于0.3m，踏步高度不宜大于0.15m，且不宜小于0.1m；\n2 踏步应采取防滑措施；\n3 室内台阶踏步数不宜少于2级，当高差不足2级时，宜按坡道设置；\n4 台阶总高度超过0.7m时，应在临空面采取防护设施；\n5 阶梯教室、体育场馆和影剧院观众厅纵走道的台阶设置应符合国家现行相关标准的规定。",
+    "6.7.2": "坡道设置应符合下列规定：\n1 室内坡道坡度不宜大于1：8，室外坡道坡度不宜大于1：10；\n2 当室内坡道水平投影长度超过15.0m时，宜设休息平台，平台宽度应根据使用功能或设备尺寸所需缓冲空间而定；\n3 坡道应采取防滑措施；\n4 当坡道总高度超过0.7m时，应在临空面采取防护设施；\n5 供轮椅使用的坡道应符合现行国家标准《无障碍设计规范》GB 50763的有关规定；\n6 机动车和非机动车使用的坡道应符合现行行业标准《车库建筑设计规范》JGJ 100的有关规定。"
+  },
+  "scope_audit_notes": [
+    "条号纠偏：台阶与坡道位于 GB 50352-2019 第 6.7 节（§6.7.1、§6.7.2），而非第 6.6 节（§6.6 为厕所、卫生间、盥洗室和浴室）。"
+  ],
+  "rule_ids": ["CIV-RAMP-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI render of PDF p.35-36 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50352_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["旧索引 §6.7.2(5) 含跨页断行 '《无障碍设计规\\n范》' 及半角冒号 '1:8'/'1:10'，数值与原文完全一致"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55019-2021"]
+  }
+}

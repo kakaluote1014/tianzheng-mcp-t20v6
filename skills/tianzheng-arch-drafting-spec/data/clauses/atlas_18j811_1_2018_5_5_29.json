@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "18J811-1@2018#5.5.29",
+  "source_id": "atlas_18j811_1",
+  "standard_code": "18J811-1",
+  "underlying_standard_code": "GB 50016-2014(2018)",
+  "version": "2018",
+  "standard_title": "《建筑设计防火规范》图示（按 GB 50016-2014(2018年版)编制）",
+  "mandatory_in_2018_original": true,
+  "is_bold_in_original": true,
+  "chapter": "5",
+  "chapter_title": "民用建筑",
+  "section": "5.5",
+  "section_title": "安全疏散和避难",
+  "clause": "5.5.29（表 5.5.29）",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/18J811-1 《建筑设计防火规范》图示.pdf",
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "size_bytes": 98423847,
+    "total_pdf_pages": 276,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [158],
+    "atlas_pages": ["5-91"],
+    "page_offset_formula": "section_numbered",
+    "cross_page_break": null
+  },
+  "full_text_verbatim": "5.5.29 住宅建筑的安全疏散距离应符合下列规定：\n1 直通疏散走道的户门至最近安全出口的直线距离不应大于表5.5.29的规定。\n2 楼梯间应在首层直通室外，或在首层采用扩大的封闭楼梯间或防烟楼梯间前室。层数不超过4层时，可将直通室外的门设置在离楼梯间不大于15m处。\n3 户内任一点至直通疏散走道的户门的直线距离不应大于表5.5.29规定的袋形走道两侧或尽端的疏散门至最近安全出口的最大直线距离。\n注：跃层式住宅，户内楼梯的距离可按其梯段水平投影长度的1.50倍计算。",
+  "verified_table_5_5_29_m": {
+    "single_multi_residential": {
+      "between_two_exits": {"grade_1_2": 40, "grade_3": 35, "grade_4": 25},
+      "dead_end_corridor": {"grade_1_2": 22, "grade_3": 20, "grade_4": 15}
+    },
+    "high_rise_residential": {
+      "between_two_exits": {"grade_1_2": 40},
+      "dead_end_corridor": {"grade_1_2": 20}
+    }
+  },
+  "notes_verbatim": [
+    "注：1 开向敞开式外廊的户门至最近安全出口的最大直线距离可按本表的规定增加5m。",
+    "2 直通疏散走道的户门至最近敞开楼梯间的直线距离，当户门位于两个楼梯间之间时，应按本表的规定减少5m；当户门位于袋形走道两侧或尽端时，应按本表的规定减少2m。",
+    "3 住宅建筑内全部设置自动喷水灭火系统时，其安全疏散距离可按本表的规定增加25%。",
+    "4 跃廊式住宅户门至最近安全出口的距离，应从户门算起，小楼梯的一段距离可按其水平投影长度的1.50倍计算。"
+  ],
+  "diagram_formula_order": "设自喷先乘 1.25 再加减敞开外廊(+5m)或敞开楼梯间(-5m/-2m)，即 1.25x + 5 或 1.25x - 5 / 1.25x - 2（见 p.158 图示1–3）。",
+  "rule_ids": ["FIRE-DIST-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 150 DPI L/R split renders of PDF p.158 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50016_18j811_index.json + references/fire/tables/table_5_5_29.md",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["表内数值与原文 100% 一致；旧表将正文第 2–3 款混入原表附注"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55037-2022"]
+  }
+}

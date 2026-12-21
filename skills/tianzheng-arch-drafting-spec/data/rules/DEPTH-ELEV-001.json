@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "DEPTH-ELEV-001",
+  "title": "建筑立面图必画必标深度（两端轴号、层次标高、总高度与外装修做法）",
+  "status": "approved",
+  "canonical_clause_id": "09J801@2009#4.3.5",
+  "clause_card_ref": "data/clauses/atlas_09j801_2009_4_3_5.json",
+  "source": {
+    "source_id": "atlas_09j801_hd",
+    "doc_code": "09J801",
+    "unified_id": "GJBT-1117",
+    "version": "2009",
+    "clause": "§4.3.5 第1–8款及补充说明 4.2.1–4.2.8",
+    "pdf_pages": [
+      28
+    ],
+    "atlas_pages": [
+      "28"
+    ],
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "施工图深度 / 建筑立面图",
+  "scope": {
+    "drawing_type": "arch_elevation",
+    "design_stage": "construction_drawing"
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑施工图各主要立面图及展开立面图",
+    "out_of_scope": [
+      "schematic_or_preliminary_elevation（非施工图阶段，判 N/A）",
+      "courtyard_shown_completely_in_section（已在相关剖面图完整表达的内部院落局部立面，可依 §4.3.5(8) 不单独出图，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "symmetric_or_minor_diff_elevation_simplifiable（§4.3.5(8) 允许差异小、左右对称或不难推定的立面适当简略，但主要外立面基本控制要素不得缺失）"
+  ],
+  "measurement": {
+    "required_elements": [
+      "has_end_and_corner_axis_numbers（两端轴线号；转折展开立面须注明转角轴号）",
+      "has_outline_and_components（外轮廓及女儿墙/檐口/门窗/阳台/栏杆/雨篷/空调机搁板/水落管等）",
+      "has_total_height_and_floor_elevations（建筑总高度、楼层辅助线/层数与标高、室外地坪及女儿墙/檐口关键控制标高）",
+      "has_exterior_finish_materials（各部分外装修用料名称/代号或图集索引及分格线）",
+      "has_drawing_title_and_scale（图纸名称与常用比例 1:100/1:150/1:200）"
+    ]
+  },
+  "evidence_required": [
+    "is_unfolded_complex_elevation",
+    "has_end_axis_numbers",
+    "has_corner_axis_numbers_if_unfolded",
+    "has_total_height_and_floor_elevations",
+    "has_exterior_finish_materials",
+    "has_drawing_title_and_scale"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 drawing_type != 'arch_elevation' 或 design_stage != 'construction_drawing' -> N/A",
+    "step_2_evidence": "若 has_end_axis_numbers / has_total_height_and_floor_elevations / has_exterior_finish_materials / has_drawing_title_and_scale / is_unfolded_complex_elevation 任一缺失 -> REVIEW；若 is_unfolded_complex_elevation == true 且 has_corner_axis_numbers 缺失 -> REVIEW",
+    "step_3_checks": "若上述必填项任一为 false -> FAIL；全 true -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁混淆立面图面总高度（室外地坪至女儿墙顶/檐口上皮）与防火建筑高度（GB 50016 附录 A / GB 55037 口径）：立面仅表达图面控制标高，不代替防火高度定性",
+      "严禁使用 09J801 4.2.5 注中过时的 2006 版防火规范高度算式签发现行防火高度结论"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022 立面相关防火表达要求（p.9,29-30）已核销；建筑立面通用条款仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§2.2.3",
+          "§6.2.3",
+          "§6.2.4"
+        ],
+        "pdf_pages": [
+          9,
+          29,
+          30
+        ],
+        "printed_pages": [
+          5,
+          25,
+          26
+        ]
+      }
+    ],
+    "override_diffs": [
+      "立面图须协同表达 GB 55037-2022 §2.2.3 消防救援口永久性标志（有外窗建筑 3 层起每层）及 §6.2.3-6.2.4 外墙上下开口防火分隔与幕墙层间封堵"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "annotation.mtext",
+      "symbol.elevation"
+    ],
+    "gap_note": "当前 tianzheng-mcp 尚无自动三维生立面图工具（GAP-DEPTH），立面深度核查依赖立面图纸语义输入。"
+  },
+  "tests_ref": "tests/boundary/DEPTH-ELEV-001.cases.json"
+}

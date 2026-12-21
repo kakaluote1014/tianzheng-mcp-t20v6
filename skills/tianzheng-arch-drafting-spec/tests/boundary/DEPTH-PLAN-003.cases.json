@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "DEPTH-PLAN-003",
+  "canonical_clause_id": "09J801@2009#4.4.7",
+  "description": "平面图门窗编号/开启方向、门窗立面由外向内视画及分层门窗表必含要素测试集",
+  "cases": [
+    {
+      "case_id": "DEPTH-PLAN-003-P01",
+      "category": "positive",
+      "name": "平面门窗编号与开启完整、分层门窗表列齐且与平面一致、立面虚内开实外开（通过）",
+      "input": {
+        "drawing_type": "arch_plan_and_door_window_schedule", "design_stage": "construction_drawing",
+        "has_doors_or_windows": true, "plan_all_openings_numbered": true,
+        "plan_door_swing_shown": true, "schedule_present": true,
+        "schedule_has_required_columns": true, "plan_schedule_codes_consistent": true,
+        "elevation_present": true, "elevation_view_convention_valid": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "DOOR_WINDOW_PLAN_AND_SCHEDULE_OK",
+      "rationale": "平面、门窗立面与分层门窗表全部满足 09J801 深度要求，PASS。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-003-N01",
+      "category": "negative",
+      "name": "施工图交付仅绘平面门窗号，缺失门窗表（不通过）",
+      "input": {
+        "drawing_type": "arch_plan_and_door_window_schedule", "design_stage": "construction_drawing",
+        "has_doors_or_windows": true, "plan_all_openings_numbered": true,
+        "plan_door_swing_shown": true, "schedule_present": false,
+        "schedule_has_required_columns": false, "plan_schedule_codes_consistent": false,
+        "elevation_present": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_DOOR_WINDOW_SCHEDULE",
+      "rationale": "施工图成套缺失门窗表，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-003-N02",
+      "category": "negative",
+      "name": "平面门窗编号 M1021 未在分层门窗表中登记（图物编号不闭合，不通过）",
+      "input": {
+        "drawing_type": "arch_plan_and_door_window_schedule", "design_stage": "construction_drawing",
+        "has_doors_or_windows": true, "plan_all_openings_numbered": true,
+        "plan_door_swing_shown": true, "schedule_present": true,
+        "schedule_has_required_columns": true, "plan_schedule_codes_consistent": false,
+        "elevation_present": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "PLAN_SCHEDULE_CODE_MISMATCH",
+      "rationale": "平面门窗编号与门窗表设计编号不闭合，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-003-N03",
+      "category": "negative",
+      "name": "门窗立面将内开扇画成实线、外开扇画成虚线（画法反置，不通过）",
+      "input": {
+        "drawing_type": "arch_plan_and_door_window_schedule", "design_stage": "construction_drawing",
+        "has_doors_or_windows": true, "plan_all_openings_numbered": true,
+        "plan_door_swing_shown": true, "schedule_present": true,
+        "schedule_has_required_columns": true, "plan_schedule_codes_consistent": true,
+        "elevation_present": true, "elevation_view_convention_valid": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "INVALID_ELEVATION_OPENING_LINE_CONVENTION",
+      "rationale": "违反 09J801 4.4.7(1)“由外向内视画，虚线内开、实线外开”，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-003-E01",
+      "category": "out_of_scope",
+      "name": "方案设计阶段平面（不要求施工图级分层门窗表）",
+      "input": {
+        "drawing_type": "arch_plan_and_door_window_schedule", "design_stage": "schematic_design",
+        "has_doors_or_windows": true
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_DESIGN_STAGE",
+      "rationale": "方案阶段不适用施工图门窗表深度规则，判 N/A。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-003-E02",
+      "category": "out_of_scope",
+      "name": "无门窗开敞构筑物（无门窗对象）",
+      "input": {
+        "drawing_type": "arch_plan_and_door_window_schedule", "design_stage": "construction_drawing",
+        "has_doors_or_windows": false
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NO_DOORS_OR_WINDOWS",
+      "rationale": "无门窗对象，判 N/A。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-003-R01",
+      "category": "missing_evidence",
+      "name": "仅有平面 DWG 回读，未提供配套门窗表文件（缺证）",
+      "input": {
+        "drawing_type": "arch_plan_and_door_window_schedule", "design_stage": "construction_drawing",
+        "has_doors_or_windows": true, "plan_all_openings_numbered": true,
+        "plan_door_swing_shown": true, "schedule_present": null,
+        "schedule_has_required_columns": null, "plan_schedule_codes_consistent": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_SCHEDULE_EVIDENCE",
+      "rationale": "未检查成套门窗表文档，返回 REVIEW。"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "18J811-1@2018#6.4.11",
+  "source_id": "atlas_18j811_1",
+  "standard_code": "18J811-1",
+  "underlying_standard_code": "GB 50016-2014(2018)",
+  "version": "2018",
+  "standard_title": "《建筑设计防火规范》图示（按 GB 50016-2014(2018年版)编制）",
+  "effective_date": null,
+  "effective_date_note": "本次未抽检 18J811-1 批准通知/目录页，暂标 null；所引 GB 50016-2014(2018年版) 原防火强条须与缺失原件 GB 55037-2022 复核。",
+  "mandatory_in_2018_original": true,
+  "is_bold_in_original": true,
+  "bold_note": "原图 PDF p.184（6-23）与 p.185（6-24）蓝色条文框内，导语及第 1–4 款全部以黑体印制（GB 50016-2014(2018) 全条强制性条文），仅行内【图示1】~【图示7】为常规仿宋/宋体编者标注。",
+  "chapter": "6",
+  "chapter_title": "建筑构造",
+  "section": "6.4",
+  "section_title": "疏散楼梯间和疏散楼梯等",
+  "clause": "6.4.11",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/18J811-1 《建筑设计防火规范》图示.pdf",
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "size_bytes": 98423847,
+    "total_pdf_pages": 276,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [184, 185],
+    "printed_pages": ["6-23", "6-24"],
+    "page_offset_formula": "section_numbered",
+    "cross_page_break": {
+      "split_boundary": "导语与第 1 款（含【图示1】~【图示3】）位于 PDF p.184（图集页 6-23）；第 2、3、4 款（含【图示4】~【图示7】）位于 PDF p.185（图集页 6-24），无句中跨页断行。"
+    }
+  },
+  "lead_in": "建筑内的疏散门应符合下列规定：",
+  "subclauses": [
+    {
+      "subclause": "1",
+      "canonical_id": "18J811-1@2018#6.4.11(1)",
+      "pdf_pages": [184],
+      "printed_pages": ["6-23"],
+      "is_bold_in_original": true,
+      "text": "民用建筑和厂房的疏散门，应采用向疏散方向开启的平开门，不应采用推拉门、卷帘门、吊门、转门和折叠门。除甲、乙类生产车间外，人数不超过60人且每樘门的平均疏散人数不超过30人的房间，其疏散门的开启方向不限。",
+      "atlas_tags": ["图示1", "图示2", "图示3"],
+      "rule_ids": ["FIRE-DOOR-001"]
+    },
+    {
+      "subclause": "2",
+      "canonical_id": "18J811-1@2018#6.4.11(2)",
+      "pdf_pages": [185],
+      "printed_pages": ["6-24"],
+      "is_bold_in_original": true,
+      "text": "仓库的疏散门应采用向疏散方向开启的平开门，但丙、丁、戊类仓库首层靠墙的外侧可采用推拉门或卷帘门。",
+      "atlas_tags": ["图示4", "图示5"],
+      "rule_ids": []
+    },
+    {
+      "subclause": "3",
+      "canonical_id": "18J811-1@2018#6.4.11(3)",
+      "pdf_pages": [185],
+      "printed_pages": ["6-24"],
+      "is_bold_in_original": true,
+      "text": "开向疏散楼梯或疏散楼梯间的门，当其完全开启时，不应减少楼梯平台的有效宽度。",
+      "atlas_tags": ["图示6"],
+      "rule_ids": ["FIRE-DOOR-001"]
+    },
+    {
+      "subclause": "4",
+      "canonical_id": "18J811-1@2018#6.4.11(4)",
+      "pdf_pages": [185],
+      "printed_pages": ["6-24"],
+      "is_bold_in_original": true,
+      "text": "人员密集场所内平时需要控制人员随意出入的疏散门和设置门禁系统的住宅、宿舍、公寓建筑的外门，应保证火灾时不需使用钥匙等任何工具即能从内部易于打开，并应在显著位置设置具有使用提示的标识。",
+      "atlas_tags": ["图示7"],
+      "rule_ids": []
+    }
+  ],
+  "illustrations_key_notes": [
+    "图示2（p.184 / 6-23）：逐项叉除禁用疏散门型——推拉门、卷帘门、折叠门、吊门、转门（旋转门）。",
+    "图示6（p.185 / 6-24）：门完全开启至楼梯间内时，门扇最远点与梯段端之间的剩余净宽 a 应满足 a >= b（b 为楼梯有效疏散宽度）；图示附注援引旧规住宅建筑高度 ≤18m / >18m 分档，新建住宅梯段净宽须优先核对 GB 55038-2025 §4.2.2(1) 的 15m 分档。"
+  ],
+  "full_text_verbatim": "建筑内的疏散门应符合下列规定：\n1 民用建筑和厂房的疏散门，应采用向疏散方向开启的平开门，不应采用推拉门、卷帘门、吊门、转门和折叠门。除甲、乙类生产车间外，人数不超过60人且每樘门的平均疏散人数不超过30人的房间，其疏散门的开启方向不限。\n2 仓库的疏散门应采用向疏散方向开启的平开门，但丙、丁、戊类仓库首层靠墙的外侧可采用推拉门或卷帘门。\n3 开向疏散楼梯或疏散楼梯间的门，当其完全开启时，不应减少楼梯平台的有效宽度。\n4 人员密集场所内平时需要控制人员随意出入的疏散门和设置门禁系统的住宅、宿舍、公寓建筑的外门，应保证火灾时不需使用钥匙等任何工具即能从内部易于打开，并应在显著位置设置具有使用提示的标识。",
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 160 DPI quadrant crops of PDF p.184 and p.185 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50016_18j811_index.json",
+      "semantic_or_numeric_diff_count": 4,
+      "critical_diffs_found": [
+        "旧索引第1款遗漏了“除甲、乙类生产车间外，”关键排除限定",
+        "旧索引第2款删去了“应采用...的平开门”，且将“首层靠墙的外侧”误缩为“首层靠墙外门”",
+        "旧索引第4款完全遗漏了“和设置门禁系统的住宅、宿舍、公寓建筑的外门，”及“并应在显著位置设置具有使用提示的标识”两项强制要求",
+        "旧索引对全条做了大幅压缩改写且未标注黑体强制属性；另顺检确认 PDF p.185 不含 6.4.12（旧索引 6.4.12 页码有偏移隐患）"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55037-2022", "GB 55031-2022"]
+  }
+}

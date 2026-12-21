@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 55038-2025@2025#4.1.14",
+  "source_id": "gb55038_2025",
+  "standard_code": "GB 55038-2025",
+  "version": "2025",
+  "standard_title": "住宅项目规范",
+  "effective_date": "2025-05-01",
+  "mandatory": true,
+  "is_bold_in_original": false,
+  "bold_note": "GB 55038-2025 为全文强制性国家标准，正文采用常规宋体，不以黑体另标强条。",
+  "chapter": "4",
+  "chapter_title": "建筑空间",
+  "section": "4.1",
+  "section_title": "套内空间",
+  "clause": "4.1.14",
+  "source_file": {
+    "relative_path": "住宅项目规范.pdf",
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "size_bytes": 3724937,
+    "total_pdf_pages": 26,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [13],
+    "printed_pages": [10],
+    "page_offset_formula": "printed_page = pdf_page - 3",
+    "cross_page_break": null
+  },
+  "full_text_verbatim": "新建住宅建筑户门通行净宽不应小于0.90m，既有住宅建筑改造户门通行净宽不应小于0.80m。卧室门的通行净宽不应小于0.80m，厨房门和卫生间门的通行净宽不应小于0.70m，并应预留无障碍改造的条件。",
+  "rule_ids": ["RES-DOOR-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 300 DPI render of PDF p.13 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb55038_residential_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": []
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55019-2021", "GB 55037-2022"]
+  }
+}

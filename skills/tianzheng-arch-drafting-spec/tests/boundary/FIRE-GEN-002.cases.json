@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-GEN-002",
+  "canonical_clause_id": "GB 55037-2022@2022#7.1.8",
+  "description": "GB 55037-2022 现行防火通规疏散楼梯间、前室、地上地下无开口分隔与避难层测试集",
+  "cases": [
+    {
+      "case_id": "FIRE-GEN-002-B01",
+      "category": "boundary",
+      "name": "3 层地下室（埋深 9.6m）采用防烟楼梯间，且直通室外层与地上楼梯间采用 2.00h 无开口防火隔墙分隔（边界通过）",
+      "input": {
+        "check_mode": "underground_stair_separation",
+        "is_in_unit_stair": false,
+        "underground_floors": 3,
+        "underground_depth_m": 9.6,
+        "stairwell_type": "smokeproof",
+        "separation_wall_fire_rating_h": 2.0,
+        "separation_wall_opening_count": 0
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "UNDERGROUND_STAIR_SEPARATION_COMPLIANT",
+      "rationale": "满足 §7.1.10(2)(3)：>=3 层采用防烟楼梯间且地上地下隔墙 >=2.00h 无开口，PASS。"
+    },
+    {
+      "case_id": "FIRE-GEN-002-B02",
+      "category": "boundary",
+      "name": "120m 超高层办公楼首避难层高 50.0m，设备管井经防火隔间甲级门连通、设可开启外窗且一边投影在登高场地内（边界通过）",
+      "input": {
+        "check_mode": "refuge_floor_gt_100m",
+        "building_height_m": 120.0,
+        "has_refuge_floor": true,
+        "first_refuge_height_m": 50.0,
+        "equipment_separated_via_fire_vestibule_class_a": true,
+        "has_operable_windows_and_extinguishers_and_lit_signs": true,
+        "has_one_side_aligned_with_ladder_pad": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "REFUGE_FLOOR_COMPLIANT",
+      "rationale": "完整满足 §7.1.14 与 §7.1.15(1)-(6) 现行强制要求，PASS。"
+    },
+    {
+      "case_id": "FIRE-GEN-002-N01",
+      "category": "negative",
+      "name": "地上与地下疏散楼梯间在首层 2.00h 隔墙上开设 1 樘乙级防火门连通（沿用旧规错误，违反 §7.1.10(3)）",
+      "input": {
+        "check_mode": "underground_stair_separation",
+        "is_in_unit_stair": false,
+        "underground_floors": 2,
+        "underground_depth_m": 8.0,
+        "stairwell_type": "enclosed",
+        "separation_wall_fire_rating_h": 2.0,
+        "separation_wall_opening_count": 1
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "UNDERGROUND_STAIR_WALL_MUST_HAVE_ZERO_OPENINGS",
+      "rationale": "GB 55037-2022 §7.1.10(3) 废止旧规开乙级防火门例外，强制无开口 2.00h 防火隔墙，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-GEN-002-N02",
+      "category": "negative",
+      "name": "住宅防烟楼梯间合用前室 6.2m² 内布置 1 台普通客梯且防火性能低于消防电梯（违反 §7.1.13）",
+      "input": {
+        "check_mode": "stairwell_and_anteroom",
+        "building_category": "residential",
+        "anteroom_type": "shared_with_fire_elev",
+        "anteroom_usable_area_m2": 6.2,
+        "uses_fire_shutter": false,
+        "has_non_fire_elevator_in_anteroom": true,
+        "non_fire_elev_matches_fire_elev_perf": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "ANTEROOM_NON_FIRE_ELEVATOR_PERF_INSUFFICIENT",
+      "rationale": "§7.1.13 强制前室内非消防电梯防火性能不应低于消防电梯，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-GEN-002-N03",
+      "category": "negative",
+      "name": "115m 高层避难层设备间直接开甲级防火门通向避难区（未设防火隔间，违反 §7.1.15(2)）",
+      "input": {
+        "check_mode": "refuge_floor_gt_100m",
+        "building_height_m": 115.0,
+        "has_refuge_floor": true,
+        "first_refuge_height_m": 46.0,
+        "equipment_separated_via_fire_vestibule_class_a": false,
+        "has_operable_windows_and_extinguishers_and_lit_signs": true,
+        "has_one_side_aligned_with_ladder_pad": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "REFUGE_EQUIPMENT_MISSING_FIRE_VESTIBULE",
+      "rationale": "§7.1.15(2) 强制设备间/管道井与避难区连通须设防火隔间+甲级防火门，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-GEN-002-E01",
+      "category": "out_of_scope",
+      "name": "联排别墅住宅套内直通地下室的自用楼梯（§7.1.10 明确豁免）",
+      "input": {
+        "check_mode": "underground_stair_separation",
+        "is_in_unit_stair": true,
+        "underground_floors": 1,
+        "underground_depth_m": 3.6
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "EXEMPT_RESIDENTIAL_IN_UNIT_STAIR",
+      "rationale": "§7.1.10 首句明确“除住宅建筑套内的自用楼梯外”，判 N/A。"
+    },
+    {
+      "case_id": "FIRE-GEN-002-R01",
+      "category": "missing_evidence",
+      "name": "108m 高层避难层未提供避难区水平投影是否位于同侧消防车登高操作场地范围内的总图核验（缺证）",
+      "input": {
+        "check_mode": "refuge_floor_gt_100m",
+        "building_height_m": 108.0,
+        "has_refuge_floor": true,
+        "first_refuge_height_m": 48.0,
+        "equipment_separated_via_fire_vestibule_class_a": true,
+        "has_operable_windows_and_extinguishers_and_lit_signs": true,
+        "has_one_side_aligned_with_ladder_pad": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_REFUGE_PAD_ALIGNMENT_EVIDENCE",
+      "rationale": "缺少 §7.1.15(6) 避难区一边与登高操作场地投影对齐证据，返回 REVIEW。"
+    }
+  ]
+}

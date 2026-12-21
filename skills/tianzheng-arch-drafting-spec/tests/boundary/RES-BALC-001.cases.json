@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-BALC-001",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.15(3)",
+  "description": "住宅阳台排水防水、花盆防坠、毗连分户隔板、封闭高差及未规定子项诚实 REVIEW 测试集",
+  "cases": [
+    {
+      "case_id": "RES-BALC-001-P01",
+      "category": "positive",
+      "name": "开敞式且放洗衣机的毗连住宅阳台，设有组织排水、地面防水层与分户隔板（通过）",
+      "input": {
+        "building_category": "residential",
+        "balcony_present": true,
+        "check_mode": "balcony_general",
+        "balcony_type": "open",
+        "has_washing_machine": true,
+        "has_organized_drainage": true,
+        "has_waterproofing": true,
+        "has_floor_waterproof_layer": true,
+        "is_adjacent_to_other_unit_balcony": true,
+        "has_inter_unit_partition": true,
+        "has_planter_or_shelf": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RES_BALCONY_COMPLIANT",
+      "rationale": "满足 §4.1.15(3)-(5) 全部要求，PASS。"
+    },
+    {
+      "case_id": "RES-BALC-001-B01",
+      "category": "boundary",
+      "name": "不放洗衣机的封闭阳台与客厅地面高差恰好 15mm 且设斜坡过渡（边界通过）",
+      "input": {
+        "building_category": "residential",
+        "balcony_present": true,
+        "check_mode": "balcony_general",
+        "balcony_type": "enclosed",
+        "has_washing_machine": false,
+        "enclosed_floor_diff_mm": 15,
+        "has_slope_transition": true,
+        "is_adjacent_to_other_unit_balcony": false,
+        "has_planter_or_shelf": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "ENCLOSED_BALCONY_STEP_OK",
+      "rationale": "满足 §4.1.12 封闭阳台与相邻空间高差 <=15mm 且斜坡过渡，PASS。"
+    },
+    {
+      "case_id": "RES-BALC-001-N01",
+      "category": "negative",
+      "name": "开敞式阳台采用无组织自由落水且未做防水措施（不通过）",
+      "input": {
+        "building_category": "residential",
+        "balcony_present": true,
+        "check_mode": "balcony_general",
+        "balcony_type": "open",
+        "has_washing_machine": false,
+        "has_organized_drainage": false,
+        "has_waterproofing": false,
+        "is_adjacent_to_other_unit_balcony": false,
+        "has_planter_or_shelf": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "OPEN_BALCONY_DRAINAGE_OR_WATERPROOF_MISSING",
+      "rationale": "违反 §4.1.15(3) 开敞式阳台须有组织排水并采取防水措施，判 FAIL。"
+    },
+    {
+      "case_id": "RES-BALC-001-N02",
+      "category": "negative",
+      "name": "相邻两户毗连阳台未设分户隔板且封闭阳台高差达 20mm（不通过）",
+      "input": {
+        "building_category": "residential",
+        "balcony_present": true,
+        "check_mode": "balcony_general",
+        "balcony_type": "enclosed",
+        "has_washing_machine": false,
+        "enclosed_floor_diff_mm": 20,
+        "has_slope_transition": false,
+        "is_adjacent_to_other_unit_balcony": true,
+        "has_inter_unit_partition": false,
+        "has_planter_or_shelf": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "BALCONY_PARTITION_OR_STEP_FAIL",
+      "rationale": "违反 §4.1.15(5) 毗连分户隔板及 §4.1.12 高差 <=15mm，判 FAIL。"
+    },
+    {
+      "case_id": "RES-BALC-001-E01",
+      "category": "out_of_scope",
+      "name": "无阳台住宅套型（不适用）",
+      "input": {
+        "building_category": "residential",
+        "balcony_present": false,
+        "check_mode": "balcony_general"
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "NO_BALCONY_PRESENT",
+      "rationale": "§4.1.15 仅适用于设有阳台的住宅，判 N/A。"
+    },
+    {
+      "case_id": "RES-BALC-001-R01",
+      "category": "missing_evidence",
+      "name": "核查阳台反坎高度数值（GB 55038 原文未设阳台反坎量化高度，待补防水通规）",
+      "input": {
+        "building_category": "residential",
+        "balcony_present": true,
+        "check_mode": "balcony_waterstop_curb_height",
+        "curb_height_mm": 120
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "PENDING_SOURCE_VERIFICATION_BALCONY_CURB",
+      "rationale": "GB 55038-2025 原文无阳台反坎量化条文，严禁借用卫生间 250mm 编造，返回 REVIEW。"
+    },
+    {
+      "case_id": "RES-BALC-001-R02",
+      "category": "missing_evidence",
+      "name": "放洗衣机阳台未提供地面防水层构造说明（缺证）",
+      "input": {
+        "building_category": "residential",
+        "balcony_present": true,
+        "check_mode": "balcony_general",
+        "balcony_type": "enclosed",
+        "has_washing_machine": true,
+        "has_organized_drainage": true,
+        "has_floor_waterproof_layer": null,
+        "enclosed_floor_diff_mm": 10,
+        "has_slope_transition": true,
+        "is_adjacent_to_other_unit_balcony": false,
+        "has_planter_or_shelf": false
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_WASHER_BALCONY_WATERPROOF_EVIDENCE",
+      "rationale": "缺少洗衣机阳台地面防水层构造证据，返回 REVIEW。"
+    }
+  ]
+}

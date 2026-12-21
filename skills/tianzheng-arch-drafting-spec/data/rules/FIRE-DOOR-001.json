@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "FIRE-DOOR-001",
+  "title": "民用建筑疏散门开启方向、禁选门型及开向楼梯间不减平台有效宽",
+  "status": "approved",
+  "canonical_clause_id": "18J811-1@2018#6.4.11(1)",
+  "canonical_clause_ids": [
+    "18J811-1@2018#6.4.11(1)",
+    "18J811-1@2018#6.4.11(3)",
+    "GB 50352-2019@2019#6.11.9(4)",
+    "GB 50352-2019@2019#6.11.9(5)"
+  ],
+  "clause_card_refs": [
+    "data/clauses/atlas_18j811_1_2018_6_4_11.json",
+    "data/clauses/gb50352_2019_6_11_9.json"
+  ],
+  "sources": [
+    {
+      "source_id": "atlas_18j811_1",
+      "doc_code": "18J811-1",
+      "version": "2018",
+      "clause": "§6.4.11 第1款、第3款（含图示1/2/3/6）",
+      "pdf_pages": [
+        184,
+        185
+      ],
+      "printed_pages": [
+        "6-23",
+        "6-24"
+      ],
+      "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+      "verified": true
+    },
+    {
+      "source_id": "gb50352_2019",
+      "doc_code": "GB 50352-2019",
+      "version": "2019",
+      "clause": "§6.11.9 第4款、第5款",
+      "pdf_pages": [
+        43
+      ],
+      "printed_pages": [
+        36
+      ],
+      "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+      "verified": true
+    }
+  ],
+  "level": "MUST",
+  "mandatory_note": "18J811-1（GB 50016-2014 2018年版）§6.4.11 全条为黑体原强条，GB 50352-2019 §6.11.9 为常规非黑体条文；因本地缺失 GB 55037-2022 与 GB 55031-2022 官方原件，现行通规替代核销标 pending_source_verification。",
+  "category": "建筑防火与民建通则 / 疏散门开启、门型与平台净宽",
+  "scope": {
+    "building_category": "civil",
+    "is_evacuation_door": true
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑疏散门（门型禁止项、开启方向及开向疏散走道/疏散楼梯/疏散楼梯间门完全开启后不减少有效疏散宽度）",
+    "out_of_scope": [
+      "non_evacuation_door（非疏散门，不适用本条疏散门规则，判 N/A）",
+      "warehouse_or_class_ab_workshop（仓库及甲乙类生产车间另按 18J811-1 §6.4.11(1)-(2) 工业规则单独核验，不在本民建试点规则范围内，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "small_civil_room_swing_direction_unrestricted（民用建筑房间人数 <= 60 人且每樘门平均疏散人数 <= 30 人时，仅豁免“向疏散方向开启”的方向要求，但不豁免禁选门型与不减走道/楼梯平台有效宽度要求）"
+  ],
+  "measurement": {
+    "prohibited_door_types": [
+      "sliding_door",
+      "rolling_shutter_door",
+      "hanging_door",
+      "revolving_door",
+      "folding_door",
+      "electric_door"
+    ],
+    "allowed_door_type": "side_hinged_swing_door",
+    "stair_landing_or_corridor_clearance": {
+      "metric": "remaining_effective_width_mm_when_fully_open >= required_effective_width_mm",
+      "atlas_diagram_ref": "18J811-1 图示6 (a >= b，a 为门扇完全开启后剩余有效净宽，b 为楼梯/走道有效疏散宽度)",
+      "unit": "mm"
+    },
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量。"
+  },
+  "evidence_required": [
+    "door_type",
+    "swing_direction_matches_evacuation",
+    "room_occupant_count_if_inward_swing",
+    "avg_occupants_per_door_if_inward_swing",
+    "opens_into_stair_or_evac_corridor",
+    "remaining_effective_width_mm_when_fully_open_if_opens_into_stair_or_corridor",
+    "required_effective_width_mm_if_opens_into_stair_or_corridor"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' 或 is_evacuation_door != true -> N/A",
+    "step_2_door_type": "若 door_type 缺失 -> REVIEW；若 door_type 在 prohibited_door_types 中或 != 'side_hinged_swing_door' -> FAIL",
+    "step_3_swing_direction": "若 swing_direction_matches_evacuation 缺失 -> REVIEW；若 swing_direction_matches_evacuation == false：须查豁免条件（room_occupant_count <= 60 且 avg_occupants_per_door <= 30），若豁免字段缺失 -> REVIEW，若不满足豁免 -> FAIL",
+    "step_4_clearance": "若 opens_into_stair_or_evac_corridor 缺失 -> REVIEW；若 opens_into_stair_or_evac_corridor == true：若 remaining_effective_width_mm_when_fully_open 或 required_effective_width_mm 缺失 -> REVIEW，若 remaining < required -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS（并附注 cross_standard_verification=pending_source_verification）"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁使用旧索引 gb50016_18j811_index.json 删减版替代原图条文（旧索引遗漏了甲乙类生产车间排除、住宅门禁外门紧急无工具开启及显著提示标识等关键要求）",
+      "严禁将小房间开启方向豁免（<=60人且每门<=30人）错误扩大为允许采用推拉门/折叠门/电动门或允许侵占楼梯平台有效宽度",
+      "严禁在缺失 GB 55037-2022 / GB 55031-2022 官方原件的情况下宣称已完成现行防火与民建通规终审"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022 已对照原图（p.30-31, 38）核销并登记重大覆写差异；仍缺本地原件 GB 55031-2022，收敛为仅待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§6.4.1-6.4.4",
+          "§7.1.6",
+          "§7.1.7"
+        ],
+        "pdf_pages": [
+          30,
+          31,
+          38
+        ],
+        "printed_pages": [
+          26,
+          27,
+          34
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §7.1.6 允许“火灾时具有平开功能的门”并列举 6 类须向疏散方向开启场所；§7.1.7 扩展至开向疏散走道门亦不得减少有效净宽、关闭后任何一侧手动开启、闸口/门禁须火灾自动释放；§6.4.1 新增全防火门窗烟密闭及宿舍/旅馆/老照客房门烟密闭自闭；§6.4.3 >100m 建筑 8 类乙级防火门升格甲级"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "opening.create",
+      "opening.mirror",
+      "stair.rect_create",
+      "document.readback"
+    ],
+    "gap_note": "COM/DXF 回读可获取平开门开启方向（DXF 70/11）与扫掠几何，但门型语义（如电动门/折叠门/安全出口标识）、房间疏散人数及楼梯平台有效疏散宽度基准 b 须由上游建筑语义层提供。"
+  },
+  "tests_ref": "tests/boundary/FIRE-DOOR-001.cases.json"
+}

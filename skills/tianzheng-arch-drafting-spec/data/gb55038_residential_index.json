@@ -1,0 +1,2671 @@
+{
+  "source": {
+    "standard_id": "gb55038",
+    "standard_code": "GB 55038-2025",
+    "standard_title": "《住宅项目规范》（全文强制性国家标准，2025年5月1日实施）",
+    "table_dir": "references/residential/tables",
+    "pdf_total_pages": 26,
+    "normative_content_pages": "4-26（第1~7章正文，对应印刷页 1-23；PDF p.1-3 为住建部信息公开版前言与目次，印刷页 4-6；原 PDF 缺失封面与发布公告页）",
+    "page_offset_rule": "正文 std_page = pdf_page - 3（p.4 = 印刷第1页，p.26 = 印刷第23页）",
+    "superseding_notice": "GB 55038-2025 为现行全文强制性工程建设国家标准（2025年5月1日起实施）。现行相关标准（含 GB 50352-2019 等）中有关住宅规定与本规范不一致的，一律以本规范为准。"
+  },
+  "stats": {
+    "total_clauses": 122,
+    "total_tables": 10,
+    "override_gb50352_clauses": 29,
+    "indexed_clause_chars": 9014
+  },
+  "chapter_page_map": {
+    "1": {
+      "title": "总则",
+      "pdf_start": 4,
+      "pdf_end": 4,
+      "std_range": "1..1"
+    },
+    "2": {
+      "title": "基本规定",
+      "pdf_start": 5,
+      "pdf_end": 7,
+      "std_range": "2..4"
+    },
+    "3": {
+      "title": "居住环境",
+      "pdf_start": 8,
+      "pdf_end": 11,
+      "std_range": "5..8"
+    },
+    "4": {
+      "title": "建筑空间",
+      "pdf_start": 12,
+      "pdf_end": 17,
+      "std_range": "9..14"
+    },
+    "5": {
+      "title": "结构",
+      "pdf_start": 18,
+      "pdf_end": 18,
+      "std_range": "15..15"
+    },
+    "6": {
+      "title": "室内环境",
+      "pdf_start": 19,
+      "pdf_end": 21,
+      "std_range": "16..18"
+    },
+    "7": {
+      "title": "建筑设备",
+      "pdf_start": 22,
+      "pdf_end": 26,
+      "std_range": "19..23"
+    }
+  },
+  "tables": [
+    {
+      "filename": "table_2_2_6.md",
+      "table_path": "references/residential/tables/table_2_2_6.md",
+      "table_id": "2.2.6",
+      "clause": "2.2.6",
+      "title": "表 2.2.6 住宅建筑的设计工作年限",
+      "pdf_pages": [
+        6
+      ],
+      "std_pages": [
+        "3"
+      ]
+    },
+    {
+      "filename": "table_3_1_1_1.md",
+      "table_path": "references/residential/tables/table_3_1_1_1.md",
+      "table_id": "3.1.1-1",
+      "clause": "3.1.1",
+      "title": "表 3.1.1-1 居住街坊的空间环境控制指标",
+      "pdf_pages": [
+        8
+      ],
+      "std_pages": [
+        "5"
+      ]
+    },
+    {
+      "filename": "table_3_1_1_2.md",
+      "table_path": "references/residential/tables/table_3_1_1_2.md",
+      "table_id": "3.1.1-2",
+      "clause": "3.1.1",
+      "title": "表 3.1.1-2 低层或多层高密度居住街坊的空间环境控制指标",
+      "pdf_pages": [
+        9
+      ],
+      "std_pages": [
+        "6"
+      ]
+    },
+    {
+      "filename": "table_3_1_2.md",
+      "table_path": "references/residential/tables/table_3_1_2.md",
+      "table_id": "3.1.2",
+      "clause": "3.1.2",
+      "title": "表 3.1.2 住宅建筑日照标准",
+      "pdf_pages": [
+        9
+      ],
+      "std_pages": [
+        "6"
+      ]
+    },
+    {
+      "filename": "table_3_2_6.md",
+      "table_path": "references/residential/tables/table_3_2_6.md",
+      "table_id": "3.2.6",
+      "clause": "3.2.6",
+      "title": "表 3.2.6 住宅建筑外墙面至道路边缘的最小距离",
+      "pdf_pages": [
+        11
+      ],
+      "std_pages": [
+        "8"
+      ]
+    },
+    {
+      "filename": "table_3_2_7.md",
+      "table_path": "references/residential/tables/table_3_2_7.md",
+      "table_id": "3.2.7",
+      "clause": "3.2.7",
+      "title": "表 3.2.7 住宅项目室外公共区域夜间照明照度值和一般显色指数限值",
+      "pdf_pages": [
+        11
+      ],
+      "std_pages": [
+        "8"
+      ]
+    },
+    {
+      "filename": "table_6_1_1.md",
+      "table_path": "references/residential/tables/table_6_1_1.md",
+      "table_id": "6.1.1",
+      "clause": "6.1.1",
+      "title": "表 6.1.1 卧室、起居室内的建筑设备结构噪声限值",
+      "pdf_pages": [
+        19
+      ],
+      "std_pages": [
+        "16"
+      ]
+    },
+    {
+      "filename": "table_6_2_3.md",
+      "table_path": "references/residential/tables/table_6_2_3.md",
+      "table_id": "6.2.3",
+      "clause": "6.2.3",
+      "title": "表 6.2.3 住宅建筑公共区域照度和一般显色指数标准值",
+      "pdf_pages": [
+        20
+      ],
+      "std_pages": [
+        "17"
+      ]
+    },
+    {
+      "filename": "table_7_4_1.md",
+      "table_path": "references/residential/tables/table_7_4_1.md",
+      "table_id": "7.4.1",
+      "clause": "7.4.1",
+      "title": "表 7.4.1 住宅建筑主要用电负荷等级",
+      "pdf_pages": [
+        24
+      ],
+      "std_pages": [
+        "21"
+      ]
+    },
+    {
+      "filename": "table_7_4_5.md",
+      "table_path": "references/residential/tables/table_7_4_5.md",
+      "table_id": "7.4.5",
+      "clause": "7.4.5",
+      "title": "表 7.4.5 每套住宅电源插座的设置要求及数量",
+      "pdf_pages": [
+        25
+      ],
+      "std_pages": [
+        "22"
+      ]
+    }
+  ],
+  "clauses": [
+    {
+      "clause": "1.0.1",
+      "chapter": "1",
+      "chapter_title": "总则",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        4
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "为促进住宅建设高质量发展，保障居民的基本住房条件和居住环境，制定本规范。",
+      "std_pages": [
+        "1"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "1.0.2",
+      "chapter": "1",
+      "chapter_title": "总则",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        4
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "城镇住宅项目建设、使用和维护必须执行本规范。",
+      "std_pages": [
+        "1"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "1.0.3",
+      "chapter": "1",
+      "chapter_title": "总则",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        4
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目建设应以安全、舒适、绿色、智慧为目标，并应遵循下列原则：\n1 经济合理，安全耐久；\n2 以人为本，健康舒适；\n3 因地制宜，绿色低碳；\n4 科技赋能，智慧便利。",
+      "std_pages": [
+        "1"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "1.0.4",
+      "chapter": "1",
+      "chapter_title": "总则",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        4
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "工程建设所采用的技术方法和措施是否符合本规范要求，由相关责任主体判定。其中，创新性的技术方法和措施，应进行论证并符合本规范中有关性能的要求。",
+      "std_pages": [
+        "1"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "1.0.5",
+      "chapter": "1",
+      "chapter_title": "总则",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        4
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "违反本规范规定，依照有关法律法规的规定予以处罚。",
+      "std_pages": [
+        "1"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.1.1",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.1",
+      "section_title": "规模与布局",
+      "pdf_pages": [
+        5
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目建设规模应根据所在地经济社会发展水平、市场需求和配套条件等，经调查研究、科学预测后合理确定。",
+      "std_pages": [
+        "2"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.1.2",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.1",
+      "section_title": "规模与布局",
+      "pdf_pages": [
+        5
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目应包括一栋或多栋住宅建筑。住宅项目较大时，应以城镇道路划分形成若干居住街坊。",
+      "std_pages": [
+        "2"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.1.3",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.1",
+      "section_title": "规模与布局",
+      "pdf_pages": [
+        5
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目应以满足居住需求为目的，合理布局住宅建筑、工程设施及管线、场地和配套设施，并应符合下列规定：\n1 住宅建筑应由一个或多个供家庭居住使用的独立空间组成。\n2 工程设施及管线应包括给水排水系统及设备、供电系统及设备、通信和有线广播电视等智能化系统及设备、消防设施设备等；采暖地区尚应有供暖系统及设备；有燃气供应的地区尚应有燃气系统及设备。\n3 场地应包括道路、绿地、非机动车停车场所等。\n4 配套设施应包括公共管理与公共服务设施、商业服务设施、市政公用设施、交通场站设施及社区服务设施、便民服务设施等。",
+      "std_pages": [
+        "2"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.1.4",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.1",
+      "section_title": "规模与布局",
+      "pdf_pages": [
+        5
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑应根据所在地区气候、地质及地形地貌等自然条件，因地制宜、合理布局。",
+      "std_pages": [
+        "2"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.1",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        5
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目不应在有滑坡、泥石流、山洪、地震断裂带等自然灾害威胁的地段选址建设，且与危险化学品、易燃易爆品等危险源的距离应符合有关安全规定。",
+      "std_pages": [
+        "2"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.2",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        5
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目建设应合理、有效利用土地和空间。",
+      "std_pages": [
+        "2"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.3",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目应满足无障碍设计原则。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.4",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目中的园林小品、围墙等附属设施应采取防坍塌、防坠落、防风揭等安全措施。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.5",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑应按套型设计，每套住宅应有卧室、起居室、厨房和卫生间等基本功能空间。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.6",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑的设计工作年限应符合表 2.2.6 的规定，在规定设计工作年限内应满足安全性、适用性和耐久性要求。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [
+        "table_2_2_6.md"
+      ],
+      "overrides_gb50352": true,
+      "override_note": "升级 GB 50352 §3.2.1：首次全文强制规定住宅防水（屋面≥20年、室内≥25年、地下≥结构年限）、外窗≥25年、外墙外保温≥25年。"
+    },
+    {
+      "clause": "2.2.7",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑应满足居住所需的通风、日照、采光、隔声、防水、防潮、保温、隔热等性能要求。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.8",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑及其设备应能有效利用能源和水资源。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.9",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑外窗、外墙装饰、外墙外保温系统及其他附属设施等应安装牢固，不应脱落、坠落。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.10",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑应提供保证人员安全疏散的设施与条件。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.11",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑应具有防止火灾蔓延的措施，并应在火灾时维持结构的稳定性。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.12",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑应具备与建筑高度相适应的灭火救援条件。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.2.13",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.2",
+      "section_title": "建设要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "装配式住宅建筑的结构构件和部件部品应符合通用性要求。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.3.1",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.3",
+      "section_title": "使用要求",
+      "pdf_pages": [
+        6
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目配套建设的公共设施的使用功能不应擅自改变。",
+      "std_pages": [
+        "3"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.3.2",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.3",
+      "section_title": "使用要求",
+      "pdf_pages": [
+        7
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑的公共门厅、公共走廊、公共楼梯间、屋面等公共部位不应擅自拆改或占用。",
+      "std_pages": [
+        "4"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.3.3",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.3",
+      "section_title": "使用要求",
+      "pdf_pages": [
+        7
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑承重结构、主要使用功能和建筑外观不应擅自改动。",
+      "std_pages": [
+        "4"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.3.4",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.3",
+      "section_title": "使用要求",
+      "pdf_pages": [
+        7
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑抗震构件、隔震沟、隔震缝、隔震减震装置及标识不应擅自变动、损坏或者拆除。",
+      "std_pages": [
+        "4"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.3.5",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.3",
+      "section_title": "使用要求",
+      "pdf_pages": [
+        7
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目公共用途的给水排水、供暖、燃气、供电、通信等设施不应擅自拆改。",
+      "std_pages": [
+        "4"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.3.6",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.3",
+      "section_title": "使用要求",
+      "pdf_pages": [
+        7
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目的公共空间和场地、公共设备和设施应定期进行维护、检修和管理，并应保证公共设备和设施正常运行。",
+      "std_pages": [
+        "4"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.3.7",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.3",
+      "section_title": "使用要求",
+      "pdf_pages": [
+        7
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目消防设施应保持完好有效，疏散通道、消防车通道应保持畅通。",
+      "std_pages": [
+        "4"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "2.3.8",
+      "chapter": "2",
+      "chapter_title": "基本规定",
+      "section": "2.3",
+      "section_title": "使用要求",
+      "pdf_pages": [
+        7
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑楼面或屋面上不应堆放影响结构安全的重物。",
+      "std_pages": [
+        "4"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "3.1.1",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.1",
+      "section_title": "空间环境",
+      "pdf_pages": [
+        8
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目应为居民提供宜居的居住生活环境，其居住街坊的空间环境控制指标应符合表 3.1.1-1 的规定。当住宅建筑采用低层或多层高密度布局方式时，其居住街坊的空间环境控制指标应符合表 3.1.1-2 的规定。",
+      "std_pages": [
+        "5"
+      ],
+      "tables": [
+        "table_3_1_1_1.md",
+        "table_3_1_1_2.md"
+      ],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "3.1.2",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.1",
+      "section_title": "空间环境",
+      "pdf_pages": [
+        9
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑间距应按表 3.1.2 规定的日照标准进行控制。旧区改建项目内新建住宅建筑日照标准不应低于大寒日日照时数 1h。",
+      "std_pages": [
+        "6"
+      ],
+      "tables": [
+        "table_3_1_2.md"
+      ],
+      "overrides_gb50352": true,
+      "override_note": "明确住宅建筑日照控制标准表（表 3.1.2）及旧区改建大寒日≥1h，底层窗台面距室内地坪 0.9m。"
+    },
+    {
+      "clause": "3.2.1",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.2",
+      "section_title": "场地",
+      "pdf_pages": [
+        10
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目的场地应保障安全，并应符合下列规定：\n1 存在噪声污染、光污染的地段，应采取相应防护措施，并应达到居住用地声环境和光环境质量要求；\n2 存在土壤污染的地段，应采取有效措施进行无害化处理，并应达到居住用地土壤环境质量要求；\n3 场地设计应满足应急疏散要求。",
+      "std_pages": [
+        "7"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "3.2.2",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.2",
+      "section_title": "场地",
+      "pdf_pages": [
+        10
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "居住街坊内应设集中绿地，并应符合下列规定：\n1 新区建设项目人均集中绿地面积不应小于 0.50 m² ，旧区改建项目人均集中绿地面积不应小于 0.35 m² ;\n2 集中绿地宽度不应小于 8m;\n3 集中绿地中，在标准的建筑日照阴影线范围之外的绿地面积占比不应小于 1/3，并应设老年人和儿童活动场地。",
+      "std_pages": [
+        "7"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "3.2.3",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.2",
+      "section_title": "场地",
+      "pdf_pages": [
+        10
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目应配建附属道路，并应符合下列规定：\n1 应与城镇道路系统联通，并应满足急救、消防及运输车辆的通行要求；\n2 应与住宅项目场地步行出入口、住宅单元出入口、老年人和儿童活动场地无障碍联通，并应与城镇道路的人行道联通形成无障碍步行系统；\n3 步行路面应符合防滑要求。",
+      "std_pages": [
+        "7"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "3.2.4",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.2",
+      "section_title": "场地",
+      "pdf_pages": [
+        10
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目场地的自然坡度大于8.0%时，应采用台地式布局方式，并应符合下列规定：\n1 台地之间应设护坡或挡土墙等支挡结构；\n2 高度大于 2.0m 的护坡或挡土墙的上缘与高台地上建筑物的水平净距不应小于 3.0m，其下缘与低台地上建筑物的水平净距不应小于 2.0m。",
+      "std_pages": [
+        "7"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "细化住宅场地台地护坡与挡土墙净距（自然坡度>8.0%台地式布局；高>2.0m 护坡上缘距高台地建筑≥3.0m、下缘距低台地建筑≥2.0m）。"
+    },
+    {
+      "clause": "3.2.5",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.2",
+      "section_title": "场地",
+      "pdf_pages": [
+        10
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目场地竖向设计应有利于雨水径流的控制和雨水的资源化利用，并应满足防洪排涝的要求。场地地面排水设计坡度不应小于0.2%。",
+      "std_pages": [
+        "7"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "强制住宅场地地面排水坡度≥0.2%（对比 GB 50352 §5.3.2 常规 0.3%~8% 基地排水条款）。"
+    },
+    {
+      "clause": "3.2.6",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.2",
+      "section_title": "场地",
+      "pdf_pages": [
+        11
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑高度大于 10m 时，外墙面至道路边缘的最小距离，应符合表 3.2.6 的规定。",
+      "std_pages": [
+        "8"
+      ],
+      "tables": [
+        "table_3_2_6.md"
+      ],
+      "overrides_gb50352": true,
+      "override_note": "新增表 3.2.6：高度>10m 住宅外墙至城镇道路红线（无出入口3.0m/有出入口5.0m/山墙2.0m）与附属道路边线（2.0/2.5/1.5m）最小距离。"
+    },
+    {
+      "clause": "3.2.7",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.2",
+      "section_title": "场地",
+      "pdf_pages": [
+        11
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目室外公共区域夜间照明照度值和一般显色指数不应低于表 3.2.7 规定的限值。",
+      "std_pages": [
+        "8"
+      ],
+      "tables": [
+        "table_3_2_7.md"
+      ],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "3.3.1",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.3",
+      "section_title": "配套设施",
+      "pdf_pages": [
+        11
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目的配套设施应根据居住人口规模和设施服务半径综合确定，并应按所在居住区分级配置标准统筹配套、同步建设。",
+      "std_pages": [
+        "8"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "3.3.2",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.3",
+      "section_title": "配套设施",
+      "pdf_pages": [
+        11
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目应设生活垃圾收集点，并应符合下列规定：\n1 应满足垃圾分类收集需求；\n2 应设置便于识别的标志；\n3 厨余垃圾收集容器应具备封闭功能。",
+      "std_pages": [
+        "8"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "3.3.3",
+      "chapter": "3",
+      "chapter_title": "居住环境",
+      "section": "3.3",
+      "section_title": "配套设施",
+      "pdf_pages": [
+        11
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅项目应设快递箱（柜）或预留安装条件。",
+      "std_pages": [
+        "8"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.1.1",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        12
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "卧室的使用面积应符合下列规定：\n1 卧室使用面积不应小于 5 m² ;\n2 兼起居室的卧室使用面积不应小于 9 m² ;\n3 卧室短边净宽不应小于 1.80m。",
+      "std_pages": [
+        "9"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.1.2",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        12
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "新建住宅建筑的层高和室内净高应符合下列规定：\n1 层高不应低于 3.00m;\n2 卧室、起居室的室内净高不应低于 2.60m，局部净高不应低于 2.20m，且局部净高低于 2.60m 的面积不应大于室内使用面积的 1/3；\n3 利用坡屋顶内空间作卧室、起居室时，室内净高不低于2.20m的使用面积不应小于室内使用面积的1/2；\n4 厨房、卫生间的室内净高不应低于2.20m。",
+      "std_pages": [
+        "9"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【重大升级】新建住宅层高≥3.00m，卧室/起居室净高≥2.60m（局部≥2.20m且≤1/3面积），厨卫净高≥2.20m（显著高于 GB 50352 §6.3.3 的 2.0m 最低净高底线）。"
+    },
+    {
+      "clause": "4.1.3",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        12
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "卧室、起居室和厨房不应布置在地下室。当布置在半地下室时，应合理布置，采取必要的通风、防潮、排水及安全防护等措施。",
+      "std_pages": [
+        "9"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "呼应并强化 GB 50352 §6.4.7：卧室、起居室和厨房均不应布置在地下室。"
+    },
+    {
+      "clause": "4.1.4",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        12
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "厨房的使用面积不应小于 3.5 m² 。",
+      "std_pages": [
+        "9"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.1.5",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        12
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "厨房应配置洗涤池、水龙头、案台、灶具、排油烟机等设施或预留安装位置。",
+      "std_pages": [
+        "9"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.1.6",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        12
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "每套住宅的卫生间应至少配置便器、洗浴器、洗面器三件卫生器具或预留安装位置及条件。布置便器的卫生间的门不应直接开在厨房内。便器、洗浴器和洗面器集中配置的卫生间的使用面积不应小于 2.5 m² 。",
+      "std_pages": [
+        "9"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.1.7",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        12
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "卫生间不应直接布置在其他住户的卧室、起居室、厨房或餐厅的上层。",
+      "std_pages": [
+        "9"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "呼应 GB 50352 §6.6.1：卫生间不应直接布置在其他住户卧室、起居室、厨房或餐厅上层。"
+    },
+    {
+      "clause": "4.1.8",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        13
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "卫生间的设置应符合下列规定：\n1 多层套型中，布置有起居室或卧室的楼层至少应设 1 间配有便器和洗面器或预留安装位置及条件的卫生间；\n2 卫生间便器和洗浴器旁应设扶手或预留安装条件；\n3 当卫生间门向内开启时，应预留向外开启或推拉开启的空间条件。",
+      "std_pages": [
+        "10"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "新增强制项：多层套型带卧室/起居室层至少设1卫；便器/洗浴器旁设扶手或预留条件；内开卫生间门须预留外开或推拉改造条件。"
+    },
+    {
+      "clause": "4.1.9",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        13
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "卫生间防水和防潮应符合下列规定：\n1 卫生间地面应设防水层和地漏，且应有坡向地漏的排水坡，排水坡度不应小于 1%;\n2 卫生间淋浴区墙面防水层高度不应小于 2.00m，且不低于淋浴喷淋口高度，剩余墙面和顶棚应做防潮层或采取防潮措施；\n3 洗面器处墙面防水层高度不应小于 1.20m;\n4 除本条第 2、3 款外的卫生间其他部位墙面，地面防水的泛水翻起高度不应小于 0.25m。",
+      "std_pages": [
+        "10"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "细化强制住宅卫生间防水：地漏排水坡≥1%、淋浴区墙面防水≥2.00m、洗面器处≥1.20m、其余墙面泛水≥0.25m。"
+    },
+    {
+      "clause": "4.1.10",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        13
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "卫生间地面应采用防滑铺装，地面静摩擦系数（COF）不应小于0.6。",
+      "std_pages": [
+        "10"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.1.11",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        13
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "每套住宅应设放置洗衣机的位置，并应配置洗衣机的给水排水设施及其他使用条件。",
+      "std_pages": [
+        "10"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.1.12",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        13
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "厨房、卫生间、封闭阳台与相邻空间地面的高差不应大于0.015m，并应以斜坡过渡；户门的门槛高度和户门内外高差均不应大于0.015m。",
+      "std_pages": [
+        "10"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【升级覆写 GB 50352 §6.13.3】厨卫、封闭阳台与相邻地面高差≤0.015m（15mm）并以斜坡过渡；户门门槛高度及内外高差均≤0.015m。"
+    },
+    {
+      "clause": "4.1.13",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        13
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "套内入口过道净宽不应小于 1.10m；通往卧室、起居室的过道净宽不应小于 1.00m；通往厨房、卫生间、贮藏室的过道净宽不应小于 0.90m。",
+      "std_pages": [
+        "10"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.1.14",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        13
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "新建住宅建筑户门通行净宽不应小于0.90m，既有住宅建筑改造户门通行净宽不应小于0.80m。卧室门的通行净宽不应小于0.80m，厨房门和卫生间门的通行净宽不应小于0.70m，并应预留无障碍改造的条件。",
+      "std_pages": [
+        "10"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【升级】明确住宅套内通行净宽红线：新建户门≥0.90m（既有改造≥0.80m）、卧室门≥0.80m、厨卫门≥0.70m 且预留无障碍改造条件。"
+    },
+    {
+      "clause": "4.1.15",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        13,
+        14
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "设有阳台时，应符合下列规定：\n1 阳台栏杆净高不应低于 1.20m，栏杆的竖向杆件间净距不应大于 0.11m，阳台栏杆应采取防止攀登的措施；\n2 阳台栏杆有放置物品或花盆的设施时，应采取防止物品或花盆坠落的措施；\n3 开敞式阳台应采取有组织排水并采取防水措施；\n4 放置洗衣机的阳台地面应采取有组织排水并设置防水层；\n5 各套住宅之间毗连的阳台应设分户隔板。",
+      "std_pages": [
+        "10",
+        "11"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【重大升级覆写 GB 50352 §6.7.3】住宅阳台栏杆净高一律≥1.20m（不再分<24m的1.05m与≥24m的1.10m）；竖杆净距≤0.11m，防攀登。"
+    },
+    {
+      "clause": "4.1.16",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        14
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "临空外窗的窗台距室内地面的净高小于0.90m时，应配置防护设施，防护设施的高度应由室内地面或可登踏面起算，且不应小于0.90m。当凸窗窗台高度小于或等于0.45m时，其防护设施高度应从窗台面起算，且不应小于0.90m；当凸窗窗台高度大于0.45m时，其防护设施高度应从窗台面起算，且不应小于0.60m；凸窗的防护设施应贴外窗设置。",
+      "std_pages": [
+        "11"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "呼应并细化 GB 50352 §6.11.6-4 & §6.11.7：临空外窗窗台<0.90m设≥0.90m防护（自地面或可登踏面起算）；凸窗台≤0.45m自窗台起≥0.90m、>0.45m起≥0.60m，且明确防护须贴外窗设置。"
+    },
+    {
+      "clause": "4.1.17",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.1",
+      "section_title": "套内空间",
+      "pdf_pages": [
+        14
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "当住宅建筑凹口的净宽与净深之比小于 1:3 且净宽小于 1.20m 时，卧室和起居室的外窗不应设置在凹口内。",
+      "std_pages": [
+        "11"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.2.1",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        14
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "设有公共走廊时，应符合下列规定：\n1 走廊净宽不应小于 1.20m，净高不应低于 2.20m；\n2 当设置封闭外廊时，应设可开启的窗扇。",
+      "std_pages": [
+        "11"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【升级 GB 50352 §6.3.3】住宅公共走廊净宽≥1.20m、净高≥2.20m（高于 GB 50352 最低 2.0m）。"
+    },
+    {
+      "clause": "4.2.2",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        14,
+        15
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "公共楼梯的设置应符合下列规定：\n1 当最高入户层楼面距室外设计地面的高度不超过 15m 时，公共楼梯一边设有栏杆的，其梯段净宽不应小于 1.00m；公共楼梯两侧均为墙体的，其梯段净宽不应小于 1.10m。当最高入户层楼面距室外设计地面的高度超过 15m 时，公共楼梯的梯段净宽不应小于 1.10m。\n2 公共楼梯踏步宽度不应小于 0.26m，踏步高度不应大于 0.175m，且同一个楼梯梯段踏步的宽度、高度均应一致；每个梯段的首步和末步踏步均应设明显标志。\n3 楼梯扶手高度不应小于 0.90m；当楼梯水平段栏杆长度大于 0.50m 时，其水平段扶手高度不应小于 1.20m；楼梯栏杆竖向杆件间净距不应大于 0.11m。\n4 楼梯井净宽大于 0.11m 时，必须采取防止人员坠落和儿童攀登的措施。",
+      "std_pages": [
+        "11",
+        "12"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【重大升级覆写 GB 50352 §6.8.8/6.8.9】住宅公共楼梯水平段栏杆>0.50m时高度由1.05m升至≥1.20m；楼梯井防坠落触发阈值由 >0.20m（仅儿童场所）收严至 >0.11m（所有住宅公共楼梯）；踏步宽≥0.26m/高≤0.175m且首末步须设明显标志。"
+    },
+    {
+      "clause": "4.2.3",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        15
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "电梯井道及电梯机房、水泵机房等产生噪声或振动的房间不应紧邻卧室布置。",
+      "std_pages": [
+        "12"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.2.4",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        15
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "新建住宅建筑电梯设置应符合下列规定：\n1 最高入户层为四层及四层以上，或最高入户层楼面距室外设计地面高度超过 9m 的住宅建筑，每个住宅单元应至少设置 1 台电梯。\n2 最高入户层为十二层及十二层以上，或最高入户层楼面距室外设计地面高度超过 33m 的住宅建筑，每个住宅单元应至少设置 2 台电梯。\n3 设有电梯的住宅单元，应至少有 1 台电梯满足下列尺寸要求：轿厢门净宽不应小于 0.90m；采用宽轿厢时，轿厢长边尺寸不应小于 1.60m，短边尺寸不应小于 1.50m，采用深轿厢时，轿厢宽度不应小于 1.10m，深度不应小于 2.10m。\n4 电梯紧急呼叫按钮的中心距地面高度应为 0.85m～1.10m。",
+      "std_pages": [
+        "12"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【重大升级覆写 GB 50352 §6.9.1】新建住宅电梯门槛大幅收严：4层及以上或入户层>9m 须设≥1台电梯；12层及以上或>33m 须设≥2台；且强制至少1台满足担架/无障碍兼容尺寸（门净宽≥0.90m；宽轿厢≥1.60×1.50m 或深轿厢≥1.10×2.10m）。"
+    },
+    {
+      "clause": "4.2.5",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        15
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "既有住宅建筑加装电梯，不应影响建筑结构安全性和正常使用功能。加装电梯的载重量不应小于 320kg，轿厢门净宽不应小于 0.80m。",
+      "std_pages": [
+        "12"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.2.6",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        15
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "电梯井应独立设置，且不应敷设与电梯无关的电缆、电线等。电梯井井壁上除开设电梯门洞、检修门洞和通气孔洞外，不应开设其他洞口。",
+      "std_pages": [
+        "12"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.2.7",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        15,
+        16
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "公共出入口设置应符合下列规定：\n1 每个住宅单元至少应有 1 个无障碍公共出入口。\n2 公共出入口的外门通行净宽不应小于 1.10m。当外门为双扇门时，至少应有 1 扇门的通行净宽不小于 0.80m。\n3 除平坡出入口外，公共出入口平台的净深度（从门扇开\n启时的最远点至平台边缘的距离）不应小于 1.50m。\n4 公共出入口位于阳台、外廊及开敞楼梯平台的下部时，应采取防止坠物伤害的安全措施。公共出入口上方应设雨篷，雨篷的宽度不应小于门洞的宽度，雨篷的挑出长度应超过门扇开启时的最远点，且不应小于1.00m。\n5 当公共出入口台阶总高度超过 0.70m 且侧面临空时，台阶和平台的临空侧面应设防护设施，且防护设施净高不应低于 1.20m。",
+      "std_pages": [
+        "12",
+        "13"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "升级公共出入口要求：每单元≥1个无障碍出入口；外门净宽≥1.10m（双扇至少1扇≥0.80m）；平台净深≥1.50m；雨篷挑出超过门扇最远点且≥1.00m；台阶高>0.70m临空防护净高≥1.20m。"
+    },
+    {
+      "clause": "4.2.8",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        16
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "外廊、室内回廊、内天井、室外楼梯及上人屋面等临空处应设防护栏杆，且应符合下列规定：\n1 栏杆净高不应低于 1.20m;\n2 栏杆应有防止攀登和物品坠落的措施，栏杆竖向杆件间的净距不应大于 0.11m。",
+      "std_pages": [
+        "13"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【重大升级覆写 GB 50352 §6.7.3】外廊、室内回廊、内天井、室外楼梯及上人屋面等临空栏杆净高统一≥1.20m，竖杆净距≤0.11m。"
+    },
+    {
+      "clause": "4.2.9",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        16
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "公共出入口内外、公共走廊、公共楼梯、电梯厅等处的地面应采用防滑铺装，地面静摩擦系数（COF）不应小于0.6。",
+      "std_pages": [
+        "13"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.2.10",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        16
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "下列设备设施应设置在住宅建筑公共空间内：\n1 给水总立管、消防立管、雨水立管（不包括设置在开敞式阳台的雨水立管）、供暖（空调）供回水总立管、配电和弱电干线（管）等；\n2 公共管道阀门（必须设在套内的燃气引入管阀门除外）、电气设备及用于总体调节和检修的部件（套内排水立管检修口除外）；\n3 室内供暖管沟和电缆沟的检查孔。",
+      "std_pages": [
+        "13"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.2.11",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        16
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑的电缆井、管道井应在每层楼板处严密封堵。",
+      "std_pages": [
+        "13"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "4.2.12",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        16,
+        17
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "当住宅建筑采用分体式空调时，室外机位置和安装应符合下列规定：\n1 应设置方便室外机安装和维护操作的可上人专用平台板或预留空间，专用平台板与主体建筑结构的连接应进行结构设计，且设计工作年限与主体结构相同。\n2 室外机位置应保障通风通畅，不应设置在建筑天井等通风不良的位置，且不应对室外人员和相邻窗口造成不利影响。当室外机位设置围护的格栅或墙体时，不应妨碍空调有效散热。\n3 室外机应采用坐式安装方式，且室外机底座应与专用平台板（架）连接牢固，并应采取防止坠落的措施。",
+      "std_pages": [
+        "13",
+        "14"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "新增分体空调室外机专用可上人平台板（结构同主体年限）、严禁设通风不良天井、坐式安装防坠落强制条款。"
+    },
+    {
+      "clause": "4.2.13",
+      "chapter": "4",
+      "chapter_title": "建筑空间",
+      "section": "4.2",
+      "section_title": "公共空间",
+      "pdf_pages": [
+        17
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "新建住宅建筑采用太阳能热水系统、光伏系统时，应统一规划、同步设计、同步施工，且太阳能热水系统、光伏系统的设置应符合下列规定：\n1 应与建筑主体结构连接牢固；\n2 应采取防水、密封和排水构造措施；\n3 不应破坏住宅建筑防水层及附属设施。",
+      "std_pages": [
+        "14"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "5.0.1",
+      "chapter": "5",
+      "chapter_title": "结构",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        18
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑结构的安全等级不应低于二级。",
+      "std_pages": [
+        "15"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "5.0.2",
+      "chapter": "5",
+      "chapter_title": "结构",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        18
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑的抗震设防类别不应低于标准设防类。",
+      "std_pages": [
+        "15"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "5.0.3",
+      "chapter": "5",
+      "chapter_title": "结构",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        18
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑结构应进行承载力极限状态、正常使用极限状态和耐久性设计，并应符合住宅建造过程的安全性要求以及结构设计工作年限内的可靠性要求。",
+      "std_pages": [
+        "15"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "5.0.4",
+      "chapter": "5",
+      "chapter_title": "结构",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        18
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "新建住宅建筑的钢筋混凝土结构实心楼板厚度不应小于100mm。",
+      "std_pages": [
+        "15"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "新增建筑/结构关键强条：新建住宅现浇钢筋混凝土实心楼板厚度不应小于 100mm。"
+    },
+    {
+      "clause": "5.0.5",
+      "chapter": "5",
+      "chapter_title": "结构",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        18
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "临近住宅建筑的永久性边坡的设计工作年限，不应低于受其影响的住宅建筑的结构设计工作年限。",
+      "std_pages": [
+        "15"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "5.0.6",
+      "chapter": "5",
+      "chapter_title": "结构",
+      "section": "",
+      "section_title": "",
+      "pdf_pages": [
+        18
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "在住宅建筑设计工作年限内，地基基础应满足承载力、稳定性和耐久性要求；地基基础变形不应影响住宅建筑结构安全和正常使用。",
+      "std_pages": [
+        "15"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "6.1.1",
+      "chapter": "6",
+      "chapter_title": "室内环境",
+      "section": "6.1",
+      "section_title": "声环境",
+      "pdf_pages": [
+        19
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑内电梯、水泵、变压器等共用设施设备及空调室外机或新风机组传播至卧室、起居室内的建筑设备结构噪声，不应大于表6.1.1规定的限值。",
+      "std_pages": [
+        "16"
+      ],
+      "tables": [
+        "table_6_1_1.md"
+      ],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "6.1.2",
+      "chapter": "6",
+      "chapter_title": "室内环境",
+      "section": "6.1",
+      "section_title": "声环境",
+      "pdf_pages": [
+        19
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅卧室、起居室与相邻房间之间墙、楼板的隔声性能应符合下列规定：\n1 卧室分户墙及分户楼板两侧房间之间的计权标准化声压级差与粉红噪声频谱修正量之和 (D_nT,w+C) 不应小于50dB；其他分户墙及分户楼板两侧房间之间的计权标准化声压级差与粉红噪声频谱修正量之和 (D_nT,w+C) 不应小于48dB。\n2 卧室、起居室楼板的计权标准化撞击声压级不应大于 65dB。",
+      "std_pages": [
+        "16"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【重大升级】住宅隔声大幅收严：卧室分户墙/楼板 D_nT,w+C ≥50dB（其他≥48dB），卧室/起居室楼板撞击声压级 ≤65dB。"
+    },
+    {
+      "clause": "6.1.3",
+      "chapter": "6",
+      "chapter_title": "室内环境",
+      "section": "6.1",
+      "section_title": "声环境",
+      "pdf_pages": [
+        19
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅外墙、外门窗空气声隔声性能应符合下列规定：\n1 住宅外墙的计权隔声量与交通噪声频谱修正量之和 (R_w + C_tr) 不应小于45dB。\n2 临街住宅建筑朝交通干线侧卧室外门窗的计权隔声量与交通噪声频谱修正量之和 (R_w+C_tr) 不应小于35dB；其他外门窗的计权隔声量与交通噪声频谱修正量之和 (R_w+C_tr) 不应小于30dB。",
+      "std_pages": [
+        "16"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【重大升级】外墙空气声隔声 R_w+C_tr ≥45dB；临交通干线卧室外门窗 ≥35dB，其他外门窗 ≥30dB。"
+    },
+    {
+      "clause": "6.1.4",
+      "chapter": "6",
+      "chapter_title": "室内环境",
+      "section": "6.1",
+      "section_title": "声环境",
+      "pdf_pages": [
+        20
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "与卧室相邻的卫生间内，排水立管不应贴邻与卧室共用的墙体，且应采取隔声包覆处理措施。上层卫生间排水时，在卧室内测得的排水噪声等效声级不应大于33dB。",
+      "std_pages": [
+        "17"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "【新增强制】与卧室相邻卫生间排水立管不得贴邻卧室共墙且须隔声包覆；上层排水卧室噪声 ≤33dB。"
+    },
+    {
+      "clause": "6.2.1",
+      "chapter": "6",
+      "chapter_title": "室内环境",
+      "section": "6.2",
+      "section_title": "光环境",
+      "pdf_pages": [
+        20
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "每套住宅应至少有一个卧室或起居室能满足日照标准。",
+      "std_pages": [
+        "17"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "6.2.2",
+      "chapter": "6",
+      "chapter_title": "室内环境",
+      "section": "6.2",
+      "section_title": "光环境",
+      "pdf_pages": [
+        20
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "每套住宅卧室、起居室、厨房均应有直接采光。",
+      "std_pages": [
+        "17"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "6.2.3",
+      "chapter": "6",
+      "chapter_title": "室内环境",
+      "section": "6.2",
+      "section_title": "光环境",
+      "pdf_pages": [
+        20
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑公共区域的照度和一般显色指数不应低于表6.2.3规定的标准值。",
+      "std_pages": [
+        "17"
+      ],
+      "tables": [
+        "table_6_2_3.md"
+      ],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "6.3.1",
+      "chapter": "6",
+      "chapter_title": "室内环境",
+      "section": "6.3",
+      "section_title": "热环境",
+      "pdf_pages": [
+        20
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "供暖住宅建筑的屋面、外墙、地面、与室外空气直接接触的楼面等的内表面在室内温、湿度设计条件下不应出现表面结露。",
+      "std_pages": [
+        "17"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "6.3.2",
+      "chapter": "6",
+      "chapter_title": "室内环境",
+      "section": "6.3",
+      "section_title": "热环境",
+      "pdf_pages": [
+        20
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "夏季自然通风情况下，夏热冬暖、夏热冬冷和寒冷 B 区住宅建筑的外墙、屋面的内表面温度不应高于室外空气温度的最高值。",
+      "std_pages": [
+        "17"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "6.3.3",
+      "chapter": "6",
+      "chapter_title": "室内环境",
+      "section": "6.3",
+      "section_title": "热环境",
+      "pdf_pages": [
+        20,
+        21
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "每套住宅的自然通风开口面积不应小于地面面积的 5%。卧室、起居室、厨房应能自然通风，并应符合下列规定：\n1 卧室、起居室的直接自然通风开口面积不应小于该房间地面面积的 5%；当房间外设置阳台时，阳台的自然通风开口面积不应小于房间和阳台地面面积总和的 5%。\n2 厨房的自然通风开口面积不应小于该房间地面面积的\n10%，且不应小于 0.60 m² ；当厨房外设置阳台时，阳台的自然通风开口面积不应小于厨房和阳台地面面积总和的 10%，且不应小于 0.60 m² 。",
+      "std_pages": [
+        "17",
+        "18"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "呼应并补充 GB 50352 §7.2.2：全套及卧室/起居室自然通风开口 ≥5%，厨房 ≥10% 且 ≥0.60m²；外设阳台时阳台开口须按房间+阳台总面积计算。"
+    },
+    {
+      "clause": "7.1.1",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.1",
+      "section_title": "给水排水",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅应设给水排水系统。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.1.2",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.1",
+      "section_title": "给水排水",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅套内分户用水点的给水压力不应小于0.1MPa。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.1.3",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.1",
+      "section_title": "给水排水",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑用水应分类、分户计量，水表设置位置应便于管理、安装、使用和检修。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.1.4",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.1",
+      "section_title": "给水排水",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅应设生活热水系统或预留安装户式热水器的位置和管道。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.1.5",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.1",
+      "section_title": "给水排水",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "厨房和卫生间的排水立管应分别设置。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.1.6",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.1",
+      "section_title": "给水排水",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "排水管道不应穿越卧室。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.1.7",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.1",
+      "section_title": "给水排水",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "设置淋浴器或洗衣机的部位应设地漏或排水设施，其水封深度不应小于50mm。构造内无存水弯的卫生器具及无水封的地漏与生活排水管道连接时，在排水口以下应设存水弯，其水封深度不得小于50mm。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "淋浴器/洗衣机位地漏及存水弯水封深度 ≥50mm。"
+    },
+    {
+      "clause": "7.1.8",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.1",
+      "section_title": "给水排水",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "生活污、废水不应排入雨水排水系统。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.1.9",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.1",
+      "section_title": "给水排水",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅室内地面标高低于排水管接入的室外排水检查井井盖标高时，其卫生器具和地漏的排水应采用压力排水系统，并应采取防止倒灌的措施。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.2.1",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.2",
+      "section_title": "供暖、通风与空调",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "严寒和寒冷地区的住宅建筑应设供暖设施。夏热冬冷地区的住宅建筑应设供暖、空调设施或预留安装位置。夏热冬暖地区的住宅建筑应设空调设施或预留安装位置。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.2.2",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.2",
+      "section_title": "供暖、通风与空调",
+      "pdf_pages": [
+        22
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑采用集中供暖系统时，卧室、起居室和卫生间冬季室内供暖计算温度不应低于 18^° C，厨房冬季室内供暖计算温度不应低于 15^° C。",
+      "std_pages": [
+        "19"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.2.3",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.2",
+      "section_title": "供暖、通风与空调",
+      "pdf_pages": [
+        23
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑采用集中供暖系统时，应采用热水作为热媒，并应采取可靠的水质保证措施。",
+      "std_pages": [
+        "20"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.2.4",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.2",
+      "section_title": "供暖、通风与空调",
+      "pdf_pages": [
+        23
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑设有供暖系统时，应具有室内温度调节功能。",
+      "std_pages": [
+        "20"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.2.5",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.2",
+      "section_title": "供暖、通风与空调",
+      "pdf_pages": [
+        23
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "供暖系统不应有冻结危险，并应采取热膨胀补偿措施。",
+      "std_pages": [
+        "20"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.2.6",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.2",
+      "section_title": "供暖、通风与空调",
+      "pdf_pages": [
+        23
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "无外窗的暗卫生间应设防止回流的机械通风设施。",
+      "std_pages": [
+        "20"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.2.7",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.2",
+      "section_title": "供暖、通风与空调",
+      "pdf_pages": [
+        23
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "厨房设置排烟道时，应采取防止支管回流和竖井泄漏的措施。",
+      "std_pages": [
+        "20"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.2.8",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.2",
+      "section_title": "供暖、通风与空调",
+      "pdf_pages": [
+        23
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "室内空调设备的冷凝水应有组织排放。应设冷凝水排放立管及其与主要房间的接口。冷凝水管不应出现倒坡。",
+      "std_pages": [
+        "20"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.3.1",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.3",
+      "section_title": "燃气",
+      "pdf_pages": [
+        23
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑燃气管道及设施应符合下列规定：\n1 燃气供气能力应满足所设燃具在正常工况下同时工作的要求；\n2 燃气管道及设施的设置应满足安全要求，并应根据住宅结构合理布置；\n3 燃气管道及设施不应设置在卧室，以及电梯井、通风道、排气道、暖气沟的竖井或沟槽内。",
+      "std_pages": [
+        "20"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.3.2",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.3",
+      "section_title": "燃气",
+      "pdf_pages": [
+        23
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑采用管道供气方式时，应按每套住宅分别计量。燃气表的设置应便于使用、检修和保养，并应满足安全要求。",
+      "std_pages": [
+        "20"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.3.3",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.3",
+      "section_title": "燃气",
+      "pdf_pages": [
+        23
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "设置燃具的房间应符合下列规定：\n1 房间室内净高不应低于 2.20m，且不应与卧室、兼起居室的卧室等直接连通；\n2 房间自然通风或强制通风，应满足燃气燃烧所需的空气量；\n3 与燃具贴邻的墙体、地面、台面等应为不燃材料，安装燃气热水器或燃气采暖热水炉的墙面或地面应能承受其荷载。",
+      "std_pages": [
+        "20"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "设燃具房间净高 ≥2.20m，且不得与卧室、兼起居室的卧室直接连通。"
+    },
+    {
+      "clause": "7.3.4",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.3",
+      "section_title": "燃气",
+      "pdf_pages": [
+        23,
+        24
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "使用燃气的住宅应设燃具的排烟及排气装置，并应符合下列规定：\n1 应能将燃气燃烧产生的烟气全部排至室外；\n2 排烟及排气装置应有防倒烟措施，多台燃具的共用烟道应有防串烟措施；\n3 排烟及排气管不应穿过卧室；\n4 排烟口应设在烟气容易扩散的室外开放空间，且烟气不应回流至住宅建筑内或窜入相邻建筑物内；\n5 不应有因破损、连接不紧密等导致的漏烟现象；\n6 燃气灶不应与燃气热水器、燃气采暖热水炉共用排烟及排气装置。",
+      "std_pages": [
+        "20",
+        "21"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.4.1",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.4",
+      "section_title": "电气",
+      "pdf_pages": [
+        24
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑应设供配电系统，并应按用电负荷等级供电。住宅建筑主要用电负荷等级不应低于表7.4.1的规定。",
+      "std_pages": [
+        "21"
+      ],
+      "tables": [
+        "table_7_4_1.md"
+      ],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.4.2",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.4",
+      "section_title": "电气",
+      "pdf_pages": [
+        24
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "每套住宅应设电能表。电能表的设置位置应便于管理、安装、使用和检修。",
+      "std_pages": [
+        "21"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.4.3",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.4",
+      "section_title": "电气",
+      "pdf_pages": [
+        24,
+        25
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "每套住宅应设家居配电箱，并应符合下列规定：\n1 家居配电箱应设同时断开相线和中性线且具有隔离功能的电源进线开关电器；电源配电回路应设短路和过负荷保护电器；电源插座回路均应加设剩余电流动作值不大于 30mA 的剩余电流动作保护电器。\n2 保护电器单排布置的家居配电箱底边距离地面高度不应小于 1.80m，保护电器双排布置的家居配电箱底边距离地面高度不应小于 1.60m，家居配电箱的安装位置应便于使用和维修维护。\n3 家居配电箱的进出电源线应选用铜材质导体，电源进线的横截面面积不应小于 10 mm² 。",
+      "std_pages": [
+        "21",
+        "22"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "家居配电箱底边距地：单排 ≥1.80m、双排 ≥1.60m，插座回路配 ≤30mA 漏保，进线铜芯 ≥10mm²。"
+    },
+    {
+      "clause": "7.4.4",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.4",
+      "section_title": "电气",
+      "pdf_pages": [
+        25
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅照明回路、空调电源插座回路、电热水器等2kW及以上的用电设备回路、厨房内的电源插座回路、其他功能用房的电源插座回路应分别设置。",
+      "std_pages": [
+        "22"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.4.5",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.4",
+      "section_title": "电气",
+      "pdf_pages": [
+        25
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅的电源插座均应采用安全型插座，卫生间设置的电源插座尚应加设防止水溅的措施。每套住宅电源插座的设置要求和数量应符合表7.4.5的规定，布置洗衣机、冰箱、排油烟机、排风机、电/燃气热水器、空调器处，尚应加设1个专用单相三孔电源插座。",
+      "std_pages": [
+        "22"
+      ],
+      "tables": [
+        "table_7_4_5.md"
+      ],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.4.6",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.4",
+      "section_title": "电气",
+      "pdf_pages": [
+        25
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "年预计雷击次数大于 0.25 的住宅建筑应按不低于第二类防雷建筑物采取相应的防雷措施。其他可能发生地闪地区的住宅建筑，应按不低于第三类防雷建筑物采取相应的防雷措施。",
+      "std_pages": [
+        "22"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.4.7",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.4",
+      "section_title": "电气",
+      "pdf_pages": [
+        25
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "进出住宅建筑的金属管道应与住宅建筑接地装置做等电位联结。装有固定浴盆或淋浴器的卫生间应设等电位联结作为附加防护。",
+      "std_pages": [
+        "22"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.5.1",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.5",
+      "section_title": "智能化",
+      "pdf_pages": [
+        25,
+        26
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑应设通信系统。在公用电信网络已实现光纤传\n输的地区，住宅建筑的通信设施应采用光缆到户方式。",
+      "std_pages": [
+        "22",
+        "23"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.5.2",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.5",
+      "section_title": "智能化",
+      "pdf_pages": [
+        26
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "公共移动通信信号应能覆盖至住宅建筑的公共空间和电梯轿厢内。",
+      "std_pages": [
+        "23"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.5.3",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.5",
+      "section_title": "智能化",
+      "pdf_pages": [
+        26
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑应设有线电视系统。有线电视设施应采用光缆或同轴电缆以独立专线方式建设。",
+      "std_pages": [
+        "23"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.5.4",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.5",
+      "section_title": "智能化",
+      "pdf_pages": [
+        26
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "新建住宅项目的智能化系统设备用房和室外地下智能化系统管道应与住宅项目同步建设。",
+      "std_pages": [
+        "23"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.5.5",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.5",
+      "section_title": "智能化",
+      "pdf_pages": [
+        26
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "每套住宅应设家居配线箱，并应符合下列规定：\n1 家居配线箱的进线管不应少于 2 根，有源家居配线箱应设供电电源；\n2 起居室或兼起居室的卧室应设通信系统信息端口和有线电视系统信息端口；\n3 家居配线箱的出线管应敷设到通信系统信息端口和有线电视系统信息端口。",
+      "std_pages": [
+        "23"
+      ],
+      "tables": [],
+      "overrides_gb50352": false,
+      "override_note": ""
+    },
+    {
+      "clause": "7.5.6",
+      "chapter": "7",
+      "chapter_title": "建筑设备",
+      "section": "7.5",
+      "section_title": "智能化",
+      "pdf_pages": [
+        26
+      ],
+      "mandatory": true,
+      "superseded_check": false,
+      "superseded_note": "",
+      "text": "住宅建筑疏散通道上和出入口处的门禁应具备紧急情况下就地从内部手动解除的功能。",
+      "std_pages": [
+        "23"
+      ],
+      "tables": [],
+      "overrides_gb50352": true,
+      "override_note": "疏散通道及出入口门禁必须具备紧急情况下就地从内部手动解除功能。"
+    }
+  ]
+}

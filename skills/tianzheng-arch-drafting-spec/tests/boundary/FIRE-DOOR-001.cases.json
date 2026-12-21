@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-DOOR-001",
+  "canonical_clause_id": "18J811-1@2018#6.4.11(1)",
+  "description": "民用建筑疏散门开启方向、禁选门型及开向楼梯间不减平台有效宽测试集",
+  "cases": [
+    {
+      "case_id": "FIRE-DOOR-001-P01",
+      "category": "positive",
+      "name": "民建疏散平开门向疏散方向开启且开足后楼梯平台剩余净宽 1200 >= 1100mm（通过）",
+      "input": {
+        "building_category": "civil",
+        "is_evacuation_door": true,
+        "door_type": "side_hinged_swing_door",
+        "swing_direction_matches_evacuation": true,
+        "opens_into_stair_or_evac_corridor": true,
+        "remaining_effective_width_mm_when_fully_open": 1200,
+        "required_effective_width_mm": 1100
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "EVAC_DOOR_COMPLIANT",
+      "rationale": "平开门、顺疏散方向开启且完全开启后不减少平台有效疏散宽度（1200 >= 1100），PASS。"
+    },
+    {
+      "case_id": "FIRE-DOOR-001-B01",
+      "category": "boundary",
+      "name": "民建小房间（60人且每门30人）内开平开疏散门、不侵占走道/楼梯平台（豁免边界通过）",
+      "input": {
+        "building_category": "civil",
+        "is_evacuation_door": true,
+        "door_type": "side_hinged_swing_door",
+        "swing_direction_matches_evacuation": false,
+        "room_occupant_count": 60,
+        "avg_occupants_per_door": 30,
+        "opens_into_stair_or_evac_corridor": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "SMALL_ROOM_SWING_EXCEPTION_OK",
+      "rationale": "满足人数 <= 60 且每樘门平均疏散人数 <= 30 的开启方向豁免边界，且仍为平开门、不减平台宽度，PASS。"
+    },
+    {
+      "case_id": "FIRE-DOOR-001-N01",
+      "category": "negative",
+      "name": "小房间疏散门采用推拉门（禁选门型不可豁免，不通过）",
+      "input": {
+        "building_category": "civil",
+        "is_evacuation_door": true,
+        "door_type": "sliding_door",
+        "swing_direction_matches_evacuation": true,
+        "room_occupant_count": 10,
+        "avg_occupants_per_door": 10,
+        "opens_into_stair_or_evac_corridor": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "PROHIBITED_EVAC_DOOR_TYPE",
+      "rationale": "18J811-1 §6.4.11(1) 与 GB 50352 §6.11.9(4) 严禁推拉门作疏散门，人数少不豁免门型禁令，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-DOOR-001-B02",
+      "category": "boundary",
+      "name": "民建房间 61 人采用内开平开疏散门（超出 60 人豁免上限，不通过）",
+      "input": {
+        "building_category": "civil",
+        "is_evacuation_door": true,
+        "door_type": "side_hinged_swing_door",
+        "swing_direction_matches_evacuation": false,
+        "room_occupant_count": 61,
+        "avg_occupants_per_door": 30,
+        "opens_into_stair_or_evac_corridor": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "SWING_DIRECTION_NOT_TOWARD_EVACUATION",
+      "rationale": "房间人数 61 > 60，不满足开启方向豁免条件，须向疏散方向开启，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-DOOR-001-N02",
+      "category": "negative",
+      "name": "开向楼梯间的平开疏散门完全开启后平台剩余有效宽仅 950mm < 1100mm（不通过）",
+      "input": {
+        "building_category": "civil",
+        "is_evacuation_door": true,
+        "door_type": "side_hinged_swing_door",
+        "swing_direction_matches_evacuation": true,
+        "opens_into_stair_or_evac_corridor": true,
+        "remaining_effective_width_mm_when_fully_open": 950,
+        "required_effective_width_mm": 1100
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "REDUCES_STAIR_LANDING_OR_CORRIDOR_WIDTH",
+      "rationale": "门扇完全开启后侵占楼梯平台有效宽度（950 < 1100），违反 18J811-1 §6.4.11(3) 及 GB 50352 §6.11.9(5)，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-DOOR-001-E01",
+      "category": "out_of_scope",
+      "name": "民建设备管井检修门（非疏散门）",
+      "input": {
+        "building_category": "civil",
+        "is_evacuation_door": false,
+        "door_type": "side_hinged_swing_door"
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_EVACUATION_DOOR",
+      "rationale": "非疏散门不适用本疏散门规则，判 N/A。"
+    },
+    {
+      "case_id": "FIRE-DOOR-001-E02",
+      "category": "out_of_scope",
+      "name": "丙类仓库首层靠墙外侧推拉门（工业仓库范畴，超出民建试点规则）",
+      "input": {
+        "building_category": "warehouse",
+        "is_evacuation_door": true,
+        "door_type": "sliding_door"
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_CIVIL_BUILDING",
+      "rationale": "仓库疏散门由 18J811-1 §6.4.11(2) 独立工业规则规制，本民建试点规则判 N/A。"
+    },
+    {
+      "case_id": "FIRE-DOOR-001-R01",
+      "category": "missing_evidence",
+      "name": "门开向楼梯间但未提供门扇完全开启后剩余平台有效宽度（缺证）",
+      "input": {
+        "building_category": "civil",
+        "is_evacuation_door": true,
+        "door_type": "side_hinged_swing_door",
+        "swing_direction_matches_evacuation": true,
+        "opens_into_stair_or_evac_corridor": true,
+        "remaining_effective_width_mm_when_fully_open": null,
+        "required_effective_width_mm": 1100
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_LANDING_CLEARANCE_EVIDENCE",
+      "rationale": "无法确认门扇开足后是否减少平台有效宽度，必须返 REVIEW。"
+    }
+  ]
+}

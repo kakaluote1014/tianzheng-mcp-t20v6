@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-SPACE-001",
+  "title": "新建住宅建筑层高底线（>= 3.00m）",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.2(1)",
+  "clause_card_ref": "data/clauses/gb55038_2025_4_1_2.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.1.2 第1款",
+    "pdf_pages": [12],
+    "printed_pages": [9],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 套内空间 / 住宅层高",
+  "scope": {
+    "building": "residential",
+    "project_type": "new_build"
+  },
+  "scope_notes": {
+    "applies_to": "新建住宅建筑各居住楼层层高",
+    "out_of_scope": [
+      "existing_renovation（既有住宅改造不在 §4.1.2“新建住宅建筑”直接限定内，判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [],
+  "measurement": {
+    "metric": "story_height_mm",
+    "definition": "上下两层楼面结构层上表面（或完成面对应层高）之间的垂直距离，单位 mm。",
+    "unit": "mm",
+    "source_value_raw": "3.00m",
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（3.00m = 3000mm），严禁乘比例分母 S。"
+  },
+  "operator": ">=",
+  "threshold": 3000,
+  "evidence_required": ["project_type", "story_height_mm"],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' -> N/A；若 project_type 缺失 -> REVIEW；若 project_type != 'new_build' -> N/A",
+    "step_2_evidence": "若 story_height_mm 缺失 -> REVIEW",
+    "step_3_threshold": "story_height_mm >= 3000 -> PASS；否则 -> FAIL"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁沿用旧规范/传统习惯 2.80m（2800mm）作为新建住宅层高基线：GB 55038-2025 现行全文强制为 >= 3000mm",
+      "严禁用室内净高替代层高判定（净高另由 RES-SPACE-002 核验）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 55038-2025 为 2025-05-01 实施的现行全文强制住宅项目规范；与缺失原件 GB 55031-2022 的交叉核销保持 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["symbol.elevation"],
+    "gap_note": "二维平面图不直接暴露楼层层高，需从剖面图、立面层高标尺或楼层标高差提取 story_height_mm，缺证返 REVIEW。"
+  },
+  "tests_ref": "tests/boundary/RES-SPACE-001.cases.json"
+}

@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-GEN-001",
+  "canonical_clause_id": "GB 55037-2022@2022#7.1.4",
+  "description": "GB 55037-2022 现行防火通规安全出口与疏散门核心强制要求测试集",
+  "cases": [
+    {
+      "case_id": "FIRE-GEN-001-B01",
+      "category": "boundary",
+      "name": "首层住宅单元门禁外门：净宽 1100mm、净高 2100mm、外开平开门、不减平台宽、具火灾自动释放+无工具内开+门内标识（边界通过）",
+      "input": {
+        "is_evacuation_exit_or_door": true,
+        "door_role": "first_floor_exterior_evac_door",
+        "clear_width_mm": 1100,
+        "clear_height_mm": 2100,
+        "door_type": "hinged",
+        "requires_outward_swing_by_6_cases": true,
+        "swings_in_evac_direction": true,
+        "manual_open_both_sides_after_close": true,
+        "reduces_landing_or_corridor_width": false,
+        "has_access_control_or_turnstile": true,
+        "is_residential_unit_door": false,
+        "fire_auto_release_toolfree_and_inside_sign": true,
+        "is_dead_end_protected_public_room": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FIRE_GEN_EXIT_DOOR_COMPLIANT",
+      "rationale": "精准踩在 §7.1.4(3) 1100mm、§7.1.5 2100mm 及 §7.1.7 门禁自动释放强条边界，PASS。"
+    },
+    {
+      "case_id": "FIRE-GEN-001-P01",
+      "category": "positive",
+      "name": "商业门厅采用火灾时具有平开功能的自动平移门，净宽 1200mm、净高 2200mm（§7.1.6 新政通过）",
+      "input": {
+        "is_evacuation_exit_or_door": true,
+        "door_role": "first_floor_exterior_evac_door",
+        "clear_width_mm": 1200,
+        "clear_height_mm": 2200,
+        "door_type": "fire_breakout_swing",
+        "requires_outward_swing_by_6_cases": true,
+        "swings_in_evac_direction": true,
+        "manual_open_both_sides_after_close": true,
+        "reduces_landing_or_corridor_width": false,
+        "has_access_control_or_turnstile": false,
+        "is_residential_unit_door": false,
+        "is_dead_end_protected_public_room": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FIRE_BREAKOUT_SWING_DOOR_ALLOWED",
+      "rationale": "§7.1.6 明确允许“在火灾时具有平开功能的门”作为疏散出口门，PASS。"
+    },
+    {
+      "case_id": "FIRE-GEN-001-N01",
+      "category": "negative",
+      "name": "办公楼疏散出口门净高仅 2000mm（低于 §7.1.5 新强条 2100mm，不通过）",
+      "input": {
+        "is_evacuation_exit_or_door": true,
+        "door_role": "room_evac_door",
+        "clear_width_mm": 900,
+        "clear_height_mm": 2000,
+        "door_type": "hinged",
+        "requires_outward_swing_by_6_cases": false,
+        "swings_in_evac_direction": false,
+        "manual_open_both_sides_after_close": true,
+        "reduces_landing_or_corridor_width": false,
+        "has_access_control_or_turnstile": false,
+        "is_residential_unit_door": false,
+        "is_dead_end_protected_public_room": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "EVAC_EXIT_CLEAR_HEIGHT_BELOW_2100",
+      "rationale": "§7.1.5 强制疏散出口净高度不应小于 2.1m，2000mm 判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-GEN-001-N02",
+      "category": "negative",
+      "name": "住宅单元门禁外门仅支持内部手动按键开启但不具备火灾自动释放功能（违反 §7.1.7）",
+      "input": {
+        "is_evacuation_exit_or_door": true,
+        "door_role": "first_floor_exterior_evac_door",
+        "clear_width_mm": 1150,
+        "clear_height_mm": 2150,
+        "door_type": "hinged",
+        "requires_outward_swing_by_6_cases": true,
+        "swings_in_evac_direction": true,
+        "manual_open_both_sides_after_close": true,
+        "reduces_landing_or_corridor_width": false,
+        "has_access_control_or_turnstile": true,
+        "is_residential_unit_door": false,
+        "fire_auto_release_toolfree_and_inside_sign": false,
+        "is_dead_end_protected_public_room": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "ACCESS_CONTROL_MISSING_FIRE_AUTO_RELEASE",
+      "rationale": "§7.1.7 仅豁免住宅户门，单元外门禁必须具备火灾自动释放功能，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-GEN-001-N03",
+      "category": "negative",
+      "name": "位于走道尽端的 45m² 医院病房仅设 1 个疏散门（违反 §7.4.2 尽端收紧条款）",
+      "input": {
+        "is_evacuation_exit_or_door": true,
+        "door_role": "room_evac_door",
+        "clear_width_mm": 1100,
+        "clear_height_mm": 2150,
+        "door_type": "hinged",
+        "requires_outward_swing_by_6_cases": false,
+        "swings_in_evac_direction": false,
+        "manual_open_both_sides_after_close": true,
+        "reduces_landing_or_corridor_width": false,
+        "has_access_control_or_turnstile": false,
+        "is_residential_unit_door": false,
+        "is_dead_end_protected_public_room": true,
+        "room_evac_door_count": 1
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "DEAD_END_MEDICAL_OR_TEACHING_ROOM_SINGLE_DOOR",
+      "rationale": "§7.4.2 明确位于走道尽端的医疗病房/治疗室与教学用房疏散门不应少于 2 个，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-GEN-001-E01",
+      "category": "out_of_scope",
+      "name": "不承担疏散功能的清洁间储藏门（不适用疏散出口门条款）",
+      "input": {
+        "is_evacuation_exit_or_door": false,
+        "clear_width_mm": 700,
+        "clear_height_mm": 2000
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "NOT_EVACUATION_DOOR",
+      "rationale": "非疏散出口门，判 N/A。"
+    },
+    {
+      "case_id": "FIRE-GEN-001-R01",
+      "category": "missing_evidence",
+      "name": "办公大堂门禁闸口未提供是否具备火灾自动释放与门内显著标识信息（缺证）",
+      "input": {
+        "is_evacuation_exit_or_door": true,
+        "door_role": "first_floor_exterior_evac_door",
+        "clear_width_mm": 1200,
+        "clear_height_mm": 2200,
+        "door_type": "hinged",
+        "requires_outward_swing_by_6_cases": true,
+        "swings_in_evac_direction": true,
+        "manual_open_both_sides_after_close": true,
+        "reduces_landing_or_corridor_width": false,
+        "has_access_control_or_turnstile": true,
+        "is_residential_unit_door": false,
+        "fire_auto_release_toolfree_and_inside_sign": null,
+        "is_dead_end_protected_public_room": false
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_ACCESS_CONTROL_FIRE_RELEASE_EVIDENCE",
+      "rationale": "缺少门禁/闸口火灾自动释放确认，返回 REVIEW。"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 50352-2019@2019#6.11.6",
+  "related_canonical_ids": ["GB 50352-2019@2019#6.11.7"],
+  "source_id": "gb50352_2019",
+  "standard_code": "GB 50352-2019",
+  "version": "2019",
+  "standard_title": "民用建筑设计统一标准",
+  "effective_date": null,
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "chapter": "6",
+  "chapter_title": "建筑物设计",
+  "section": "6.11",
+  "section_title": "门窗",
+  "clause": "6.11.6、6.11.7",
+  "source_file": {
+    "relative_path": "民用建筑设计统一标准.pdf",
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "size_bytes": 11061821,
+    "total_pdf_pages": 68,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [42],
+    "printed_pages": [35],
+    "page_offset_formula": "printed_page = pdf_page - 7",
+    "cross_page_break": null
+  },
+  "verified_clauses": {
+    "6.11.6": "窗的设置应符合下列规定：\n1 窗扇的开启形式应方便使用、安全和易于维修、清洗；\n2 公共走道的窗扇开启时不得影响人员通行，其底面距走道地面高度不应低于2.0m；\n3 公共建筑临空外窗的窗台距楼地面净高不得低于0.8m，否则应设置防护设施，防护设施的高度由地面起算不应低于0.8m；\n4 居住建筑临空外窗的窗台距楼地面净高不得低于0.9m，否则应设置防护设施，防护设施的高度由地面起算不应低于0.9m；\n5 当防火墙上必须开设窗洞口时，应按现行国家标准《建筑设计防火规范》GB 50016执行。",
+    "6.11.7": "当凸窗窗台高度低于或等于0.45m时，其防护高度从窗台面起算不应低于0.9m；当凸窗窗台高度高于0.45m时，其防护高度从窗台面起算不应低于0.6m。"
+  },
+  "rule_ids": ["CIV-WIN-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI render of PDF p.42 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50352_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["逐字一致（仅旧索引数字两侧带半角空格）；核实 6.11.6/6.11.7 均未提“可踏部位起算”（住宅可登踏面起算与贴外窗设防护见 GB 55038-2025 §4.1.16）"]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

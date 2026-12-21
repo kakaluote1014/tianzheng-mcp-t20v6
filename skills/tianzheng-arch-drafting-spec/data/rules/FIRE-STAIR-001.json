@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "FIRE-STAIR-001",
+  "title": "住宅建筑疏散楼梯间形式选型（敞开/封闭/防烟）与防烟前室使用面积",
+  "status": "approved",
+  "canonical_clause_id": "18J811-1@2018#5.5.27",
+  "canonical_clause_ids": [
+    "18J811-1@2018#5.5.27",
+    "18J811-1@2018#5.5.28",
+    "18J811-1@2018#6.4.3(3)"
+  ],
+  "clause_card_ref": "data/clauses/atlas_18j811_1_2018_5_5_27_28_6_4_3.json",
+  "source": {
+    "source_id": "atlas_18j811_1",
+    "doc_code": "18J811-1",
+    "underlying_standard_code": "GB 50016-2014(2018)",
+    "version": "2018",
+    "clause": "§5.5.27、§5.5.28、§6.4.3 第3款",
+    "pdf_pages": [
+      154,
+      155,
+      156,
+      157,
+      178,
+      179
+    ],
+    "atlas_pages": [
+      "5-87",
+      "5-88",
+      "5-89",
+      "5-90",
+      "6-17",
+      "6-18"
+    ],
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory_in_2018_original": true,
+  "category": "建筑防火 / 住宅疏散楼梯间形式与前室面积",
+  "scope": {
+    "building": "residential",
+    "stair_role": "evacuation_stair"
+  },
+  "scope_notes": {
+    "applies_to": "住宅建筑疏散楼梯间形式选型（<=21m / 21~33m / >33m）及防烟楼梯间前室/合用前室/三合一前室使用面积与短边宽度核验",
+    "out_of_scope": [
+      "public_or_industrial_building（公建/厂房疏散楼梯间形式按 §5.5.12 核验，本住宅规则判 N/A）",
+      "residential_interior_private_stair（套内自用楼梯，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "unit_entry_doors_fm_yi_allows_open_stair_up_to_33m（§5.5.27(1)-(2)：<=21m 邻电梯井或 21m<H<=33m 时，当户门采用乙级防火门时可采用敞开楼梯间）",
+    "smoke_proof_anteroom_unit_doors_max_3_fm_yi（§5.5.27(3)：>33m 确有困难时，每层开向同一防烟前室的户门不应大于 3 樘且须采用乙级防火门）"
+  ],
+  "measurement": {
+    "stair_form_tiers": {
+      "h_le_21m_not_adj_elevator": "敞开 / 封闭 / 防烟均可",
+      "h_le_21m_adj_elevator": "封闭或防烟；若户门为乙级防火门（FM乙），可用敞开",
+      "h_gt_21m_le_33m": "封闭或防烟；若户门为乙级防火门（FM乙），可用敞开",
+      "h_gt_33m": "必须采用防烟楼梯间"
+    },
+    "anteroom_usable_area_m2_residential": {
+      "independent_anteroom": ">= 4.5 m²（§6.4.3(3)）",
+      "combined_with_fire_elevator": ">= 6.0 m² 且消防电梯前室短边 >= 2.4m（§6.4.3(3) & p.179 图示4注2）",
+      "scissor_shared_only": ">= 6.0 m²（§5.5.28(3)）",
+      "scissor_three_in_one_with_fire_elevator": ">= 12.0 m² 且短边 >= 2.4m（§5.5.28(4)）"
+    }
+  },
+  "evidence_required": [
+    "building_height_mm",
+    "stair_enclosure_form",
+    "adjacent_to_elevator_shaft_if_h_le_21m",
+    "unit_doors_are_fm_yi",
+    "anteroom_type_if_smoke_proof",
+    "anteroom_usable_area_m2_if_smoke_proof",
+    "anteroom_short_side_mm_if_fire_elevator_combined",
+    "unit_doors_opening_to_anteroom_count_if_smoke_proof"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 stair_role != 'evacuation_stair' -> N/A",
+    "step_2_stair_form": "若 building_height_mm / stair_enclosure_form 缺失 -> REVIEW；>33000mm 须 smoke_proof；21000<H<=33000 须 enclosed/smoke_proof 或 (open 且 unit_doors_are_fm_yi==true)；<=21000 且邻电梯井同理（缺失邻电梯井或户门防火等级返 REVIEW）",
+    "step_3_anteroom": "若 stair_enclosure_form == 'smoke_proof'：缺失 anteroom_type / anteroom_usable_area_m2 / unit_doors_opening_to_anteroom_count -> REVIEW；按前室类型校核面积下限（独立 4.5 / 消防合用 6.0 / 剪刀共用 6.0 / 剪刀三合一 12.0）及消防合用短边 >= 2400mm；若开向前室户门 > 3 樘或 (>0 且非 FM乙) -> FAIL；全通过 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁将剪刀梯三合一前室误写成 >=10.0m²（原图 §5.5.28(4) p.155 明确规定住宅剪刀楼梯共用前室与消防电梯合用时使用面积 >=12.0m² 且短边 >=2.4m）",
+      "严禁用前室轴线建筑面积替代“前室使用面积”"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_against_current_mandatory_codes",
+    "missing_local_sources": [],
+    "note": "已对照本地官方原件 GB 55037-2022.pdf（p.38-40, 43, 45）核销完毕，现行覆写差异已登记。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§7.1.8",
+          "§7.1.10",
+          "§7.1.13",
+          "§7.3.2",
+          "§7.4.4",
+          "§7.4.5"
+        ],
+        "pdf_pages": [
+          38,
+          39,
+          40,
+          43,
+          45
+        ],
+        "printed_pages": [
+          34,
+          35,
+          36,
+          39,
+          41
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §7.3.2(1)(2)(4) 放宽 21m/33m/27-54m 单梯住宅户门由乙级防火门改为“耐火完整性 >=1.00h”，§7.3.2(3) >33m 仍须乙级防火门但取消前室开户门 <=3 樘强条；§7.1.8(5) 明许住宅前室/合用前室开管道井检查门；§7.1.8(7) 保留前室 4.5/6.0/10.0m² 且不含剪刀梯 12.0m² 数值；§7.1.10(3) 收紧地上地下楼梯间分隔为 >=2.00h 且无开口防火隔墙（废止开乙级防火门）；§7.1.13 要求前室内非消防电梯防火性能不低于消防电梯"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "stair.rect_create",
+      "space.create",
+      "opening.create",
+      "document.readback"
+    ],
+    "gap_note": "前室使用面积与短边可由 space.create / 墙体几何回读，但建筑防火高度、剪刀梯属性及户门防火等级须由项目语义提供。"
+  },
+  "tests_ref": "tests/boundary/FIRE-STAIR-001.cases.json"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "09J801@2009#4.3.6",
+  "source_id": "atlas_09j801_hd",
+  "standard_code": "09J801",
+  "unified_id": "GJBT-1117",
+  "version": "2009",
+  "standard_title": "民用建筑工程建筑施工图设计深度图样",
+  "effective_date": "2009-12-01",
+  "mandatory": false,
+  "chapter": "4",
+  "chapter_title": "设计图纸 / 4.3 剖面图",
+  "clause": "4.3.6",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/09J801_民用建筑工程建筑施工图设计深度图样(高清).pdf",
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "size_bytes": 7349953,
+    "total_pdf_pages": 62,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [31],
+    "atlas_pages": ["31"],
+    "page_offset_formula": "atlas_page = pdf_page",
+    "cross_page_break": null
+  },
+  "full_text_verbatim": "4.3.6 剖面图。\n1 剖视位置应选在层高不同、层数不同、内外部空间比较复杂、具有代表性的部位；建筑空间局部不同处以及平面、立面均表达不清的部位，可绘制局部剖面。\n2 墙、柱、轴线和轴线编号；\n3 剖切到或可见的主要结构和建筑构造部件，如室外地面、底层地（楼）面、地坑、地沟、各层楼板、夹层、平台、吊顶、屋架、屋顶、出屋顶烟囱、天窗、挡风板、檐口、女儿墙、爬梯、门、窗、外遮阳构件、楼梯、台阶、坡道、散水、平台、阳台、雨篷、洞口及其他装修等可见的内容；\n4 高度尺寸。\n外部尺寸：门、窗、洞口高度、层间高度、室内外高差、女儿墙高度、阳台栏杆高度、总高度；\n内部尺寸：地坑（沟）深度、隔断、内窗、洞口、平台、吊顶等；\n5 标高。主要结构和建筑构造部件的标高，如室内地面、楼面（含地下室）、雨篷、吊顶、屋面板、屋面檐口、女儿墙顶、高出屋面的建筑物、构筑物及其他屋面特殊构件等的标高，室外地面标高。\n6 节点构造详图索引号；\n7 图纸名称、比例。",
+  "supplement_highlights": [
+    "4.3.3 外部竖向三道尺寸：第一道各层门窗洞高度及与楼面关系尺寸；第二道层高尺寸（含地下室）及层数和标高；第三道建筑总高度（及出屋面构筑物高度）；并标室外地坪、楼地面、女儿墙顶与屋顶最高处标高。",
+    "4.3.5 应标注顶棚净高、特殊用房及机房梁下皮高度、楼梯梯段和休息平台下通行人时净高标高。"
+  ],
+  "rule_ids": ["DEPTH-SECT-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 200 DPI L/R split renders of PDF p.31 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/09j801_depth_index.json",
+      "semantic_or_numeric_diff_count": 1,
+      "diffs_found": [
+        "【漏字修复】旧索引 4.3.6 第7款受水印遮挡被截断为 '7 图纸名称、'，漏掉 '比例。'；原图 p.31 实核完整原文为 '7 图纸名称、比例。'"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

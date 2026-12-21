@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "CIV-DOOR-002",
+  "title": "民建厕浴间隔间最小平面尺寸（内/外开门）、门外开启通道净距、视线遮挡与医院厕位门闩（GB 50352-2019 §6.6）",
+  "status": "approved",
+  "canonical_clause_id": "GB 50352-2019@2019#6.6.4",
+  "canonical_clause_ids": [
+    "GB 50352-2019@2019#6.6.3(2)",
+    "GB 50352-2019@2019#6.6.4",
+    "GB 50352-2019@2019#6.6.5(6)",
+    "GB 50352-2019@2019#6.6.5(7)",
+    "GB 50352-2019@2019#6.6.5(8)"
+  ],
+  "clause_card_ref": "data/clauses/gb50352_2019_6_6_3_to_6_6_5.json",
+  "source": {
+    "source_id": "gb50352_2019",
+    "doc_code": "GB 50352-2019",
+    "version": "2019",
+    "clause": "§6.6.3(2)、§6.6.4（表 6.6.4）、§6.6.5(6)-(8)",
+    "pdf_pages": [
+      33,
+      34,
+      35
+    ],
+    "printed_pages": [
+      26,
+      27,
+      28
+    ],
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "建筑物设计 / 厕浴间 / 隔间平面尺寸与开启空间布置",
+  "scope": {
+    "building_category": "civil",
+    "check_modes": [
+      "stall_plan_dimensions",
+      "exterior_door_aisle_clearance",
+      "public_toilet_sightline_layout",
+      "toilet_door_min_clear_width_check"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑厕所和浴室隔间按开门方向（外开/内开）最小平面尺寸、医院患者厕位里外开启门闩、公共厕浴防视线干扰及隔间门外通道净距核验",
+    "out_of_scope": [
+      "residential_in_unit_bathroom_door_width（住宅套内卫生间门 >=700mm 归口 GB 55038-2025 §4.1.14 / RES-DOOR-001，本卡路由判 N/A）",
+      "industrial_building（工业建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "shower_outward_1100x1100_alternative（外开门淋浴隔间可采用 1000×1200mm 或 1100×1100mm）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "stall_min_dims_mm": {
+      "outward_squat": [
+        900,
+        1200
+      ],
+      "outward_seated": [
+        900,
+        1300
+      ],
+      "inward_squat": [
+        900,
+        1400
+      ],
+      "inward_seated": [
+        900,
+        1500
+      ],
+      "hospital_patient_outward": [
+        1100,
+        1500
+      ],
+      "accessible_outward_min_floor": [
+        1000,
+        1800
+      ],
+      "accessible_outward_standard": [
+        1500,
+        2000
+      ],
+      "shower_outward_option_a": [
+        1000,
+        1200
+      ],
+      "shower_outward_option_b": [
+        1100,
+        1100
+      ],
+      "shower_with_bench": [
+        1000,
+        1600
+      ]
+    },
+    "exterior_aisle_min_clearance_mm": {
+      "to_washbasin_inward": 1300,
+      "to_washbasin_outward": 1500,
+      "to_wall_or_stalls_or_urinal_inward": 1100,
+      "to_wall_or_stalls_or_urinal_outward": 1300
+    },
+    "cad_model_conversion": "实体隔间净宽/净深与通道净距在 CAD 1:1 模型空间按 mm 实测（0.9m=900mm, 1.1m=1100mm, 1.3m=1300mm, 1.5m=1500mm）。"
+  },
+  "evidence_required": [
+    "building_category",
+    "check_mode",
+    "stall_type_if_stall_mode",
+    "stall_width_mm_if_stall_mode",
+    "stall_depth_mm_if_stall_mode",
+    "latch_openable_both_sides_if_hospital_patient",
+    "door_swing_direction_if_aisle_mode",
+    "opposite_element_type_if_aisle_mode",
+    "aisle_clear_distance_mm_if_aisle_mode",
+    "sightline_screened_if_sightline_mode"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' -> N/A；若 check_mode == 'toilet_door_min_clear_width_check' 且 building_subtype == 'residential_in_unit' -> N/A（转 RES-DOOR-001）",
+    "step_2_door_width_honesty": "若 check_mode == 'toilet_door_min_clear_width_check'（公建或无障碍厕浴门净宽）-> REVIEW（GB 50352-2019 §6.6/§6.11 原文无厕浴门通行净宽数值，无障碍须查缺失原件 GB 55019-2021）",
+    "step_3_stall_dims": "若 check_mode == 'stall_plan_dimensions'：缺失 stall_type/width/depth（或医院患者隔间缺失 latch_openable_both_sides）-> REVIEW；按表 6.6.4 校验宽深及医院门闩要求（无障碍隔间低于 1000×1800 -> FAIL，满足 1000×1800 但 <1500×2000 须结合 GB 55019-2021 返回 REVIEW），满足返 PASS，否则 FAIL",
+    "step_4_aisle_clearance": "若 check_mode == 'exterior_door_aisle_clearance'：缺失 door_swing_direction / opposite_element_type / aisle_clear_distance_mm -> REVIEW；按 §6.6.5(6)-(8) 比对阈值（对洗手盆 内1300/外1500，对墙/双排/小便器 内1100/外1300），>= 返 PASS，< 返 FAIL",
+    "step_5_sightline": "若 check_mode == 'public_toilet_sightline_layout'：缺失 sightline_screened -> REVIEW；true -> PASS，false -> FAIL"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁在 GB 50352-2019 §6.6 或 §6.11 名义下编造公共厕浴门最小通行净宽数值（已核原图 p.33-35、p.43，全文无此数值）",
+      "严禁将“隔间宽 0.90m”误当成“厕位门净宽”或将内开门深 1.4/1.5m 套用外开门深 1.2/1.3m"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55019-2021（p.7,12,14-15）已核销并落地 ACC-TOILET-001；一般民建厕浴仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§2.5.4(1)",
+          "§3.1.2",
+          "§3.1.3",
+          "§3.2.1-3.2.4"
+        ],
+        "pdf_pages": [
+          7,
+          12,
+          14,
+          15
+        ],
+        "printed_pages": [
+          4,
+          9,
+          11,
+          12
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55019-2021 已填补无障碍厕浴门净宽缺口：新建 >=900mm、改造 >=800mm（§2.5.4(1)），独立无障碍厕所 >=4.00m² 仅限外开或推拉门（§3.2.3），无障碍厕位 >=1.80×1.50m 且内部 >=Φ1.50m 回转空间（§3.2.2），已独立建卡 ACC-TOILET-001"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "opening.create",
+      "wall.create",
+      "document.readback"
+    ],
+    "gap_note": "可读取隔间墙线与门开启方向，但洁具定位（蹲/坐便/小便器外沿）与门闩里外开启五金需详图与说明证据。"
+  },
+  "tests_ref": "tests/boundary/CIV-DOOR-002.cases.json"
+}

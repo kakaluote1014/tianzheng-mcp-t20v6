@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "FIRE-DIST-001",
+  "title": "住宅建筑直通疏散走道户门至最近安全出口直线疏散距离（表 5.5.29）",
+  "status": "approved",
+  "canonical_clause_id": "18J811-1@2018#5.5.29",
+  "clause_card_ref": "data/clauses/atlas_18j811_1_2018_5_5_29.json",
+  "source": {
+    "source_id": "atlas_18j811_1",
+    "doc_code": "18J811-1",
+    "underlying_standard_code": "GB 50016-2014(2018)",
+    "version": "2018",
+    "clause": "§5.5.29（表 5.5.29 及注1–4）",
+    "pdf_pages": [
+      158
+    ],
+    "atlas_pages": [
+      "5-91"
+    ],
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory_in_2018_original": true,
+  "category": "建筑防火 / 住宅安全疏散距离",
+  "scope": {
+    "building": "residential",
+    "distance_type": "unit_door_to_nearest_exit"
+  },
+  "scope_notes": {
+    "applies_to": "住宅建筑直通疏散走道的户门至最近安全出口最大直线距离（区分单多层/高层、耐火等级、双安全出口间 vs 袋形走道、自喷/敞开外廊/敞开楼梯间修正）",
+    "out_of_scope": [
+      "public_or_industrial_building（公建/厂房疏散距离另按 §5.5.17/表5.5.17 核验，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "full_sprinkler_plus_25_percent（表5.5.29 注3：全部设自喷可按表值增加 25%，即 1.25x）",
+    "open_exterior_corridor_plus_5m（表5.5.29 注1：开向敞开式外廊增加 5m，按 p.158 图示2 设自喷时为 1.25x + 5）",
+    "open_stairwell_deduction（表5.5.29 注2：至最近敞开楼梯间时，双出口间减 5m、袋形走道减 2m，设自喷时为 1.25x - 5 或 1.25x - 2）"
+  ],
+  "measurement": {
+    "unit": "m",
+    "base_table_m": {
+      "single_multi_between_two_exits": {
+        "grade_1_2": 40,
+        "grade_3": 35,
+        "grade_4": 25
+      },
+      "single_multi_dead_end": {
+        "grade_1_2": 22,
+        "grade_3": 20,
+        "grade_4": 15
+      },
+      "high_rise_between_two_exits": {
+        "grade_1_2": 40
+      },
+      "high_rise_dead_end": {
+        "grade_1_2": 20
+      }
+    },
+    "formula": "limit_m = base_m * (1.25 if has_full_sprinkler else 1.0) + (5 if is_open_exterior_corridor else 0) - (5 if (nearest_exit_is_open_stair and corridor_position=='between_two_exits') else (2 if (nearest_exit_is_open_stair and corridor_position=='dead_end') else 0))",
+    "cad_model_conversion": "平面直线路径长度由 CAD 1:1 模型空间 mm 换算为 m（dist_m = dist_mm / 1000）。"
+  },
+  "evidence_required": [
+    "residential_height_class",
+    "fire_resistance_grade",
+    "corridor_position",
+    "has_full_sprinkler",
+    "is_open_exterior_corridor",
+    "nearest_exit_is_open_stair",
+    "measured_distance_m"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 distance_type != 'unit_door_to_nearest_exit' -> N/A",
+    "step_2_evidence": "若上述 7 项证据任一缺失 -> REVIEW",
+    "step_3_calc": "查表得 base_m（高层仅允许 grade_1_2，否则 FAIL）；按 p.158 图示顺序计算 limit_m；measured_distance_m <= limit_m -> PASS，否则 FAIL"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁颠倒自喷 1.25 与外廊 +5m / 敞开楼梯 -5m/-2m 的运算顺序（p.158 图示2/3 明确先乘 1.25 再加减 5m/2m，不可写成 (x+5)*1.25）",
+      "严禁把高层袋形走道限值（20m）与单多层一二级袋形走道限值（22m）混淆"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_against_current_mandatory_codes",
+    "missing_local_sources": [],
+    "note": "已对照本地官方原件 GB 55037-2022.pdf（p.37, 43）核销：无数值冲突，表 5.5.29 继续作为有效工程量化依据。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§7.1.3",
+          "§7.3.1"
+        ],
+        "pdf_pages": [
+          37,
+          43
+        ],
+        "printed_pages": [
+          33,
+          39
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §7.1.3 与 §7.3/§7.4 均未列疏散距离数值表（仅 §7.3.1 保留单出口触发 15m/10m、§7.1.18 保留汽车库 45m/60m）；GB 50016 表5.5.29 住宅疏散距离数值继续作为非冲突工程支撑有效"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "opening.create",
+      "stair.rect_create",
+      "document.readback"
+    ],
+    "gap_note": "平面直线距可离线从户门至安全出口坐标测算，但自喷、耐火等级与敞开外廊属性须由项目元数据提供。"
+  },
+  "tests_ref": "tests/boundary/FIRE-DIST-001.cases.json"
+}

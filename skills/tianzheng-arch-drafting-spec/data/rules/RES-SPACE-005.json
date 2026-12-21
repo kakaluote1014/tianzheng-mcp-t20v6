@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-SPACE-005",
+  "title": "住宅阳台与公共临空部位防护栏杆净高、防攀登与竖杆净距",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.15(1)",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#4.1.15(1)",
+    "GB 55038-2025@2025#4.2.8(1)",
+    "GB 55038-2025@2025#4.2.8(2)"
+  ],
+  "clause_card_refs": [
+    "data/clauses/gb55038_2025_4_1_15.json",
+    "data/clauses/gb55038_2025_4_2_8.json"
+  ],
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.1.15 第1款、§4.2.8 第1–2款",
+    "pdf_pages": [13, 14, 16],
+    "printed_pages": [10, 11, 13],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 临空安全防护 / 阳台与公共栏杆",
+  "scope": {
+    "building": "residential",
+    "locations": ["balcony", "exterior_corridor", "indoor_gallery", "lightwell", "exterior_stair", "accessible_roof"]
+  },
+  "scope_notes": {
+    "applies_to": "住宅阳台及外廊、室内回廊、内天井、室外楼梯、上人屋面等临空部位防护栏杆",
+    "out_of_scope": [
+      "inaccessible_roof（不上人屋面，不适用 §4.2.8 上人屋面条款，判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [],
+  "measurement": {
+    "unit": "mm",
+    "metrics": {
+      "railing_clear_height_mm": "防护栏杆净高 >= 1200mm（不再区分建筑高度 <24m 或 >=24m）",
+      "vertical_bar_clear_spacing_mm": "竖向杆件间净距 <= 110mm（当采用竖向杆件栏杆时）",
+      "anti_climb_measures_provided": "防攀登措施必须具备",
+      "anti_fall_object_measures_provided": "公共临空部位（§4.2.8）须具备防止物品坠落措施"
+    },
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（1.20m = 1200mm，0.11m = 110mm）。"
+  },
+  "thresholds": {
+    "railing_clear_height_min_mm": 1200,
+    "vertical_bar_clear_spacing_max_mm": 110
+  },
+  "evidence_required": [
+    "location",
+    "railing_clear_height_mm",
+    "anti_climb_measures_provided",
+    "has_vertical_bars",
+    "vertical_bar_clear_spacing_mm_if_vertical_bars",
+    "anti_fall_object_measures_provided_if_public_open_edge"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 location 不在适用集合 -> N/A",
+    "step_2_evidence": "若 railing_clear_height_mm / anti_climb_measures_provided / has_vertical_bars 任一缺失 -> REVIEW；若 has_vertical_bars == true 且 vertical_bar_clear_spacing_mm 缺失 -> REVIEW；若 location != 'balcony' 且 anti_fall_object_measures_provided 缺失 -> REVIEW",
+    "step_3_checks": "若 railing_clear_height_mm < 1200 或 anti_climb_measures_provided == false 或 (has_vertical_bars == true 且 vertical_bar_clear_spacing_mm > 110) 或 (location != 'balcony' 且 anti_fall_object_measures_provided == false) -> FAIL；否则 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁沿用旧规范 GB 50352-2019 §6.7.3 低多层 <24m 1050mm、高层 >=24m 1100mm 的分档栏杆高度：GB 55038-2025 住宅阳台与公共临空栏杆一律 >= 1200mm",
+      "严禁用栏杆轴心距替代竖向杆件间“净距 <= 110mm”"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 55038-2025 直接升级覆写 GB 50352-2019 §6.7.3；与缺失原件 GB 55031-2022 的交叉核销保持 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["document.readback"],
+    "gap_note": "二维平面图无法直接回读栏杆净高、竖杆净距及防攀登构造，须由栏杆大样详图/立剖面参数提供证据。"
+  },
+  "tests_ref": "tests/boundary/RES-SPACE-005.cases.json"
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-ELEV-001",
+  "title": "消防电梯设置条件、前室使用面积/短边/乙级防火门与载重/运行时间/每层停靠（18J811-1 §7.3.1, §7.3.5, §7.3.8）",
+  "canonical_clause_id": "18J811-1@2018#7.3.1",
+  "canonical_clause_ids": [
+    "18J811-1@2018#7.3.1",
+    "18J811-1@2018#7.3.5",
+    "18J811-1@2018#7.3.8"
+  ],
+  "clause_card_ref": "data/clauses/atlas_18j811_1_2018_7_3_1_5_8.json",
+  "source": {
+    "source_id": "atlas_18j811_1",
+    "doc_code": "18J811-1",
+    "underlying_standard_code": "GB 50016-2014(2018)",
+    "version": "2018",
+    "clause": "§7.3.1（原强条）、§7.3.5（引语及2–4款原强条）、§7.3.8（真页 p.214 / 7-17）",
+    "pdf_pages": [
+      211,
+      213,
+      214
+    ],
+    "atlas_pages": [
+      "7-14",
+      "7-16",
+      "7-17"
+    ],
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory_in_2018_original": true,
+  "category": "灭火救援设施 / 消防电梯 / 设置门槛、前室与运行参数",
+  "scope": {
+    "building_types": [
+      "residential",
+      "public_class_1",
+      "public_class_2",
+      "elderly_care",
+      "underground"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "触发 §7.3.1 设置条件的建筑（住宅 >33m、一类高层公建、>32m 二类高层公建、>=5 层且 >3000m² 老年人照料设施、设消防电梯建筑的地下室、埋深 >10m 且 >3000m² 地下建筑）的消防电梯配置、前室面积/短边/乙级防火门与运行参数（每层停靠、载重 >=800kg、运行时间 <=60s、防水/按钮/不燃装修/对讲电话）",
+    "out_of_scope": [
+      "building_below_fire_elevator_threshold（未触发 §7.3.1 设置条件，如 28m 住宅且无超标地下室，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "warehouse_corridor_coldstorage_silo_no_anteroom（§7.3.5：仓库连廊、冷库穿堂或谷物筒仓工作塔内的消防电梯可不设前室）",
+    "ground_floor_direct_or_30m_corridor（§7.3.5(1)：前室在首层可直通室外或经长度 <=30m 的通道通向室外）"
+  ],
+  "measurement": {
+    "unit": "m_m2_kg_s",
+    "trigger_thresholds": {
+      "residential_height_gt_m": 33.0,
+      "public_class_2_height_gt_m": 32.0,
+      "elderly_care_floors_ge_and_area_gt_m2": [
+        5,
+        3000.0
+      ],
+      "other_underground_depth_gt_m_and_area_gt_m2": [
+        10.0,
+        3000.0
+      ]
+    },
+    "anteroom_min_usable_area_m2": {
+      "independent": 6.0,
+      "shared_residential": 6.0,
+      "shared_public_or_highrise_factory": 10.0,
+      "shared_residential_scissor_stair": 12.0
+    },
+    "anteroom_min_short_side_m": 2.4,
+    "ground_floor_corridor_max_length_m": 30.0,
+    "min_rated_load_kg": 800,
+    "max_run_time_s": 60,
+    "cad_model_conversion": "前室使用面积在 CAD 1:1 模型空间按净内轮廓 mm²/1e6 计算 m²，短边按净距 >=2400mm 校验。"
+  },
+  "evidence_required": [
+    "building_type",
+    "building_height_m_or_depth_m",
+    "floors_and_total_area_m2_if_elderly_or_underground",
+    "has_fire_elevator_per_zone",
+    "anteroom_type",
+    "anteroom_usable_area_m2",
+    "anteroom_short_side_m",
+    "anteroom_door_type",
+    "stops_every_floor",
+    "rated_load_kg",
+    "run_time_1f_to_top_s",
+    "waterproof_firefighter_switch_noncombustible_intercom_ok"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_trigger": "先按 §7.3.1 判定是否触发消防电梯设置条件：不触发 -> N/A；缺少判断触发所需的建筑高度/埋深/面积 -> REVIEW",
+    "step_2_presence_and_anteroom": "若触发设置：has_fire_elevator_per_zone == false -> FAIL；若非豁免工业特种位置，校验前室使用面积（独6/住合6/公合10/住剪刀合12m²）、短边 >=2.4m、门为 FM乙 且非卷帘；缺失前室或运行参数 -> REVIEW",
+    "step_3_performance": "校验 stops_every_floor == true、rated_load_kg >= 800、run_time_1f_to_top_s <= 60、防水/消防员按钮/不燃装修/对讲电话齐全；任一不满足返 FAIL，全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁将住宅与剪刀楼梯间三合一合用前室按 6.0m² 或 10.0m² 放行（p.213 明确住宅剪刀梯共用前室须 >=12.0m² 且短边 >=2.4m）",
+      "严禁使用防火卷帘替代前室乙级防火门，或仅在偶数/奇数层停靠而跳过部分楼层"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_against_current_mandatory_codes",
+    "missing_local_sources": [],
+    "note": "已对照本地官方原件 GB 55037-2022.pdf（p.9-11）核销完毕，现行覆写差异已登记。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§2.2.6",
+          "§2.2.8",
+          "§2.2.9",
+          "§2.2.10"
+        ],
+        "pdf_pages": [
+          9,
+          10,
+          11
+        ],
+        "printed_pages": [
+          5,
+          6,
+          7
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §2.2.6 新增 >32m 丙类高层厂房与 >32m 封闭/半封闭汽车库强制设消防电梯；§2.2.8(3) 禁防火玻璃墙替代 2.00h 隔墙（货梯兼消防电梯特例允许卷帘）；§2.2.9 收紧井道机房隔墙为 >=2.00h 且无开口（废止开甲级门）；§2.2.10 新增 IPX5 防水等级、首层明显标识与轿厢视频监控终端，并删 60s 运行时间强条"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "wall.create",
+      "opening.create",
+      "document.readback"
+    ],
+    "gap_note": "平面可核查前室使用面积、短边 >=2.4m 与 FM乙门，但载重 >=800kg、<=60s 运行时间、每层停靠与不燃装修须结合电梯选型表与机电说明。"
+  },
+  "tests_ref": "tests/boundary/FIRE-ELEV-001.cases.json"
+}

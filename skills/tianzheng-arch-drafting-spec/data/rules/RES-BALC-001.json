@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-BALC-001",
+  "title": "住宅阳台有组织排水防水、花盆防坠、毗连分户隔板与封闭阳台高差（与 RES-SPACE-005 互补）",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.15(3)",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#4.1.15(2)",
+    "GB 55038-2025@2025#4.1.15(3)",
+    "GB 55038-2025@2025#4.1.15(4)",
+    "GB 55038-2025@2025#4.1.15(5)",
+    "GB 55038-2025@2025#4.1.12",
+    "GB 55038-2025@2025#4.2.10(1)"
+  ],
+  "clause_card_ref": "data/clauses/gb55038_2025_4_1_15_2_5_and_4_2_10.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.1.15 第2–5款、§4.1.12、§4.2.10 第1款",
+    "pdf_pages": [13, 14, 16],
+    "printed_pages": [10, 11, 13],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "居住空间 / 住宅阳台 / 排水防水、防坠与分户隔板",
+  "scope": {
+    "building_category": "residential",
+    "balcony_present": true
+  },
+  "scope_notes": {
+    "applies_to": "设有阳台的住宅项目：开敞式阳台有组织排水与防水措施、放洗衣机阳台地面有组织排水与防水层、有置物/花盆设施的栏杆防坠措施、毗连阳台分户隔板、以及封闭阳台与相邻地面高差 <=15mm 斜坡过渡",
+    "out_of_scope": [
+      "no_balcony_or_non_residential（无阳台户型或非住宅建筑，判 N/A）",
+      "balcony_railing_height_1200mm_check（阳台栏杆净高 >=1200mm 与竖杆净距 <=110mm 已由 RES-SPACE-005 覆盖，判 N/A 避免重复）"
+    ]
+  },
+  "exceptions": [
+    "open_balcony_rainwater_riser_allowed（§4.2.10(1)：开敞式阳台允许设置雨水立管，不要求强行移入公共空间）",
+    "enclosed_balcony_without_washer_no_mandatory_4_1_15_3_4_trigger（不放洗衣机的封闭阳台不触发 §4.1.15(3)/(4) 开敞或洗衣机排水防水强制，但须满足 §4.1.12 <=15mm 高差与斜坡过渡）"
+  ],
+  "measurement": {
+    "unit": "mm_and_boolean",
+    "enclosed_balcony_max_floor_diff_mm": 15,
+    "open_balcony_requirements": "has_organized_drainage == true 且 has_waterproofing == true",
+    "washer_balcony_requirements": "has_organized_drainage == true 且 has_floor_waterproof_layer == true（并联动 §7.1.7 水封 >=50mm 与 §7.1.8 污废不排入雨水立管）",
+    "adjacent_unit_partition": "is_adjacent_to_other_unit_balcony == true 时须 has_inter_unit_partition == true",
+    "planter_anti_drop": "has_planter_or_shelf == true 时须 has_anti_drop_measure == true",
+    "cad_model_conversion": "封闭阳台与室内高差在剖面/节点详图中按 1:1 实体 mm 计量（0.015m = 15mm）。"
+  },
+  "evidence_required": [
+    "building_category",
+    "balcony_present",
+    "check_mode",
+    "balcony_type",
+    "has_washing_machine",
+    "has_organized_drainage_if_open_or_washer",
+    "has_waterproofing_if_open_or_washer",
+    "enclosed_floor_diff_mm_and_slope_if_enclosed",
+    "is_adjacent_to_other_unit_balcony",
+    "has_inter_unit_partition_if_adjacent",
+    "has_planter_or_shelf",
+    "has_anti_drop_measure_if_planter"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'residential' 或 balcony_present == false 或 check_mode == 'railing_height_spacing' -> N/A",
+    "step_2_unregulated_subtopics": "若 check_mode in ['balcony_connecting_door_width', 'balcony_waterstop_curb_height', 'cold_region_enclosure_mandate'] -> REVIEW（GB 55038-2025 原文未规定阳台连通门净宽、阳台反坎高度或严寒寒冷地区强制封闭要求，属 pending_source_verification）",
+    "step_3_core_checks": "若 balcony_type 缺失 -> REVIEW；开敞式阳台校验 has_organized_drainage 与 has_waterproofing（缺返 REVIEW，false 返 FAIL）；放洗衣机阳台校验 has_organized_drainage 与 has_floor_waterproof_layer（缺返 REVIEW，false 返 FAIL）；封闭阳台校验 enclosed_floor_diff_mm <= 15 且 has_slope_transition == true（缺返 REVIEW，超限或无斜坡返 FAIL）；毗连阳台须 has_inter_unit_partition == true；设花盆/置物设施须 has_anti_drop_measure == true；全部满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁把 GB 55038-2025 §4.1.9(4) 卫生间墙面防水翻起 0.25m 或 §4.1.9(1) 卫生间 1% 坡度编造为阳台反坎或阳台排水坡度条款",
+      "严禁在 GB 55038-2025 名义下编造“严寒寒冷地区住宅阳台必须封闭”或“阳台连通门净宽数值”"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022", "GB 55030-2022_waterproofing"],
+    "note": "§4.1.15(2)-(5) 与 §4.1.12 为现行全文强制 GB 55038-2025 原文已核；阳台反坎高度、阳台连通门及严寒地区封闭构造本地缺专项防水/节能通规原件，标 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["wall.create", "document.readback"],
+    "gap_note": "平面可核查毗连分户隔板实体，但有组织排水地漏、防水层做法、花盆防坠与 15mm 斜坡过渡须结合工程做法表与墙身详图。"
+  },
+  "tests_ref": "tests/boundary/RES-BALC-001.cases.json"
+}

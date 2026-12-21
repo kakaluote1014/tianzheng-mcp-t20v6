@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-RESCUE-001",
+  "title": "消防车登高操作场地布置/长宽/距外墙/坡度与消防救援窗尺寸/间距/数量（18J811-1 §7.2.1, §7.2.2, §7.2.5）",
+  "canonical_clause_id": "18J811-1@2018#7.2.2",
+  "canonical_clause_ids": [
+    "18J811-1@2018#7.2.1",
+    "18J811-1@2018#7.2.2(1)",
+    "18J811-1@2018#7.2.2(2)",
+    "18J811-1@2018#7.2.2(3)",
+    "18J811-1@2018#7.2.2(4)",
+    "18J811-1@2018#7.2.5"
+  ],
+  "clause_card_ref": "data/clauses/atlas_18j811_1_2018_7_2_1_2_5.json",
+  "source": {
+    "source_id": "atlas_18j811_1",
+    "doc_code": "18J811-1",
+    "underlying_standard_code": "GB 50016-2014(2018)",
+    "version": "2018",
+    "clause": "§7.2.1（原强条）、§7.2.2（1–3款原强条）、§7.2.5",
+    "pdf_pages": [
+      205,
+      209,
+      210
+    ],
+    "atlas_pages": [
+      "7-8",
+      "7-12",
+      "7-13"
+    ],
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory_in_2018_original": true,
+  "category": "总图与灭火救援 / 登高操作场地与消防救援窗",
+  "scope": {
+    "check_modes": [
+      "ladder_truck_pad",
+      "fire_rescue_window"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "高层建筑消防车登高操作场地（裙房进深 <=4m、单块长宽 >=15×10m [H>50m 为 >=20×10m]、无障碍物/车库出入口、距外墙 5~10m、坡度 <=3%、H<=50m 分段间隔 <=30m）及建筑消防救援窗（净高 >=1.0m、净宽 >=1.0m、下沿距地 <=1.2m、间距 <=20m、每防火分区 >=2 个、易破碎玻璃+室外明显标志）",
+    "out_of_scope": [
+      "single_or_multi_story_no_ladder_pad（非高层建筑不触发高层消防车登高操作场地 §7.2.1–7.2.2，判 N/A；但其外墙救援窗仍按适用规定核验）"
+    ]
+  },
+  "exceptions": [
+    "height_le_50m_segmented_pad_allowed（§7.2.1 第2段：建筑高度 <=50m 且连续布置确有困难时，可间隔布置，间隔 <=30m 且总长仍满足要求）"
+  ],
+  "measurement": {
+    "unit": "m_and_percent",
+    "podium_max_depth_m": 4.0,
+    "pad_min_width_m": 10.0,
+    "pad_min_length_m": {
+      "height_le_50m": 15.0,
+      "height_gt_50m": 20.0
+    },
+    "pad_distance_to_wall_range_m": [
+      5.0,
+      10.0
+    ],
+    "pad_max_slope_pct": 3.0,
+    "segmented_pad_max_gap_m": 30.0,
+    "rescue_window_min_clear_height_m": 1.0,
+    "rescue_window_min_clear_width_m": 1.0,
+    "rescue_window_max_sill_m": 1.2,
+    "rescue_window_max_spacing_m": 20.0,
+    "rescue_window_min_count_per_zone": 2,
+    "cad_model_conversion": "场地长宽/距外墙/裙房进深在总平面按 m 计量；救援窗净高/净宽/窗台下沿在建筑立面与门窗大样按 mm 计量（1.0m=1000mm, 1.2m=1200mm）。"
+  },
+  "evidence_required": [
+    "check_mode",
+    "is_high_rise_if_pad",
+    "building_height_m_if_pad",
+    "pad_length_m_and_width_m_if_pad",
+    "podium_depth_m_if_pad",
+    "pad_distance_to_wall_m_if_pad",
+    "pad_slope_pct_if_pad",
+    "has_obstacles_or_garage_exit_between_pad_and_wall_if_pad",
+    "is_segmented_and_gap_m_if_pad",
+    "window_clear_height_m_and_width_m_if_window",
+    "window_sill_height_m_if_window",
+    "window_spacing_m_and_count_per_zone_if_window",
+    "window_breakable_and_marked_if_window"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 check_mode == 'ladder_truck_pad' 且 is_high_rise == false -> N/A",
+    "step_2_pad": "若 check_mode == 'ladder_truck_pad'：缺失建筑高度/场地长宽/距外墙/坡度/障碍物 -> REVIEW；裙房进深 >4.0m、H>50m 时分段布置或场地长 <20m、H<=50m 时场地长 <15m 或分段间隔 >30m、宽 <10m、距外墙 <5.0m 或 >10.0m、坡度 >3.0%、有障碍物或车库出入口 -> FAIL；全满足返 PASS",
+    "step_3_window": "若 check_mode == 'fire_rescue_window'：核心字段任一缺失 -> REVIEW；净高 <1.0m 或净宽 <1.0m 或下沿 >1.2m 或间距 >20.0m 或每防火分区数量 <2 或未设易碎玻璃/室外明显标志 -> FAIL；全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁用窗口名义洞口尺寸 1000×1000mm 替代窗口净宽/净高 >=1.0m（扣框扇后实际净尺寸会小于 1.0m）",
+      "严禁在场地与建筑之间布置地下车库出入口或雨篷挑檐 >4m 而不计入净距控制"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_against_current_mandatory_codes",
+    "missing_local_sources": [],
+    "note": "已对照本地官方原件 GB 55037-2022.pdf（p.8-9, 15）核销完毕，现行覆写差异已登记。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§2.2.2",
+          "§2.2.3",
+          "§3.4.6",
+          "§3.4.7"
+        ],
+        "pdf_pages": [
+          8,
+          9,
+          15
+        ],
+        "printed_pages": [
+          4,
+          5,
+          11
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §2.2.3 救援口扩至含住宅建筑、有外窗建筑自第3层起每层设、利用门时净宽 >=0.8m、改用安全玻璃、室内外永久性明显标志（删 20m 间距与 1.2m 窗台高强条）；§3.4.6-3.4.7 保留裙房进深 <=4m 并禁架空高压电线，场地尺寸/距墙 5-10m/坡度 <=3% 转为性能化（原数值留存 GB 50016 支撑）"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "opening.create",
+      "document.readback"
+    ],
+    "gap_note": "总图登高操作场地长宽/坡度/裙房进深及救援窗扣除框扇后的净尺寸与三角形标志须总图+立面联合核验。"
+  },
+  "tests_ref": "tests/boundary/FIRE-RESCUE-001.cases.json"
+}

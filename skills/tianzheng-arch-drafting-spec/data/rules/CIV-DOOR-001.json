@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "CIV-DOOR-001",
+  "title": "民建门不跨越变形缝、门斗最小间距（>= 800mm）与旋转门/电动门疏散限制",
+  "status": "approved",
+  "canonical_clause_id": "GB 50352-2019@2019#6.11.9(7)",
+  "canonical_clause_ids": [
+    "GB 50352-2019@2019#6.11.9(4)",
+    "GB 50352-2019@2019#6.11.9(7)",
+    "GB 50352-2019@2019#6.11.9(8)"
+  ],
+  "clause_card_ref": "data/clauses/gb50352_2019_6_11_9.json",
+  "source": {
+    "source_id": "gb50352_2019",
+    "doc_code": "GB 50352-2019",
+    "version": "2019",
+    "clause": "§6.11.9 第4/7/8款",
+    "pdf_pages": [
+      43
+    ],
+    "printed_pages": [
+      36
+    ],
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "建筑物设计 / 门窗 / 门变形缝、门斗与旋转电动门限制",
+  "scope": {
+    "building_category": "civil",
+    "door_checks": [
+      "expansion_joint_crossing",
+      "vestibule_simultaneous_open_gap",
+      "revolving_or_electric_door_evacuation_and_adjacent_swing_check"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑门扇开启跨越变形缝限制、门斗两道门同时开启净距（>= 800mm）及旋转门/电动门不得作疏散门",
+    "out_of_scope": [
+      "industrial_building（工业建筑超出 GB 50352-2019 范围，判 N/A）",
+      "no_vestibule_and_no_joint_and_standard_non_evac_door（无变形缝、无门斗且非旋转/电动门的常规非疏散门，按实际核查项判 PASS 或 N/A）"
+    ]
+  },
+  "exceptions": [
+    "accessible_vestibule_requires_gb55019_check（§6.11.9(8) 明确“当有无障碍要求时，应符合现行无障碍设计规范”，因本地缺 GB 55019-2021 官方原件，无障碍门斗返回 REVIEW / pending_source_verification）",
+    "revolving_or_electric_door_adjacent_swing_door_pending_source（经核对 GB 50352-2019 p.43 原图，§6.11.9 仅规定“旋转门、电动门不应作为疏散门”，并未载明“旋转门/电动门旁应另设平开门”；该项须待补 GB 55031-2022 / GB 55019-2021 原件核销，非疏散旋转/电动门是否需旁设平开门统一返回 REVIEW）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "expansion_joint": "door_swing_crosses_expansion_joint == false",
+    "vestibule_gap": "门扇同时开启时两道门之间的最小净距 vestibule_open_leaves_gap_mm >= 800mm（普通无障碍不要求情形）",
+    "revolving_or_electric_door": "不得作为疏散门（is_evacuation_door == true 且为旋转/电动门 -> FAIL）；非疏散旋转/电动门“旁设平开门”因原件缺失标 pending_source_verification -> REVIEW",
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（0.8m = 800mm）。"
+  },
+  "thresholds": {
+    "vestibule_open_leaves_gap_min_mm": 800
+  },
+  "evidence_required": [
+    "building_category",
+    "door_swing_crosses_expansion_joint",
+    "has_vestibule",
+    "has_accessibility_requirement_if_vestibule",
+    "vestibule_open_leaves_gap_mm_if_vestibule",
+    "is_revolving_or_electric_door",
+    "is_evacuation_door_if_revolving_or_electric"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' -> N/A",
+    "step_2_joint": "若 door_swing_crosses_expansion_joint 缺失 -> REVIEW；若 == true -> FAIL",
+    "step_3_vestibule": "若 has_vestibule 缺失 -> REVIEW；若 == true：缺失 has_accessibility_requirement 或 vestibule_open_leaves_gap_mm -> REVIEW；若 has_accessibility_requirement == true -> REVIEW（pending_source_verification: 缺 GB 55019-2021）；若 vestibule_open_leaves_gap_mm < 800 -> FAIL",
+    "step_4_revolving_electric": "若 is_revolving_or_electric_door 缺失 -> REVIEW；若 == true：缺失 is_evacuation_door -> REVIEW；若 is_evacuation_door == true -> FAIL；若 is_evacuation_door == false -> REVIEW（pending_source_verification: 旋转/电动门旁设平开门条款未见于 GB 50352-2019 p.43，待补 GB 55031-2022/GB 55019-2021 核销）",
+    "step_5_pass": "以上全部通过 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁编造“GB 50352-2019 §6.11.9 规定旋转门/电动门旁须设平开门”：已逐字核对 PDF p.43 原图，该条仅禁止其作为疏散门，旁设平开门核销须待补 GB 55031-2022 / GB 55019-2021",
+      "严禁用门斗净深直接充当“两道门扇同时开启时两道门的间距”（若两门均向门斗内开启，须扣除两门扇开启半径！）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55019-2021（p.7）与 GB 55037-2022（p.38）已核销并填补无障碍门斗 1.50m 与禁旋转门缺口；仍缺 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§2.5.2",
+          "§2.5.4",
+          "§2.5.5",
+          "§2.5.7"
+        ],
+        "pdf_pages": [
+          7
+        ],
+        "printed_pages": [
+          4
+        ]
+      },
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§7.1.6",
+          "§7.1.7"
+        ],
+        "pdf_pages": [
+          38
+        ],
+        "printed_pages": [
+          34
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55019-2021 §2.5.2 明确无障碍通道不应使用旋转门（故旁设独立无障碍平开/自动门为强制要求）；§2.5.7 明确无障碍连续多道门除去门扇摆动空间后的净间距 >=1.50m（严于 GB 50352 §6.11.9(8) 的 0.80m）"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "opening.create",
+      "document.readback"
+    ],
+    "gap_note": "平面回读可计算相邻两门开启扫掠间距，但变形缝语义图层、无障碍要求属性与旋转/电动门类型标签须由上游提供。"
+  },
+  "tests_ref": "tests/boundary/CIV-DOOR-001.cases.json"
+}

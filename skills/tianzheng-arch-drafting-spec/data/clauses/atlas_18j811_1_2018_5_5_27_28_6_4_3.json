@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "18J811-1@2018#5.5.27",
+  "related_canonical_ids": ["18J811-1@2018#5.5.28", "18J811-1@2018#6.4.3"],
+  "source_id": "atlas_18j811_1",
+  "standard_code": "18J811-1",
+  "underlying_standard_code": "GB 50016-2014(2018)",
+  "version": "2018",
+  "standard_title": "《建筑设计防火规范》图示（按 GB 50016-2014(2018年版)编制）",
+  "mandatory_in_2018_original": true,
+  "is_bold_in_original": {"5.5.27": false, "5.5.28": false, "6.4.3": true},
+  "chapter": "5、6",
+  "chapter_title": "民用建筑 / 建筑构造",
+  "section": "5.5、6.4",
+  "section_title": "住宅疏散楼梯间形式与防烟楼梯间前室",
+  "clause": "5.5.27、5.5.28、6.4.3",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/18J811-1 《建筑设计防火规范》图示.pdf",
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "size_bytes": 98423847,
+    "total_pdf_pages": 276,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [154, 155, 156, 157, 178, 179],
+    "atlas_pages": ["5-87", "5-88", "5-89", "5-90", "6-17", "6-18"],
+    "page_offset_formula": "section_numbered",
+    "cross_page_break": null
+  },
+  "verified_clauses": {
+    "5.5.27": "住宅建筑的疏散楼梯设置应符合下列规定：\n1 建筑高度不大于21m的住宅建筑可采用敞开楼梯间；与电梯井相邻布置的疏散楼梯应采用封闭楼梯间，当户门采用乙级防火门时，仍可采用敞开楼梯间。\n2 建筑高度大于21m、不大于33m的住宅建筑应采用封闭楼梯间；当户门采用乙级防火门时，可采用敞开楼梯间。\n3 建筑高度大于33m的住宅建筑应采用防烟楼梯间。户门不宜直接开向前室，确有困难时，每层开向同一前室的户门不应大于3樘且应采用乙级防火门。",
+    "5.5.28": "住宅单元的疏散楼梯，当分散设置确有困难且任一户门至最近疏散楼梯间入口的距离不大于10m时，可采用剪刀楼梯间，但应符合下列规定：\n1 应采用防烟楼梯间。\n2 梯段之间应设置耐火极限不低于1.00h的防火隔墙。\n3 楼梯间的前室不宜共用；共用时，前室的使用面积不应小于6.0m²。\n4 楼梯间的前室或共用前室不宜与消防电梯的前室合用；楼梯间的共用前室与消防电梯的前室合用时，合用前室的使用面积不应小于12.0m²，且短边不应小于2.4m。",
+    "6.4.3(3)": "前室的使用面积：公共建筑、高层厂房（仓库），不应小于6.0m²；住宅建筑，不应小于4.5m²。与消防电梯间合用前室时，合用前室的使用面积：公共建筑、高层厂房（仓库），不应小于10.0m²；住宅建筑，不应小于6.0m²。（p.179 图示4注2：消防电梯前室短边宽度 L 应 ≥ 2.4m。）"
+  },
+  "rule_ids": ["FIRE-STAIR-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 150 DPI L/R split renders of PDF p.154-157, 178-179 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50016_18j811_index.json",
+      "diffs_found": [
+        "【重大遗漏修复】旧索引完全漏录了 §5.5.27（PDF p.154 / 5-87）与 §5.5.28（PDF p.155–157 / 5-88..5-90），并把 p.154–157 误划给 §5.5.26；本条文卡已据原图完整补齐",
+        "【关键澄清】住宅剪刀楼梯共用前室与消防电梯前室合用（三合一前室）位于 §5.5.28(4)（≥12.0m² 且短边 ≥2.4m），不在 §6.4.3 中；旧索引 6.4.3 亦漏录第 5–6 款"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55037-2022"]
+  }
+}

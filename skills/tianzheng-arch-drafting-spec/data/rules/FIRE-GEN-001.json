@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-GEN-001",
+  "title": "现行防火通规安全出口与疏散门核心强制要求（GB 55037-2022 §7.1.2–7.1.7, §7.3.1, §7.4.1–7.4.2 全文强制）",
+  "canonical_clause_id": "GB 55037-2022@2022#7.1.4",
+  "canonical_clause_ids": [
+    "GB 55037-2022@2022#7.1.2",
+    "GB 55037-2022@2022#7.1.4",
+    "GB 55037-2022@2022#7.1.5",
+    "GB 55037-2022@2022#7.1.6",
+    "GB 55037-2022@2022#7.1.7",
+    "GB 55037-2022@2022#7.4.2"
+  ],
+  "clause_card_ref": "data/clauses/gb55037_2022_7_1_and_7_3_7_4_exits_doors.json",
+  "source": {
+    "source_id": "gb55037_2022",
+    "doc_code": "GB 55037-2022",
+    "version": "2022",
+    "clause": "§7.1.2、§7.1.4–7.1.7、§7.3.1、§7.4.1–7.4.2",
+    "pdf_pages": [37, 38, 43, 44, 45],
+    "printed_pages": [33, 34, 39, 40, 41],
+    "sha256": "60c0eff56e58994803df5661e122c5ce11c1e4dfd9057225d1f3bb8c5ef142ec",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑防火通用规范 / 安全出口与疏散门",
+  "scope": {
+    "is_evacuation_exit_or_door": true
+  },
+  "scope_notes": {
+    "applies_to": "所有工业与民用建筑安全出口与疏散出口门：净宽底线（疏散出口门/直通室外住宅户门 >=800mm、首层疏散外门 >=1100mm）、净高底线（>=2100mm）、门型（平开门或火灾时具平开功能的门）、6 类强制向疏散方向开启部位、关闭后任意一侧手动开启、完全开启不减楼梯平台及疏散走道有效净宽、非住宅户门门禁/闸口火灾自动释放+无工具内开+门内标识，以及公建走道尽端儿童/老年/医疗病房治疗室/教学用房 >=2 疏散门",
+    "out_of_scope": [
+      "non_evacuation_equipment_or_closet_door（不承担疏散功能的设备间/储藏室内部辅助门，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "cde_warehouse_ground_exterior_sliding_or_shutter（§7.1.6：丙/丁/戊类仓库首层靠墙外侧允许推拉门或卷帘门作疏散门）",
+    "residential_unit_door_access_control_exempt（§7.1.7：住宅户门豁免门禁火灾自动释放限制，但住宅单元外门不豁免！）",
+    "fire_breakout_swing_door_permitted（§7.1.6：火灾时具有平开功能的门允许作疏散门）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "min_clear_width_mm": {
+      "evac_exit_door_or_direct_ground_res_unit_door": 800,
+      "first_floor_exterior_evac_door": 1100
+    },
+    "min_clear_height_mm": 2100,
+    "cad_model_conversion": "疏散出口门净宽/净高及完全开启后剩余有效净宽均在 CAD 1:1 模型空间按 mm 扣框扇实测（0.80m=800mm, 1.10m=1100mm, 2.10m=2100mm）。"
+  },
+  "evidence_required": [
+    "is_evacuation_exit_or_door",
+    "door_role",
+    "clear_width_mm",
+    "clear_height_mm",
+    "door_type",
+    "requires_outward_swing_by_6_cases",
+    "swings_in_evac_direction",
+    "manual_open_both_sides_after_close",
+    "reduces_landing_or_corridor_width",
+    "has_access_control_or_turnstile",
+    "is_residential_unit_door",
+    "fire_auto_release_toolfree_and_inside_sign_if_access_control",
+    "is_dead_end_protected_public_room",
+    "room_evac_door_count_if_dead_end_protected"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 is_evacuation_exit_or_door != true -> N/A",
+    "step_2_evidence": "若 door_role / clear_width_mm / clear_height_mm / door_type / manual_open_both_sides_after_close / reduces_landing_or_corridor_width 缺失 -> REVIEW；若 has_access_control_or_turnstile==true 且非住宅户门且缺 fire_auto_release_toolfree_and_inside_sign -> REVIEW",
+    "step_3_thresholds": "min_w = 1100 if door_role == 'first_floor_exterior_evac_door' else 800；clear_width_mm < min_w 或 clear_height_mm < 2100 -> FAIL；door_type not in ['hinged', 'fire_breakout_swing', 'cde_warehouse_ground_exterior_exempt'] -> FAIL；requires_outward_swing_by_6_cases==true 且 swings_in_evac_direction!=true -> FAIL；manual_open_both_sides_after_close!=true 或 reduces_landing_or_corridor_width==true -> FAIL；非住宅户门门禁/闸口未满足火灾自动释放+无工具内开+门内标识 -> FAIL；走道尽端儿童/老年/医疗/教学用房疏散门 <2 -> FAIL；全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁把住宅单元门禁外门误按“住宅户门豁免”放行（§7.1.7 仅豁免住宅套内户门，单元公共外门须具火灾自动释放功能）",
+      "严禁遗漏 GB 55037-2022 §7.1.5 疏散出口净高 >=2100mm 新强条（高于旧民建 2000mm 习惯）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_mandatory_national_code",
+    "missing_local_sources": [],
+    "note": "GB 55037-2022 §7.1.2–7.1.7、§7.3.1、§7.4.1–7.4.2 现行全文强制，原图 p.37–38、43–45 已逐字核验。"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": ["opening.create", "document.readback"],
+    "gap_note": "可核查开启弧线与走道/平台侵占，但火灾自动释放联动、门内显著标识与扣框扇净高 2100mm 须门窗表与消防电专业联合审查。"
+  },
+  "tests_ref": "tests/boundary/FIRE-GEN-001.cases.json"
+}

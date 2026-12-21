@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-GEN-003",
+  "canonical_clause_id": "GB 55037-2022@2022#2.2.3",
+  "description": "GB 55037-2022 现行防火通规消防车道、登高场地、救援口与消防电梯核心强制要求测试集",
+  "cases": [
+    {
+      "case_id": "FIRE-GEN-003-B01",
+      "category": "boundary",
+      "name": "消防车道坡度恰好 10.0%、尽头式长 40.0m（<=40m 豁免回车场）、裙房进深 4.0m 且无高压线（边界通过）",
+      "input": {
+        "check_mode": "fire_lane_and_pad_general",
+        "lane_slope_pct": 10.0,
+        "is_dead_end": true,
+        "dead_end_length_m": 40.0,
+        "has_turnaround": false,
+        "podium_depth_m": 4.0,
+        "has_obstacles_or_hv_lines": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FIRE_LANE_AND_PAD_GEN_COMPLIANT",
+      "rationale": "满足 §3.4.5(4) 坡度 <=10%、§3.4.5(6) 长度 <=40m 不强制回车场及 §3.4.7(1) 裙房 <=4m，PASS。"
+    },
+    {
+      "case_id": "FIRE-GEN-003-B02",
+      "category": "boundary",
+      "name": "3 层有外窗住宅利用阳台门作消防救援口：净高 2.0m、净宽 0.80m、每分区 2 个、室内外永久标志（§2.2.3 新政通过）",
+      "input": {
+        "check_mode": "fire_rescue_opening_2_2_3",
+        "is_exempt_class_a_or_special": false,
+        "has_ext_windows": true,
+        "floor_number": 3,
+        "count_per_zone": 2,
+        "uses_door": true,
+        "clear_height_m": 2.0,
+        "clear_width_m": 0.8,
+        "uses_safety_glass_if_window": true,
+        "has_permanent_indoor_outdoor_sign": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RESCUE_OPENING_DOOR_0_8M_COMPLIANT",
+      "rationale": "满足 §2.2.3(3) 利用门净宽 >=0.8m 与室内外永久性明显标志，PASS。"
+    },
+    {
+      "case_id": "FIRE-GEN-003-N01",
+      "category": "negative",
+      "name": "消防电梯机房与相邻客梯机房 2.00h 防火隔墙上开设 1 樘甲级防火门（违反 §2.2.9 无开口升级强条）",
+      "input": {
+        "check_mode": "fire_elevator_2_2_6_to_10",
+        "is_exempt_tunnel_or_unmanned_garage": false,
+        "shaft_wall_rating_h": 2.0,
+        "shaft_wall_opening_count": 1,
+        "sump_m3": 2.0,
+        "pump_Ls": 10.0,
+        "rated_load_kg": 800,
+        "waterproof_ipx5_ok": true,
+        "interior_grade_a": true,
+        "has_first_floor_sign_switch_and_cab_intercom_cctv": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "FIRE_ELEV_SHAFT_WALL_MUST_HAVE_NO_OPENINGS",
+      "rationale": "GB 55037-2022 §2.2.9 升级为 >=2.00h 且无开口防火隔墙，废止旧规甲级门，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-GEN-003-N02",
+      "category": "negative",
+      "name": "消防电梯仅配消防对讲电话但缺少轿厢视频监控终端且控制面板未达 IPX5 防水等级（违反 §2.2.10(3)(6)）",
+      "input": {
+        "check_mode": "fire_elevator_2_2_6_to_10",
+        "is_exempt_tunnel_or_unmanned_garage": false,
+        "shaft_wall_rating_h": 2.0,
+        "shaft_wall_opening_count": 0,
+        "sump_m3": 2.5,
+        "pump_Ls": 12.0,
+        "rated_load_kg": 1000,
+        "waterproof_ipx5_ok": false,
+        "interior_grade_a": true,
+        "has_first_floor_sign_switch_and_cab_intercom_cctv": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "FIRE_ELEV_IPX5_OR_CCTV_MISSING",
+      "rationale": "违反 §2.2.10(3) IPX5 防水等级与 §2.2.10(6) 轿厢视频监控终端强条，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-GEN-003-N03",
+      "category": "negative",
+      "name": "尽头式消防车道长 48m 未设回车场且坡度达 11.0%（违反 §3.4.5(4)(6)）",
+      "input": {
+        "check_mode": "fire_lane_and_pad_general",
+        "lane_slope_pct": 11.0,
+        "is_dead_end": true,
+        "dead_end_length_m": 48.0,
+        "has_turnaround": false,
+        "podium_depth_m": 3.0,
+        "has_obstacles_or_hv_lines": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "FIRE_LANE_SLOPE_GT_10_OR_DEAD_END_GT_40M",
+      "rationale": "坡度 11% > 10% 且尽头式长 48m > 40m 未设回车场，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-GEN-003-E01",
+      "category": "out_of_scope",
+      "name": "有外窗建筑的第 2 层核查 §2.2.3 消防救援口（自第 3 层起设置，2 层不适用）",
+      "input": {
+        "check_mode": "fire_rescue_opening_2_2_3",
+        "is_exempt_class_a_or_special": false,
+        "has_ext_windows": true,
+        "floor_number": 2
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "EXT_WINDOW_BLDG_FLOOR_LT_3_EXEMPT",
+      "rationale": "§2.2.3(2) 明确有外窗建筑应自第三层起每层设置消防救援口，第 2 层判 N/A。"
+    },
+    {
+      "case_id": "FIRE-GEN-003-R01",
+      "category": "missing_evidence",
+      "name": "消防电梯机房设计说明未注明控制面板外壳防水等级是否达到 IPX5（缺证）",
+      "input": {
+        "check_mode": "fire_elevator_2_2_6_to_10",
+        "is_exempt_tunnel_or_unmanned_garage": false,
+        "shaft_wall_rating_h": 2.0,
+        "shaft_wall_opening_count": 0,
+        "sump_m3": 2.0,
+        "pump_Ls": 10.0,
+        "rated_load_kg": 800,
+        "waterproof_ipx5_ok": null,
+        "interior_grade_a": true,
+        "has_first_floor_sign_switch_and_cab_intercom_cctv": true
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_FIRE_ELEV_IPX5_EVIDENCE",
+      "rationale": "缺少 §2.2.10(3) IPX5 防水等级证据，返回 REVIEW。"
+    }
+  ]
+}

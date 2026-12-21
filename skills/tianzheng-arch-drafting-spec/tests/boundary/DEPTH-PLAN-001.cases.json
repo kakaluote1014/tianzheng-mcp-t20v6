@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "DEPTH-PLAN-001",
+  "canonical_clause_id": "09J801@2009#4.3.4(2)",
+  "description": "施工图建筑平面图外墙三道尺寸（总尺寸/轴间/门窗细部）与轴网轴号测试集",
+  "cases": [
+    {
+      "case_id": "DEPTH-PLAN-001-P01",
+      "category": "positive",
+      "name": "底层平面图轴网轴号完整且外墙三道尺寸由外向内有序闭合（通过）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "floor_role": "ground_floor", "has_axis_grid_and_numbers": true,
+        "has_outer_total_dim": true, "has_middle_axis_dim": true,
+        "has_inner_opening_detail_dim": true, "dim_chain_order_valid": true,
+        "dim_chain_closed": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "THREE_LINE_DIMS_AND_AXES_OK",
+      "rationale": "轴号与三道尺寸完整、顺序正确且数学闭合，PASS。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-001-B01",
+      "category": "boundary",
+      "name": "标准层平面保留轴号、总尺寸、轴间尺寸，省略与底层相同的细部洞口尺寸且已附注说明（例外通过）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "floor_role": "upper_or_typical_floor", "has_axis_grid_and_numbers": true,
+        "has_outer_total_dim": true, "has_middle_axis_dim": true,
+        "has_inner_opening_detail_dim": false, "detail_dim_omission_note": true,
+        "dim_chain_order_valid": true, "dim_chain_closed": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "UPPER_FLOOR_OMISSION_WITH_NOTE_OK",
+      "rationale": "符合 09J801 §4.3.4(20) 与 4.1.4(3) 省略细部尺寸并图注说明之规定，PASS。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-001-N01",
+      "category": "negative",
+      "name": "底层平面图缺第三道门窗洞口细部尺寸（不通过）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "floor_role": "ground_floor", "has_axis_grid_and_numbers": true,
+        "has_outer_total_dim": true, "has_middle_axis_dim": true,
+        "has_inner_opening_detail_dim": false, "dim_chain_order_valid": true,
+        "dim_chain_closed": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "GROUND_FLOOR_MISSING_DETAIL_DIM_CHAIN",
+      "rationale": "底层平面为基准图，缺失第三道门窗洞口细部尺寸判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-001-N02",
+      "category": "negative",
+      "name": "对称平面图省略了对称侧轴线编号（违反轴线号不得省略，不通过）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "floor_role": "ground_floor", "has_axis_grid_and_numbers": false,
+        "has_outer_total_dim": true, "has_middle_axis_dim": true,
+        "has_inner_opening_detail_dim": true, "dim_chain_order_valid": true,
+        "dim_chain_closed": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "MISSING_AXIS_NUMBERS",
+      "rationale": "§4.3.4(20) 明确“但轴线号不得省略”，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-001-N03",
+      "category": "negative",
+      "name": "三道尺寸顺序倒置（总尺寸置于最内侧，不通过）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "floor_role": "ground_floor", "has_axis_grid_and_numbers": true,
+        "has_outer_total_dim": true, "has_middle_axis_dim": true,
+        "has_inner_opening_detail_dim": true, "dim_chain_order_valid": false,
+        "dim_chain_closed": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "INVALID_THREE_LINE_DIM_ORDER",
+      "rationale": "外墙三道尺寸须自外向内为总尺寸→轴间尺寸→洞口细部尺寸，倒置判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-001-E01",
+      "category": "out_of_scope",
+      "name": "屋面平面图（允许仅标端部及变化处轴线号，不适用完整外墙洞口三道尺寸）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "floor_role": "roof_plan", "has_axis_grid_and_numbers": true
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_ROOF_PLAN",
+      "rationale": "屋面平面另按 4.1.1-5(6) 简化规则执行，本规则判 N/A。"
+    },
+    {
+      "case_id": "DEPTH-PLAN-001-R01",
+      "category": "missing_evidence",
+      "name": "未解析尺寸链数学闭合性（dim_chain_closed 未知，缺证）",
+      "input": {
+        "drawing_type": "arch_floor_plan", "design_stage": "construction_drawing",
+        "floor_role": "ground_floor", "has_axis_grid_and_numbers": true,
+        "has_outer_total_dim": true, "has_middle_axis_dim": true,
+        "has_inner_opening_detail_dim": true, "dim_chain_order_valid": true,
+        "dim_chain_closed": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_DIM_CHAIN_CLOSURE_CHECK",
+      "rationale": "未验证总尺寸是否等于各轴间尺寸之和，返回 REVIEW。"
+    }
+  ]
+}

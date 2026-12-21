@@ -1,0 +1,104 @@
+{
+  "project": {
+    "building": "residential",
+    "building_category": "civil",
+    "project_type": "new_build"
+  },
+  "components": [
+    {
+      "component_id": "E-01",
+      "entrance": "public",
+      "entrance_type": "stepped_platform",
+      "door_role": "exterior_door",
+      "door_location": "public_entrance_exterior_door",
+      "transition_location": "exterior_platform",
+      "stair_type": "entrance_steps",
+      "leaf_count": 2,
+      "clear_width_source_type": "verified_clear_width",
+      "total_clear_width_mm": 1300,
+      "max_single_leaf_clear_width_mm": 780,
+      "door_swing_geometry": {
+        "swing_direction": "outward",
+        "farthest_point_from_wall_mm": 1100
+      },
+      "platform_geometry": {
+        "edge_identifiable": true,
+        "platform_edge_from_wall_mm": 2200
+      },
+      "canopy_present": true,
+      "canopy_width_mm": 1500,
+      "door_opening_width_mm": 1500,
+      "canopy_projection_mm": 1100,
+      "door_swing_farthest_point_from_wall_mm": 1100,
+      "under_overhead_opening_fall_risk": false,
+      "step_total_height_mm": 750,
+      "has_open_drop_side": true,
+      "guardrail_clear_height_mm": 1050,
+      "is_evacuation_door": true,
+      "door_type": "side_hinged_swing_door",
+      "swing_direction_matches_evacuation": true,
+      "opens_into_stair_or_evac_corridor": false,
+      "access_controlled": true,
+      "emergency_openable_from_inside_without_tools": true,
+      "emergency_opening_signage_visible": false
+    },
+    {
+      "component_id": "U-01",
+      "entrance": "unit_entry_door",
+      "door_location": "unit_entry_door",
+      "transition_location": "unit_entry_door",
+      "stair_type": "none",
+      "is_evacuation_door": false,
+      "clear_width_source_type": "verified_clear_width",
+      "clear_opening_width_mm": 880,
+      "threshold_height_mm": 18,
+      "level_diff_mm": 10
+    },
+    {
+      "component_id": "D-01",
+      "entrance": "interior",
+      "door_location": "bathroom_door",
+      "transition_location": "bathroom_adjacent",
+      "stair_type": "none",
+      "is_evacuation_door": false,
+      "clear_width_source_type": "verified_clear_width",
+      "clear_opening_width_mm": 680,
+      "accessibility_retrofit_provision": false,
+      "level_diff_mm": 12,
+      "slope_transition_provided": false
+    },
+    {
+      "component_id": "S-01",
+      "entrance": "none",
+      "door_location": "none",
+      "transition_location": "none",
+      "stair_type": "public_stair",
+      "is_evacuation_door": false,
+      "max_entry_floor_height_mm": 15001,
+      "flight_clear_width_mm": 1050,
+      "tread_width_mm": 250,
+      "riser_height_mm": 175,
+      "uniform_within_flight": true,
+      "first_last_step_marked": true,
+      "handrail_height_mm": 900,
+      "horizontal_railing_length_mm": 600,
+      "horizontal_railing_height_mm": 1100,
+      "vertical_bar_clear_spacing_mm": 110,
+      "stairwell_clear_width_mm": 120,
+      "stairwell_fall_and_climb_protection": false
+    },
+    {
+      "component_id": "S-02",
+      "entrance": "none",
+      "door_location": "none",
+      "transition_location": "none",
+      "stair_type": "civil_stair",
+      "is_evacuation_door": false,
+      "stair_layout_type": "turning",
+      "flight_clear_width_mm": 1400,
+      "landing_clear_width_mm": 1300,
+      "landing_passage_headroom_mm": 2000,
+      "flight_headroom_mm": 2150
+    }
+  ]
+}

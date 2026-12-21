@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "RES-SPACE-006",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.16",
+  "description": "住宅临空外窗低窗台与凸窗防护设施高度及贴外窗设置测试集",
+  "cases": [
+    {
+      "case_id": "RES-SPACE-006-B01",
+      "category": "boundary",
+      "name": "普通临空外窗窗台高 900mm（不触发额外护窗栏杆，通过）",
+      "input": {
+        "building": "residential", "is_open_drop_window": true,
+        "window_type": "standard_window", "sill_height_mm": 900
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "STANDARD_WINDOW_SILL_GE_900",
+      "rationale": "普通临空外窗窗台净高 900mm >= 900mm，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-006-P01",
+      "category": "positive",
+      "name": "凸窗窗台高 450mm（<=450mm），贴外窗设防护自窗台起算 900mm（边界通过）",
+      "input": {
+        "building": "residential", "is_open_drop_window": true,
+        "window_type": "bay_window", "sill_height_mm": 450,
+        "guard_present": true, "guard_datum_valid": true,
+        "guard_height_from_datum_mm": 900, "guard_flush_to_exterior_window": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "BAY_WINDOW_GUARD_OK",
+      "rationale": "凸窗窗台 450mm <= 450mm，自窗台面起算防护高 900mm >= 900mm 且贴外窗设置，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-006-P02",
+      "category": "positive",
+      "name": "凸窗窗台高 500mm（>450mm），贴外窗设防护自窗台起算 600mm（边界通过）",
+      "input": {
+        "building": "residential", "is_open_drop_window": true,
+        "window_type": "bay_window", "sill_height_mm": 500,
+        "guard_present": true, "guard_datum_valid": true,
+        "guard_height_from_datum_mm": 600, "guard_flush_to_exterior_window": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "BAY_WINDOW_GUARD_OK",
+      "rationale": "凸窗窗台 500mm > 450mm，自窗台面起算防护高 600mm >= 600mm 且贴外窗设置，PASS。"
+    },
+    {
+      "case_id": "RES-SPACE-006-B02",
+      "category": "boundary",
+      "name": "普通临空外窗窗台高 850mm 且未设防护（沿用公建 800mm 陷阱不通过）",
+      "input": {
+        "building": "residential", "is_open_drop_window": true,
+        "window_type": "standard_window", "sill_height_mm": 850,
+        "guard_present": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "STANDARD_LOW_SILL_NO_GUARD",
+      "rationale": "住宅临空外窗窗台 850mm < 900mm 必须配置防护设施，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-006-N01",
+      "category": "negative",
+      "name": "凸窗窗台高 450mm，防护自窗台起 900mm 但设在室内内缘未贴外窗（不通过）",
+      "input": {
+        "building": "residential", "is_open_drop_window": true,
+        "window_type": "bay_window", "sill_height_mm": 450,
+        "guard_present": true, "guard_datum_valid": true,
+        "guard_height_from_datum_mm": 900, "guard_flush_to_exterior_window": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "BAY_WINDOW_GUARD_NOT_FLUSH_TO_EXTERIOR",
+      "rationale": "违反 §4.1.16“凸窗的防护设施应贴外窗设置”，判 FAIL。"
+    },
+    {
+      "case_id": "RES-SPACE-006-E01",
+      "category": "out_of_scope",
+      "name": "首层非临空外窗（室外为平地）",
+      "input": {
+        "building": "residential", "is_open_drop_window": false,
+        "window_type": "standard_window", "sill_height_mm": 400
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_OPEN_DROP_WINDOW",
+      "rationale": "§4.1.16 限定“临空外窗”，首层非临空外窗判 N/A。"
+    },
+    {
+      "case_id": "RES-SPACE-006-R01",
+      "category": "missing_evidence",
+      "name": "仅平面图标注凸窗窗台高 450mm，缺墙身/立面护窗栏杆高度与贴外窗位置（缺证）",
+      "input": {
+        "building": "residential", "is_open_drop_window": true,
+        "window_type": "bay_window", "sill_height_mm": 450,
+        "guard_present": null, "guard_height_from_datum_mm": null,
+        "guard_flush_to_exterior_window": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_WINDOW_GUARD_EVIDENCE",
+      "rationale": "缺失护窗栏杆设置、起算高度及贴外窗定位证据，返回 REVIEW。"
+    }
+  ]
+}

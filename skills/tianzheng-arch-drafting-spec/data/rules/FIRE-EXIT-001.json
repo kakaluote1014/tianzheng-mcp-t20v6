@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "FIRE-EXIT-001",
+  "title": "民用建筑安全出口净距（>= 5.0m）及防火分区/住宅单元安全出口数量与单出口例外",
+  "status": "approved",
+  "canonical_clause_id": "18J811-1@2018#5.5.2",
+  "canonical_clause_ids": [
+    "18J811-1@2018#5.5.2",
+    "18J811-1@2018#5.5.8",
+    "18J811-1@2018#5.5.25"
+  ],
+  "clause_card_ref": "data/clauses/atlas_18j811_1_2018_5_5_2_8_25.json",
+  "source": {
+    "source_id": "atlas_18j811_1",
+    "doc_code": "18J811-1",
+    "underlying_standard_code": "GB 50016-2014(2018)",
+    "version": "2018",
+    "clause": "§5.5.2、§5.5.8（表5.5.8）、§5.5.25",
+    "pdf_pages": [
+      115,
+      119,
+      151
+    ],
+    "atlas_pages": [
+      "5-48",
+      "5-52",
+      "5-84"
+    ],
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory_in_2018_original": true,
+  "category": "建筑防火 / 安全出口数量与净距",
+  "scope": {
+    "building_category": "civil",
+    "subtypes": [
+      "public_building",
+      "residential"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑（公共建筑防火分区及住宅单元楼层）安全出口数量（常规 >=2 个及法定单出口例外）与相邻安全出口最近边缘水平距离 >= 5000mm",
+    "out_of_scope": [
+      "industrial_factory_warehouse（工业厂房仓库，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "public_single_exit_first_floor_or_table_5_5_8（§5.5.8 公共建筑非托幼首层 <=200m² 且 <=50人，或非医疗/养老/儿童/歌舞娱乐且满足表5.5.8 全部3档一二/三/四级要求时可设 1 个安全出口）",
+    "residential_single_exit_unit（§5.5.25 住宅高度 <=27m 且每层 <=650m² 且最远户门 <=15m，或 27m<H<=54m 且 <=650m² 且 <=10m 且满足 §5.5.26 通屋面连通及乙级户门时可设 1 个安全出口）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "adjacent_exit_clear_distance_mm": "相邻两个安全出口（或房间两疏散门）最近边缘之间的水平距离 >= 5000mm（当出口数量 >= 2 时必检）",
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（5m = 5000mm，27m = 27000mm，54m = 54000mm，15m = 15000mm，10m = 10000mm）。"
+  },
+  "evidence_required": [
+    "building_subtype",
+    "exit_count",
+    "min_adjacent_exit_edge_distance_mm_if_exit_count_ge_2",
+    "single_exit_exception_params_if_exit_count_eq_1"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' 或 building_subtype 不在 [public_building, residential] -> N/A",
+    "step_2_count_zero": "若 exit_count 缺失 -> REVIEW；若 exit_count <= 0 -> FAIL",
+    "step_3_multi_exit": "若 exit_count >= 2：缺失 min_adjacent_exit_edge_distance_mm -> REVIEW；若 < 5000 -> FAIL；否则 PASS",
+    "step_4_single_exit_public": "若 exit_count == 1 且 building_subtype == 'public_building'：缺单出口例外参数 -> REVIEW；若属于排除场所（医疗/养老/托幼/儿童/歌舞娱乐）或不符合 §5.5.8(1) 与表 5.5.8 任一档 -> FAIL；满足 -> PASS",
+    "step_5_single_exit_residential": "若 exit_count == 1 且 building_subtype == 'residential'：缺 building_height_mm / unit_floor_area_m2 / max_door_to_exit_m -> REVIEW；>54000mm -> FAIL；<=27000mm 须 area<=650 & dist<=15；27000<H<=54000 须 area<=650 & dist<=10 且 satisfies_5_5_26_roof_and_fm_yi == true（缺失返 REVIEW，false 返 FAIL）"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁用两安全出口中心线距替代“最近边缘之间的水平距离 >= 5.0m”（§5.5.2）",
+      "严禁使用旧表 table_5_5_8.md 残缺版（其漏掉了四级 2层/200m²/15人行）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_against_current_mandatory_codes",
+    "missing_local_sources": [],
+    "note": "已对照本地官方原件 GB 55037-2022.pdf（p.37, 43-45）核销完毕，现行覆写差异已登记。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§7.1.2",
+          "§7.3.1",
+          "§7.4.1(表7.4.1)",
+          "§7.4.2"
+        ],
+        "pdf_pages": [
+          37,
+          43,
+          44,
+          45
+        ],
+        "printed_pages": [
+          33,
+          39,
+          40,
+          41
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §7.1.2 将相邻出口 >=5.0m 净距移出强条（改为分散布置+房间门直通安全出口不经其他房间，5.0m 留存 GB 50016 支撑）；§7.3.1/表7.4.1 单出口门槛数值一致（表7.4.1 将木结构并入三级）；§7.4.2 收紧走道尽端医疗病房/治疗室及教学用房均须 >=2 个疏散门"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "opening.create",
+      "stair.rect_create",
+      "document.readback"
+    ],
+    "gap_note": "平面门洞边缘距可离线几何计算，但建筑高度、使用性质排除项及屋面连通条件须由项目语义提供。"
+  },
+  "tests_ref": "tests/boundary/FIRE-EXIT-001.cases.json"
+}

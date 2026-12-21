@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-STAIR-001",
+  "canonical_clause_id": "18J811-1@2018#5.5.27",
+  "description": "住宅疏散楼梯间形式选型（§5.5.27）与防烟前室/合用前室/剪刀三合一前室面积（§5.5.28/§6.4.3）测试集",
+  "cases": [
+    {
+      "case_id": "FIRE-STAIR-001-B01",
+      "category": "boundary",
+      "name": "33m 住宅采用敞开楼梯间且全部户门为乙级防火门（§5.5.27(2) 例外通过）",
+      "input": {
+        "building": "residential", "stair_role": "evacuation_stair",
+        "building_height_mm": 33000, "stair_enclosure_form": "open",
+        "unit_doors_are_fm_yi": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "RES_STAIR_FORM_OPEN_WITH_FM_YI_OK",
+      "rationale": "21m < 33m <= 33m 且户门采用乙级防火门，依 §5.5.27(2) 允许敞开楼梯间，PASS。"
+    },
+    {
+      "case_id": "FIRE-STAIR-001-B02",
+      "category": "boundary",
+      "name": "50m 住宅防烟楼梯间独立前室使用面积 4.5m²、开向前室 3 樘乙级户门（边界通过）",
+      "input": {
+        "building": "residential", "stair_role": "evacuation_stair",
+        "building_height_mm": 50000, "stair_enclosure_form": "smoke_proof",
+        "unit_doors_are_fm_yi": true, "anteroom_type": "independent",
+        "anteroom_usable_area_m2": 4.5, "unit_doors_opening_to_anteroom_count": 3
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "SMOKE_PROOF_STAIR_AND_ANTEROOM_OK",
+      "rationale": "独立前室 4.5 >= 4.5m²，开向前室户门 3 <= 3 樘且为 FM乙，PASS。"
+    },
+    {
+      "case_id": "FIRE-STAIR-001-N01",
+      "category": "negative",
+      "name": "54m 住宅剪刀楼梯三合一合用前室仅 10.0m²（误套 10m² 不通过，须 >=12.0m²）",
+      "input": {
+        "building": "residential", "stair_role": "evacuation_stair",
+        "building_height_mm": 54000, "stair_enclosure_form": "smoke_proof",
+        "unit_doors_are_fm_yi": true, "anteroom_type": "scissor_three_in_one",
+        "anteroom_usable_area_m2": 10.0, "anteroom_short_side_mm": 2400,
+        "unit_doors_opening_to_anteroom_count": 2
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "SCISSOR_THREE_IN_ONE_ANTEROOM_BELOW_12M2",
+      "rationale": "已核原图 §5.5.28(4) 规定住宅剪刀三合一合用前室使用面积 >= 12.0m²，10.0m² 判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-STAIR-001-B03",
+      "category": "boundary",
+      "name": "34m 住宅采用封闭楼梯间（超 33m 未设防烟楼梯间，不通过）",
+      "input": {
+        "building": "residential", "stair_role": "evacuation_stair",
+        "building_height_mm": 34000, "stair_enclosure_form": "enclosed",
+        "unit_doors_are_fm_yi": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "RES_GT_33M_REQUIRES_SMOKE_PROOF_STAIR",
+      "rationale": ">33m 住宅必须采用防烟楼梯间，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-STAIR-001-N02",
+      "category": "negative",
+      "name": "45m 住宅每层开向同一防烟前室的户门为 4 樘（超 3 樘上限，不通过）",
+      "input": {
+        "building": "residential", "stair_role": "evacuation_stair",
+        "building_height_mm": 45000, "stair_enclosure_form": "smoke_proof",
+        "unit_doors_are_fm_yi": true, "anteroom_type": "combined_with_fire_elevator",
+        "anteroom_usable_area_m2": 6.5, "anteroom_short_side_mm": 2400,
+        "unit_doors_opening_to_anteroom_count": 4
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "ANTEROOM_UNIT_DOORS_EXCEED_3",
+      "rationale": "§5.5.27(3) 规定每层开向同一前室的户门不应大于 3 樘，4 樘判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-STAIR-001-E01",
+      "category": "out_of_scope",
+      "name": "高层办公楼疏散楼梯间（非住宅建筑）",
+      "input": { "building": "office", "stair_role": "evacuation_stair", "building_height_mm": 40000 },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_RESIDENTIAL",
+      "rationale": "公建楼梯间形式另按 §5.5.12 核验，本住宅规则判 N/A。"
+    },
+    {
+      "case_id": "FIRE-STAIR-001-R01",
+      "category": "missing_evidence",
+      "name": "18m 住宅敞开楼梯间邻电梯井，但未注明户门是否为乙级防火门（缺证）",
+      "input": {
+        "building": "residential", "stair_role": "evacuation_stair",
+        "building_height_mm": 18000, "stair_enclosure_form": "open",
+        "adjacent_to_elevator_shaft": true, "unit_doors_are_fm_yi": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_UNIT_DOOR_FIRE_RATING",
+      "rationale": "<=21m 邻电梯井采用敞开楼梯间取决于户门是否为 FM乙，缺证返 REVIEW。"
+    }
+  ]
+}

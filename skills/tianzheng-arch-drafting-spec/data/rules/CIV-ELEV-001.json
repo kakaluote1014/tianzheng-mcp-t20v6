@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "CIV-ELEV-001",
+  "title": "民用建筑候梯厅最小深度与双侧排列上限、单双侧台数及布局禁区（GB 50352-2019 §6.9.1 / 表 6.9.1）",
+  "status": "approved",
+  "canonical_clause_id": "GB 50352-2019@2019#6.9.1(7)",
+  "canonical_clause_ids": [
+    "GB 50352-2019@2019#6.9.1(4)",
+    "GB 50352-2019@2019#6.9.1(7)",
+    "GB 50352-2019@2019#6.9.1(8)"
+  ],
+  "clause_card_ref": "data/clauses/gb50352_2019_6_9_1.json",
+  "source": {
+    "source_id": "gb50352_2019",
+    "doc_code": "GB 50352-2019",
+    "version": "2019",
+    "clause": "§6.9.1 第4、7、8款及表 6.9.1",
+    "pdf_pages": [38, 39],
+    "printed_pages": [31, 32],
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "建筑物设计 / 电梯 / 候梯厅深度与电梯布置",
+  "scope": {
+    "building_category": "civil",
+    "elevator_types": ["residential", "public", "hospital_bed"]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑住宅电梯、公共建筑电梯及病床电梯候梯厅最小深度（及双侧对置上限 <3.5m / <4.5m）与不转角贴邻布置核验",
+    "out_of_scope": [
+      "no_elevator_building_or_freight_only（无电梯建筑或工业专用货梯，判 N/A）",
+      "residential_elevator_count_and_stretcher_cab_threshold（住宅电梯设置台数门槛与担架轿厢尺寸已由 RES-SPACE-004 / GB 55038-2025 §4.2.8 覆盖）"
+    ]
+  },
+  "exceptions": [
+    "destination_dispatch_bank_count_exception（§6.9.1(6)：设电梯目的地选层控制系统时，单双侧排列台数可超出 4 台 / 2×4 台限制）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "depth_formulas_mm": {
+      "residential_single": "depth >= max(B, 1500)",
+      "residential_multi_single_side": "depth >= max(B_max, 1800)",
+      "residential_multi_double_side": "depth >= sum_opposite_B_max AND depth < 3500",
+      "public_single": "depth >= max(1.5 * B, 1800)",
+      "public_multi_single_side_2_to_3": "depth >= max(1.5 * B_max, 2000)",
+      "public_multi_single_side_4": "depth >= max(1.5 * B_max, 2400)",
+      "public_multi_double_side": "depth >= sum_opposite_B_max AND depth < 4500",
+      "hospital_bed_single": "depth >= 1.5 * B",
+      "hospital_bed_multi_single_side": "depth >= 1.5 * B_max",
+      "hospital_bed_multi_double_side": "depth >= sum_opposite_B_max"
+    },
+    "cad_model_conversion": "候梯厅净深（厅门外表面至对面墙/对面厅门净距）与轿厢深度 B 在 CAD 1:1 模型空间按 mm 实测。"
+  },
+  "evidence_required": [
+    "building_category",
+    "has_elevator",
+    "elevator_type",
+    "arrangement",
+    "car_depth_b_mm",
+    "opposite_car_depth_b_mm_if_double_side",
+    "bank_elevator_count_if_public_single_side",
+    "lobby_depth_mm",
+    "corner_adjacent_layout"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' 或 has_elevator == false -> N/A",
+    "step_2_evidence": "若 elevator_type / arrangement / car_depth_b_mm / lobby_depth_mm 缺失，或双侧对置缺失 opposite_car_depth_b_mm，或公建多台单侧缺失 bank_elevator_count -> REVIEW",
+    "step_3_corner_and_depth": "若 corner_adjacent_layout == true -> FAIL（违反 §6.9.1(8)）；按表 6.9.1 计算下限（及双侧严格上限：<3500 住宅 / <4500 公建），不满足返 FAIL，满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁遗漏表 6.9.1 多台双侧排列的严格上限（住宅 <3500mm、公建 <4500mm，系原表黑字明文上限，防止候梯过宽延误换乘）",
+      "严禁用电梯井道内净深替代轿厢深度 B 计算，或忽略公建单侧 4 台梯群 >=2400mm 附加底线"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "表 6.9.1 已核 GB 50352-2019 p.39 原图；与缺失原件 GB 55031-2022 的现行衔接标 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": ["wall.create", "document.readback"],
+    "gap_note": "平面图可量取候梯厅净深，但轿厢深度 B 须由电梯选型表或大样图传入。"
+  },
+  "tests_ref": "tests/boundary/CIV-ELEV-001.cases.json"
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-SPACE-006",
+  "title": "住宅临空外窗低窗台与凸窗防护设施高度及设置位置",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.1.16",
+  "clause_card_ref": "data/clauses/gb55038_2025_4_1_16.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.1.16",
+    "pdf_pages": [14],
+    "printed_pages": [11],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 套内空间 / 外窗与凸窗低窗台防护",
+  "scope": {
+    "building": "residential",
+    "window_context": "open_drop_exterior_window"
+  },
+  "scope_notes": {
+    "applies_to": "住宅临空外窗（含普通临空外窗及临空凸窗/飘窗）",
+    "out_of_scope": [
+      "non_drop_ground_window（非临空首层外窗，判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "standard_window_sill_ge_900mm（普通非凸窗临空外窗窗台距室内地面净高 >= 900mm 且无更低可登踏面起算问题时，不触发额外防护设施，判 PASS）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "standard_window": "sill_height_mm < 900 -> 须配置防护设施，且自室内地面或可登踏面起算高度 >= 900mm",
+    "bay_window_sill_le_450": "sill_height_mm <= 450 -> 自窗台面起算防护设施高度 >= 900mm，且防护设施须贴外窗设置",
+    "bay_window_sill_gt_450": "sill_height_mm > 450 -> 自窗台面起算防护设施高度 >= 600mm，且防护设施须贴外窗设置",
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（0.90m = 900mm，0.45m = 450mm，0.60m = 600mm）。"
+  },
+  "thresholds": {
+    "standard_window_sill_trigger_lt_mm": 900,
+    "standard_window_guard_min_mm": 900,
+    "bay_window_sill_split_mm": 450,
+    "bay_window_guard_min_when_sill_le_450_mm": 900,
+    "bay_window_guard_min_when_sill_gt_450_mm": 600
+  },
+  "evidence_required": [
+    "is_open_drop_window",
+    "window_type",
+    "sill_height_mm",
+    "guard_present_if_required",
+    "guard_height_from_datum_mm_if_required",
+    "guard_datum_valid_if_required",
+    "guard_flush_to_exterior_window_if_bay_window"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 is_open_drop_window != true -> N/A",
+    "step_2_evidence": "若 window_type 或 sill_height_mm 缺失 -> REVIEW",
+    "step_3_standard_window": "若 window_type == 'standard_window'：若 sill_height_mm >= 900 -> PASS；若 < 900，须 guard_present==true、guard_datum_valid==true 且 guard_height_from_datum_mm >= 900（缺失返 REVIEW，不满足返 FAIL）",
+    "step_4_bay_window": "若 window_type == 'bay_window'：缺失 guard_present / guard_height_from_datum_mm / guard_datum_valid / guard_flush_to_exterior_window -> REVIEW；若 guard_present == false 或 guard_datum_valid == false 或 guard_flush_to_exterior_window == false -> FAIL；阈值 thr = 900（sill<=450）else 600（sill>450），guard_height_from_datum_mm >= thr -> PASS，否则 FAIL"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁将公建 0.80m 低窗台阈值套用于住宅（住宅临空外窗统一以 0.90m 为限）",
+      "严禁把凸窗防护栏杆仅设在室内侧窗台内缘而不贴外窗设置（原文明确“凸窗的防护设施应贴外窗设置”）",
+      "严禁仅从室内地面而非可登踏窗台面起算凸窗防护高度"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 55038-2025 细化并强制要求住宅外窗与凸窗防护；与缺失原件 GB 55031-2022 的交叉核销保持 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": ["opening.create", "document.readback"],
+    "gap_note": "平面图仅能提供窗宽与窗台高度属性，无法自动识别是否临空、是否凸窗及护窗栏杆贴外窗设置与高度，须结合墙身大样/门窗立面证据。"
+  },
+  "tests_ref": "tests/boundary/RES-SPACE-006.cases.json"
+}

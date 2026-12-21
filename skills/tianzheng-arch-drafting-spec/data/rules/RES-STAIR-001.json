@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-STAIR-001",
+  "title": "住宅公共楼梯梯段净宽",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.2(1)",
+  "clause_card_ref": "data/clauses/gb55038_2025_4_2_2.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.2.2 第1款",
+    "pdf_pages": [
+      14
+    ],
+    "printed_pages": [
+      11
+    ],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 公共空间 / 公共楼梯梯段净宽",
+  "scope": {
+    "building": "residential",
+    "stair_type": "public_stair"
+  },
+  "scope_notes": {
+    "applies_to": "住宅建筑公共楼梯梯段净宽（按最高入户层楼面距室外设计地面高度是否超过 15m 及两侧围护形式分档）",
+    "out_of_scope": [
+      "residential_interior_private_stair（套内自用楼梯，不适用公共楼梯条款，判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [],
+  "measurement": {
+    "metric": "flight_clear_width_mm",
+    "definition": "梯段净宽（参考 GB 50352-2019 §6.8.2 口径：一侧设扶手时为墙体装饰面至扶手中心线水平距离，双侧设扶手时为两侧扶手中心线距离，有凸出物时从凸出物表面算起）。",
+    "unit": "mm",
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（15m = 15000mm，1.00m = 1000mm，1.10m = 1100mm）。"
+  },
+  "thresholds_by_condition": {
+    "height_le_15000mm_and_one_side_railing": {
+      "condition": "max_entry_floor_height_mm <= 15000 AND enclosure_type == 'one_side_railing'",
+      "operator": ">=",
+      "threshold_mm": 1000
+    },
+    "height_le_15000mm_and_both_sides_wall": {
+      "condition": "max_entry_floor_height_mm <= 15000 AND enclosure_type == 'both_sides_wall'",
+      "operator": ">=",
+      "threshold_mm": 1100
+    },
+    "height_gt_15000mm": {
+      "condition": "max_entry_floor_height_mm > 15000",
+      "operator": ">=",
+      "threshold_mm": 1100
+    }
+  },
+  "evidence_required": [
+    "max_entry_floor_height_mm",
+    "enclosure_type_if_height_le_15000mm",
+    "flight_clear_width_mm"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 stair_type != 'public_stair' -> N/A",
+    "step_2_evidence": "若 max_entry_floor_height_mm 或 flight_clear_width_mm 缺失 -> REVIEW；若 max_entry_floor_height_mm <= 15000 且 enclosure_type 缺失 -> REVIEW",
+    "step_3_threshold": "若 max_entry_floor_height_mm <= 15000 且 enclosure_type == 'one_side_railing'，须 >= 1000mm；其余适用情形（<= 15000mm 两侧墙体，或 > 15000mm 任一围护形式）须 >= 1100mm；满足 -> PASS，否则 -> FAIL"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁将天正 T20 stair.rect_create 的软件调用上限 1230mm（width > 1230 触发拒绝派发）写入建筑规范阈值：1230mm 是软件工具能力边界，建筑规范只设下限（1000mm / 1100mm）而无 1230mm 上限",
+      "严禁将楼梯间墙体净宽直接除以 2 当作梯段净宽（须扣除楼梯井净宽及扶手/装饰面占位）",
+      "严禁沿用旧防火图示 18m 高度分档替代 GB 55038-2025 现行强制 15m 最高入户层高度分档"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022（p.37-38,43）已核销，完全一致；仍收敛待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§7.1.4(2)",
+          "§7.1.4(4)",
+          "§7.3.2"
+        ],
+        "pdf_pages": [
+          37,
+          38,
+          43
+        ],
+        "printed_pages": [
+          33,
+          34,
+          39
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §7.1.4(2) 确认住宅室内疏散楼梯净宽 >=1.10m（H<=18m 且一边设栏杆 >=1.00m），与 GB 55038-2025 §4.2.2(1) 完全一致；§7.1.4(4) 新增 >4.0m 宽楼梯须加扶手分隔为 <=2.0m 区段"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "stair.rect_create",
+      "document.readback"
+    ],
+    "gap_note": "stair.rect_create 在 width > 1230mm 时存在软件派发拦截边界，且单层平面图未自动暴露最高入户层楼面距室外设计地面高度（max_entry_floor_height_mm）与扶手中心线装饰面扣减。"
+  },
+  "tests_ref": "tests/boundary/RES-STAIR-001.cases.json"
+}

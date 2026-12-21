@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "COORD-MECH-001",
+  "title": "建筑与结构/机电施工图互提资料核心核对项：构造荷载、留洞封堵、管井及防水高差（05SJ806）",
+  "canonical_clause_id": "05SJ806@2005#4-2(表4.3)",
+  "canonical_clause_ids": [
+    "05SJ806@2005#4-2(表4.3)",
+    "05SJ806@2005#4-3(续表4.3)",
+    "05SJ806@2005#4-12(表4.4)",
+    "05SJ806@2005#4-12(表4.5)",
+    "05SJ806@2005#4-13(续表4.5)",
+    "05SJ806@2005#4-37(表4.6)"
+  ],
+  "clause_card_ref": "data/clauses/atlas_05sj806_2005_cd_interdiscipline.json",
+  "source": {
+    "source_id": "atlas_05sj806",
+    "doc_code": "05SJ806",
+    "version": "2005",
+    "clause": "施工图第二/三时段表 4.3、表 4.4、表 4.5、表 4.6",
+    "pdf_pages": [
+      35,
+      36,
+      37,
+      46,
+      47,
+      71
+    ],
+    "atlas_pages": [
+      "4-1",
+      "4-2",
+      "4-3",
+      "4-12",
+      "4-13",
+      "4-37"
+    ],
+    "sha256": "915dde46795d47e4824e78334b769acd478d93d95b7aa45e28e373d4befa36d0",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "专业协同 / 施工图互提资料 / 荷载、留洞、管井与防水高差",
+  "scope": {
+    "design_stage": "construction_drawing",
+    "coordination_stage": [
+      "second_phase",
+      "third_phase"
+    ]
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑施工图阶段建筑与结构、给排水、暖通、电气专业互提资料的四大核心闭环核查：1）荷载/面层厚度与结构构件截面标高；2）预留孔洞/吊装孔/配电箱消火栓留洞及封堵说明；3）水/暖/强弱电竖井定位尺寸标高及防火门墙要求；4）屋面/地下室/卫生间防水做法、结构降板高差、集水坑/排水沟/垫层埋管厚",
+    "out_of_scope": [
+      "schematic_or_first_phase_only（方案阶段或施工图第一时段仅作初设参数确认，尚未进入详细留洞管井与大样互提，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "mep_equipment_loads_submitted_to_structure_not_arch（05SJ806 表4.5 原表“荷载”栏全空：机电设备/管道荷载直接提给结构专业，不要求机电向建筑重复提荷载计算值）"
+  ],
+  "measurement": {
+    "unit": "boolean_completeness_matrix",
+    "four_pillars": [
+      "loads_thickness_and_struct_slab_elevations_synced",
+      "openings_hoist_hydrant_dbbox_and_sealing_synced",
+      "mep_shafts_pos_size_elev_and_fire_req_synced",
+      "waterproofing_slab_drops_sumps_drains_and_screed_synced"
+    ],
+    "cad_model_conversion": "建筑完成面标高与结构板顶标高差须等于各区楼地面/防水/垫层埋管总构造厚度（单位 mm，1:1 核对，避免标高打架）。"
+  },
+  "evidence_required": [
+    "design_stage",
+    "coordination_phase",
+    "loads_thickness_and_struct_elevations_synced",
+    "openings_and_sealing_synced",
+    "mep_shafts_and_fire_req_synced",
+    "waterproofing_and_slab_drop_diff_synced"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 design_stage != 'construction_drawing' 或 coordination_phase == 'first_phase' -> N/A",
+    "step_2_evidence": "若四大核心核对项任一为 null -> REVIEW",
+    "step_3_verdict": "若四大核心核对项任一为 false -> FAIL；全部为 true -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁误认为 05SJ806 表4.5 要求水暖电专业把设备荷载提给建筑专业（已核 p.46-47 原图，“荷载”列刻意留空，系机电直接提结构）",
+      "严禁建筑专业在未核对结构楼板面标高（表4.4）和暖通垫层埋管厚度（续表4.5）的情况下直接出施工图"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": [
+      "GB 55031-2022"
+    ],
+    "note": "GB 55037-2022 管井与封堵防火强条（p.30-31）已核销；民建通用构造互提衔接仍待 GB 55031-2022。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§6.3.1-6.3.5",
+          "§6.4.4"
+        ],
+        "pdf_pages": [
+          30,
+          31
+        ],
+        "printed_pages": [
+          26,
+          27
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §6.3.3-6.3.5 及 §6.4.4 明确管井每层防火封堵、穿越孔隙封堵组件耐火性能 >= 分隔部位及管井检查门甲/乙/丙三级要求，建筑与机电互提须同步反映"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "document.readback"
+    ],
+    "gap_note": "跨专业互提资料一致性需联合比对建筑/结构/机电多专业图纸与提资表，超出单张建筑 DWG 读取范围。"
+  },
+  "tests_ref": "tests/boundary/COORD-MECH-001.cases.json"
+}

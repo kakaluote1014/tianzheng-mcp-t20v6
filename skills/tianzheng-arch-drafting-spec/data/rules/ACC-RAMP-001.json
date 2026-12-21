@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "ACC-RAMP-001",
+  "title": "无障碍轮椅坡道坡度、单段提升高、通行净宽、休息平台与连贯扶手（GB 55019-2021 §2.3 & §2.8 全文强制）",
+  "canonical_clause_id": "GB 55019-2021@2021#2.3.1",
+  "canonical_clause_ids": [
+    "GB 55019-2021@2021#2.3.1",
+    "GB 55019-2021@2021#2.3.2",
+    "GB 55019-2021@2021#2.3.3",
+    "GB 55019-2021@2021#2.3.4",
+    "GB 55019-2021@2021#2.3.5",
+    "GB 55019-2021@2021#2.8.1",
+    "GB 55019-2021@2021#2.8.3",
+    "GB 55019-2021@2021#2.8.4"
+  ],
+  "clause_card_ref": "data/clauses/gb55019_2021_2_3_and_2_8.json",
+  "source": {
+    "source_id": "gb55019_2021",
+    "doc_code": "GB 55019-2021",
+    "version": "2021",
+    "clause": "§2.3.1–2.3.5、§2.8.1–2.8.4",
+    "pdf_pages": [6, 9],
+    "printed_pages": [3, 6],
+    "sha256": "ee78b16e1dec13b83f2361fb4a1bd6a07eb6320b6f82d9082fdbcb9f8c7416bb",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "无障碍通行设施 / 轮椅坡道 / 坡度、净宽、平台与扶手",
+  "scope": {
+    "is_wheelchair_ramp": true
+  },
+  "scope_notes": {
+    "applies_to": "新建、改建和扩建建筑与市政工程中的轮椅坡道（含填补 CIV-RAMP-001 无障碍坡道缺口）：横坡 <=1:50 (2%)、纵坡 <=1:12 (8.33%) [条件受限且起止高差 <=150mm 时 <=1:10 (10%)]、单段提升高 <=750mm、通行净宽 >=1200mm、起终及休息平台水平长 >=1500mm 且不被门扇/物体占用、高 >300mm 且纵坡 >1:20 (5%) 设两侧连贯扶手（高 850~900mm，水平延伸 >=300mm，末端转折 >=100mm，距墙 >=40mm）及临空侧安全阻挡",
+    "out_of_scope": [
+      "non_accessible_pedestrian_or_vehicle_ramp（非无障碍普通步行坡道转 CIV-RAMP-001，机动车坡道转 JGJ 100，判 N/A）",
+      "flat_slope_entrance_le_1_20（坡度 <=1:20 的平坡出入口归口 ACC-DOOR-001，不触发轮椅坡道扶手）"
+    ]
+  },
+  "exceptions": [
+    "constrained_low_rise_1_10_exception（§2.3.1(1)：条件受限且坡段起止点高差 <=150mm 时，纵坡放宽至 <=1:10）",
+    "low_or_gentle_ramp_no_handrail_required（§2.3.4：高度 <=300mm 或纵坡 <=1:20 时不强制设两侧扶手）"
+  ],
+  "measurement": {
+    "unit": "mm_and_ratio",
+    "max_cross_slope": 0.02,
+    "max_longitudinal_slope_standard": 0.083334,
+    "max_longitudinal_slope_constrained_rise_le_150mm": 0.1,
+    "max_rise_per_segment_mm": 750,
+    "min_clear_width_mm": 1200,
+    "min_landing_length_mm": 1500,
+    "handrail_trigger_rise_mm": 300,
+    "handrail_trigger_slope": 0.05,
+    "handrail_height_range_mm": [850, 900],
+    "handrail_lower_height_range_mm": [650, 700],
+    "handrail_min_horizontal_extension_mm": 300,
+    "handrail_min_end_return_mm": 100,
+    "handrail_min_wall_clearance_mm": 40,
+    "cad_model_conversion": "坡道净宽、提升高、平台净长与扶手高度/延伸在 CAD 1:1 模型空间按 mm 实测（1.20m=1200mm, 1.50m=1500mm）；坡度为无量纲高长比。"
+  },
+  "evidence_required": [
+    "is_wheelchair_ramp",
+    "cross_slope_ratio",
+    "longitudinal_slope_ratio",
+    "is_site_constrained",
+    "segment_rise_mm",
+    "clear_width_mm",
+    "landing_length_mm",
+    "landing_obstructed_by_door_or_object",
+    "has_both_side_continuous_handrails_if_triggered",
+    "handrail_height_mm_if_triggered",
+    "handrail_horizontal_extension_mm_if_triggered",
+    "has_dropoff_safety_barrier_if_handrail"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 is_wheelchair_ramp != true -> N/A",
+    "step_2_evidence": "若 cross_slope_ratio / longitudinal_slope_ratio / segment_rise_mm / clear_width_mm / landing_length_mm / landing_obstructed_by_door_or_object 任一缺失 -> REVIEW",
+    "step_3_geometry": "cross_slope_ratio > 0.02 -> FAIL；max_slope = 0.10 if (is_site_constrained and segment_rise_mm <= 150) else (1/12 + 1e-6)；longitudinal_slope_ratio > max_slope -> FAIL；segment_rise_mm > 750 或 clear_width_mm < 1200 或 landing_length_mm < 1500 或 landing_obstructed_by_door_or_object == true -> FAIL",
+    "step_4_handrail": "若 segment_rise_mm > 300 且 longitudinal_slope_ratio > 0.05：校验 has_both_side_continuous_handrails、850 <= handrail_height_mm <= 900、handrail_horizontal_extension_mm >= 300、has_dropoff_safety_barrier == true（缺字段返 REVIEW，不满足返 FAIL）；全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁在高差 >150mm 或非受限条件下放行 1:10 轮椅坡道（§2.3.1(1) 1:10 须同时满足“条件受限”且“高差 <=150mm”）",
+      "严禁将门扇开启扫掠区计入起终/休息平台 1.50m 水平净长（§2.3.3 明令门扇开启和物体不应占用此范围空间）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_mandatory_national_code",
+    "missing_local_sources": [],
+    "note": "GB 55019-2021 为现行全文强制工程建设通用规范，本地原图 p.6、p.9 已逐字核验，直接填补 CIV-RAMP-001 缺口。"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": ["ramp.create", "document.readback"],
+    "gap_note": "可读取坡道平面净宽、起终平台长及纵坡高差，但横坡、扶手 300mm 水平延伸及门扇开启占位须结合总图/平面叠加核查。"
+  },
+  "tests_ref": "tests/boundary/ACC-RAMP-001.cases.json"
+}

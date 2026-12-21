@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-ENTRANCE-002",
+  "title": "住宅公共出入口外门通行净宽（单扇与双扇）",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.7(2)",
+  "clause_card_ref": "data/clauses/gb55038_2025_4_2_7.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.2.7 第2款",
+    "pdf_pages": [
+      15
+    ],
+    "printed_pages": [
+      12
+    ],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 公共空间 / 公共出入口外门",
+  "scope": {
+    "building": "residential",
+    "entrance": "public",
+    "door_role": "exterior_door"
+  },
+  "scope_notes": {
+    "applies_to": "住宅建筑公共出入口外门（含单扇外门与双扇外门）",
+    "out_of_scope": [
+      "residential_unit_entry_door（住宅套内户门适用 GB 55038-2025@2025#4.1.14 / RES-DOOR-001，本规则判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑超出 GB 55038-2025 范围，本规则判 N/A）"
+    ]
+  },
+  "exceptions": [],
+  "measurement": {
+    "metric": "door_clear_opening_width",
+    "definition": "扣除门框及门扇开启 90° 后厚度的实际有效通行净宽（双扇门除检验总通行净宽外，须单独检验至少 1 扇门的通行净宽）。",
+    "unit": "mm",
+    "source_values_raw": {
+      "total_clear_width": "1.10m",
+      "double_leaf_min_single_leaf_clear_width": "0.80m"
+    },
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（1.10m = 1100mm，0.80m = 800mm），严禁乘比例分母 S。"
+  },
+  "thresholds": {
+    "total_clear_width_mm": {
+      "operator": ">=",
+      "value": 1100
+    },
+    "double_leaf_max_single_leaf_clear_width_mm": {
+      "condition": "leaf_count == 2",
+      "operator": ">=",
+      "value": 800
+    }
+  },
+  "evidence_required": [
+    "leaf_count",
+    "clear_width_source_type",
+    "total_clear_width_mm",
+    "max_single_leaf_clear_width_mm_if_double_leaf"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 entrance != 'public' 或 door_role != 'exterior_door' -> N/A",
+    "step_2_evidence_integrity": "若 clear_width_source_type != 'verified_clear_width'（如仅有名义洞口宽 nominal_opening_width 或未暴露净宽）或 total_clear_width_mm 缺失或 leaf_count 缺失 -> REVIEW",
+    "step_3_total_width": "若 total_clear_width_mm < 1100 -> FAIL",
+    "step_4_double_leaf": "若 leaf_count == 2：若 max_single_leaf_clear_width_mm 缺失 -> REVIEW；若 max_single_leaf_clear_width_mm < 800 -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁拿名义门洞口宽（如 AutoCAD/T20 DXF 组码 40）直接充当实测通行净宽：1100mm 洞口扣门框与门扇占位后实测净宽必然小于 1100mm",
+      "严禁将软件测试参数（如 D-V2 80mm 门框扣减假设）冒充正式施工图门窗大样实测净宽；未提供门框/门扇净宽实证时必须返回 REVIEW（与 dfd5d0bd clear_width_status='needs_review' 对齐）"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_against_current_mandatory_codes",
+    "missing_local_sources": [],
+    "note": "已对照本地官方原件 GB 55037-2022.pdf（p.38）与 GB 55019-2021.pdf（p.7）核销完毕；双扇无障碍外门单扇 >=900mm 及单元门禁火灾自动释放覆写差异已登记。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§7.1.4(3)",
+          "§7.1.5",
+          "§7.1.6",
+          "§7.1.7"
+        ],
+        "pdf_pages": [
+          38
+        ],
+        "printed_pages": [
+          34
+        ]
+      },
+      {
+        "standard_code": "GB 55019-2021",
+        "clauses": [
+          "§2.5.4",
+          "§2.5.5",
+          "§2.5.8"
+        ],
+        "pdf_pages": [
+          7
+        ],
+        "printed_pages": [
+          4
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §7.1.4(3) 确认首层疏散外门 >=1.10m 与 GB 55038-2025 §4.2.7(2) 一致，但 §7.1.5 新增净高 >=2.1m 且 §7.1.7 强制设门禁系统的住宅单元外门（仅户门豁免）具备火灾自动释放+内部无工具易开启+门内显著标识；GB 55019-2021 §2.5.4(1) 要求新建无障碍手动门开启净宽 >=900mm（双扇外门若作无障碍出入口，至少一扇净宽须 >=900mm 而非 800mm，较 GB 55038 双扇 800mm 更严！）"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": [
+      "opening.create",
+      "document.readback"
+    ],
+    "gap_note": "COM/DXF 仅暴露名义洞口宽（DXF 40）而不暴露扣除门框和门扇后的实际通行净宽，且未区分单/双扇子母门各自净宽，须由上游门窗表/构造参数补充实测净宽后方可自动判 PASS/FAIL。"
+  },
+  "tests_ref": "tests/boundary/RES-ENTRANCE-002.cases.json"
+}

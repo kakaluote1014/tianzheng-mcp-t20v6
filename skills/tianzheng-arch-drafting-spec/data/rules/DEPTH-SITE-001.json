@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "DEPTH-SITE-001",
+  "title": "总平面施工图定位坐标、绝对标高、道路坡度与消防间距/车道必标要素（24J804）",
+  "canonical_clause_id": "24J804@2024#4.2.4",
+  "canonical_clause_ids": [
+    "24J804@2024#4.2.4",
+    "24J804@2024#4.2.5",
+    "24J804@2024#3.2.2",
+    "24J804@2024#3.2.3",
+    "24J804@2024#3.2.5",
+    "24J804@2024#3.3.9",
+    "24J804@2024#补充说明4.2",
+    "24J804@2024#补充说明5.2"
+  ],
+  "clause_card_ref": "data/clauses/atlas_24j804_2024_site_cd_depth.json",
+  "source": {
+    "source_id": "atlas_24j804",
+    "doc_code": "24J804",
+    "version": "2024",
+    "clause": "§4.2.4、§4.2.5、补充说明 4.2/5.2/5.3、§3.2.2–3.2.5、§3.3.9",
+    "pdf_pages": [
+      7,
+      8,
+      33,
+      34,
+      35
+    ],
+    "printed_pages": [
+      4,
+      5,
+      30,
+      31,
+      32
+    ],
+    "sha256": "6b88eab83a22472d892fc6a8592d6fc633961808e6083b7668d766867301d8f5",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "施工图深度 / 总平面施工图 / 坐标定位、竖向标高、道路坡度与消防间距",
+  "scope": {
+    "design_stage": "construction_drawing",
+    "drawing_type": "site_plan_and_vertical_grading"
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑工程总平面施工图及竖向布置图必标要素核查：测量坐标网(X/Y 三位小数)与建筑外墙轴线交点定位坐标、±0.00 绝对标高及高程/坐标系统、四邻与室内外/地下室顶板及覆土标高、道路起/变坡/折/终点标高+纵坡度+坡长+坡型/道牙、消防车道/扑救场地标注、及涉及消防间距/日照的四邻现状建筑高度与标高",
+    "out_of_scope": [
+      "preliminary_design_relative_positioning_shortcut（初步设计阶段 3.2.4 允许建筑物暂用相对尺寸定位，施工图定位坐标严审判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "simple_project_merged_site_and_vertical_sheet（§4.2.10(1) & 补充说明 10.2：工程简单时竖向布置图可与总平面图或道路设计图合并，但必标要素不得缺漏）",
+    "relative_elevation_with_explicit_absolute_conversion（§3.3.9：如标注相对标高，注明与绝对标高换算关系亦合格）"
+  ],
+  "measurement": {
+    "unit": "m_and_completeness",
+    "typical_scales": [
+      "1:500",
+      "1:1000"
+    ],
+    "coordinate_decimal_places": 3,
+    "cad_model_conversion": "总平面图采用测量坐标系（X/Y，单位 m，保留 3 位小数）与绝对高程系统，须标明与建筑单体相对坐标/±0.000 的换算基准。"
+  },
+  "evidence_required": [
+    "design_stage",
+    "has_survey_grid_xy_and_3dec_redline_coords",
+    "has_building_axis_intersection_coords_and_spacing_check",
+    "has_datum_system_and_zero_absolute_elevation",
+    "uses_absolute_elevation_or_has_conversion_note",
+    "has_road_key_elevations_slope_length_and_curb",
+    "has_fire_lane_and_rescue_pad_labeled_if_applicable",
+    "involves_adjacent_fire_spacing_or_sunlight",
+    "has_adjacent_building_height_and_elevations_if_involved"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 design_stage != 'construction_drawing' -> N/A",
+    "step_2_fire_spacing_numeric_check": "若 check_mode == 'numeric_fire_separation_distance' -> REVIEW（24J804 仅管图面表达深度，防火间距法定数值须由防火规范/待补 GB 55037-2022 核定）",
+    "step_3_completeness": "核心布尔项任一缺失（或 involves_adjacent_fire_spacing_or_sunlight==true 且缺邻建高度标高项）-> REVIEW；任一必标项为 false -> FAIL；全部为 true -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁仅标相对标高而省略绝对标高及换算关系（违反 §3.3.9 / §4.2.4(9)）",
+      "严禁对用地红线钉桩面积四舍五入或省略三位小数补 0（违反 §3.2.2）",
+      "严禁把 24J804 总图表达深度当作防火间距或道路最大坡度的实体规范数值判据"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_against_current_mandatory_codes",
+    "missing_local_sources": [],
+    "note": "已对照本地官方原件 GB 55037-2022.pdf（p.13-15）核销完毕；总平面图面表达深度仍以现行 24J804 为准。",
+    "verified_against": [
+      {
+        "standard_code": "GB 55037-2022",
+        "clauses": [
+          "§3.3.1",
+          "§3.3.2",
+          "§3.4.1-3.4.7"
+        ],
+        "pdf_pages": [
+          13,
+          14,
+          15
+        ],
+        "printed_pages": [
+          9,
+          10,
+          11
+        ]
+      }
+    ],
+    "override_diffs": [
+      "GB 55037-2022 §3.3.1 明确 >100m 民用建筑防火间距刚性底线（13/9/11/14m），§3.3.2 明确连廊/天桥/下部建筑连接按两座独立建筑定间距，与 24J804 总图深度表达要求无冲突"
+    ],
+    "reconciled_date": "2026-12-14"
+  },
+  "mcp_binding": {
+    "status": "gap",
+    "tools": [
+      "document.readback"
+    ],
+    "gap_note": "总平面测量坐标网、三位小数界址坐标、等高距及道路坡度箭头属总图专业图元，待扩展总图解析工具。"
+  },
+  "tests_ref": "tests/boundary/DEPTH-SITE-001.cases.json"
+}

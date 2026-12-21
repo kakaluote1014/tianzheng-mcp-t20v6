@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "CIV-STAIR-002",
+  "title": "民建楼梯每梯段踏步级数（3~18级）与表 6.8.10 踏步最小宽度及最大高度",
+  "status": "approved",
+  "canonical_clause_id": "GB 50352-2019@2019#6.8.10",
+  "canonical_clause_ids": [
+    "GB 50352-2019@2019#6.8.5",
+    "GB 50352-2019@2019#6.8.10"
+  ],
+  "clause_card_ref": "data/clauses/gb50352_2019_6_8_5_and_6_8_10.json",
+  "source": {
+    "source_id": "gb50352_2019",
+    "doc_code": "GB 50352-2019",
+    "version": "2019",
+    "clause": "§6.8.5、§6.8.10（表 6.8.10 全 12 类）",
+    "pdf_pages": [37, 38],
+    "printed_pages": [30, 31],
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "建筑物设计 / 楼梯 / 踏步级数与宽高限值",
+  "scope": {
+    "building_category": "civil",
+    "stair_type": "civil_stair"
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑各类楼梯每个梯段踏步级数（3~18级）及按表 6.8.10（2019版全部12类）对应的踏步最小宽度与最大高度",
+    "out_of_scope": [
+      "industrial_stair（工业建筑楼梯超出 GB 50352-2019 范围，判 N/A）",
+      "exterior_step_not_stair（室外台阶按 §6.7.1 核查，不适用本楼梯踏步表，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "spiral_or_fan_step_tread_width_measured_at_250mm_from_inner_handrail（表 6.8.10 注：螺旋楼梯和扇形踏步离内侧扶手中心 250mm 处的踏步宽度不应小于 220mm）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "steps_per_flight": "3 <= steps_per_flight <= 18",
+    "table_6_8_10_thresholds_mm": {
+      "residential_public": {"min_tread": 260, "max_riser": 175},
+      "residential_interior": {"min_tread": 220, "max_riser": 200},
+      "primary_school_dormitory": {"min_tread": 260, "max_riser": 150},
+      "other_dormitory": {"min_tread": 270, "max_riser": 165},
+      "elderly_residential": {"min_tread": 300, "max_riser": 150},
+      "elderly_public": {"min_tread": 320, "max_riser": 130},
+      "nursery_kindergarten": {"min_tread": 260, "max_riser": 130},
+      "primary_school": {"min_tread": 260, "max_riser": 150},
+      "crowded_public_and_highschool_college": {"min_tread": 280, "max_riser": 165},
+      "other_civil": {"min_tread": 260, "max_riser": 175},
+      "supertall_core_stair": {"min_tread": 250, "max_riser": 180},
+      "maintenance_service_stair": {"min_tread": 220, "max_riser": 200}
+    },
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（0.260m=260mm 等）。"
+  },
+  "evidence_required": [
+    "stair_category",
+    "steps_per_flight",
+    "tread_width_mm",
+    "riser_height_mm"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building_category != 'civil' 或 stair_type != 'civil_stair' -> N/A",
+    "step_2_evidence": "若 stair_category / steps_per_flight / tread_width_mm / riser_height_mm 任一缺失 -> REVIEW；若 stair_category 不在表 6.8.10 12 类中 -> REVIEW",
+    "step_3_checks": "若 steps_per_flight < 3 或 steps_per_flight > 18 -> FAIL；按 stair_category 查表得 min_tread / max_riser，若 tread_width_mm < min_tread 或 riser_height_mm > max_riser -> FAIL；否则 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁使用已废止 GB 50352-2005 的 6 类旧表分类替代 GB 50352-2019 表 6.8.10 的 12 类新表（如 2019 版已将幼儿园 0.260/0.130 与小学校 0.260/0.150 拆分，并新增老年人建筑 0.300/0.150 与 0.320/0.130、超高层核心筒 0.250/0.180）",
+      "严禁仅凭平面踏步宽度合格就省略剖面踏步高度与单梯段级数核查"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 50352-2019 表 6.8.10 与 GB 55031-2022 现行通规楼梯踏步要求之交叉核销因本地缺原件保持 pending_source_verification；新建住宅公共楼梯同步满足 GB 55038-2025 §4.2.2(2)（260/175mm）。"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": ["stair.rect_create", "document.readback"],
+    "gap_note": "平面回读可提取梯段踏步数与踏步宽，但踏步高与建筑使用类别语义须由剖面与项目元数据补充。"
+  },
+  "tests_ref": "tests/boundary/CIV-STAIR-002.cases.json"
+}

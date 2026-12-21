@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "18J811-1@2018#6.1.1",
+  "related_canonical_ids": [
+    "18J811-1@2018#6.1.3",
+    "18J811-1@2018#6.1.4",
+    "18J811-1@2018#6.2.5"
+  ],
+  "source_id": "atlas_18j811_1",
+  "standard_code": "18J811-1",
+  "underlying_standard_code": "GB 50016-2014(2018)",
+  "version": "2018",
+  "standard_title": "《建筑设计防火规范》图示（按 GB 50016-2014(2018年版)编制）",
+  "mandatory_in_2018_original": true,
+  "is_bold_in_original": {"6.1.1": true, "6.1.3": false, "6.1.4": false, "6.2.5": true},
+  "chapter": "6",
+  "chapter_title": "建筑构造",
+  "section": "6.1、6.2",
+  "section_title": "防火墙与建筑构件和管道（窗间墙）",
+  "clause": "6.1.1、6.1.3、6.1.4、6.2.5",
+  "source_file": {
+    "relative_path": "建筑施工图设计可用资料图集/18J811-1 《建筑设计防火规范》图示.pdf",
+    "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+    "size_bytes": 98423847,
+    "total_pdf_pages": 276,
+    "text_layer_type": "scanned_image_only"
+  },
+  "page_anchor": {
+    "pdf_pages": [162, 163, 169],
+    "atlas_pages": ["6-1", "6-2", "6-8"],
+    "page_offset_formula": "section_numbered",
+    "cross_page_break": null
+  },
+  "verified_clauses": {
+    "6.1.1": "防火墙应直接设置在建筑的基础或框架、梁等承重结构上，框架、梁等承重结构的耐火极限不应低于防火墙的耐火极限。防火墙应从楼地面基层隔断至梁、楼板或屋面板的底面基层。当高层厂房（仓库）屋顶承重结构和屋面板的耐火极限低于1.00h，其他建筑屋顶承重结构和屋面板的耐火极限低于0.50h时，防火墙应高出屋面0.5m以上。（注：民用建筑防火墙耐火极限 3.00h 源自表 5.1.2。）",
+    "6.1.3": "建筑外墙为难燃性或可燃性墙体时，防火墙应凸出墙的外表面0.4m以上，且防火墙两侧的外墙均应为宽度均不小于2.0m的不燃性墙体，其耐火极限不应低于外墙的耐火极限。建筑外墙为不燃性墙体时，防火墙可不凸出墙的外表面。紧靠防火墙两侧的门、窗、洞口之间最近边缘的水平距离不应小于2.0m；采取设置乙级防火窗等防止火灾水平蔓延的措施时，该距离不限。",
+    "6.1.4": "建筑内的防火墙不宜设置在转角处，确需设置时，内转角两侧墙上的门、窗、洞口之间最近边缘的水平距离不应小于4.0m；采取设置乙级防火窗等防止火灾水平蔓延的措施时，该距离不限。",
+    "6.2.5": "除本规范另有规定外，建筑外墙上、下层开口之间应设置高度不小于1.2m的实体墙或挑出宽度不小于1.0m、长度不小于开口宽度的防火挑檐；当室内设置自动喷水灭火系统时，上、下层开口之间的实体墙高度不应小于0.8m。当上、下层开口之间设置实体墙确有困难时，可设置防火玻璃墙，但高层建筑的防火玻璃墙的耐火完整性不应低于1.00h，多层建筑的防火玻璃墙的耐火完整性不应低于0.50h。外窗的耐火完整性不应低于防火玻璃墙的耐火完整性要求。住宅建筑外墙上相邻户开口之间的墙体宽度不应小于1.0m；小于1.0m时，应在开口之间设置突出外墙不小于0.6m的隔板。实体墙、防火挑檐和隔板的耐火极限和燃烧性能，均不应低于相应耐火等级建筑外墙的要求。"
+  },
+  "rule_ids": ["FIRE-WALL-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 150-160 DPI renders of PDF p.162, 163, 169 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50016_18j811_index.json",
+      "diffs_found": [
+        "【重大页码纠错】旧索引将 §6.2.5 错标为 PDF p.168（6-7，实为 §6.2.4），实核 §6.2.5 位于 PDF p.169（6-8）；且旧索引将图示耐火完整性 a≥1.00h/0.50h 误 OCR 为 a>1.00h/0.50h",
+        "旧索引 §6.1.3 漏录第一段末尾“，其耐火极限不应低于外墙的耐火极限。”"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55037-2022"]
+  }
+}

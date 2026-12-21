@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "FIRE-SHAFT-001",
+  "canonical_clause_id": "18J811-1@2018#6.2.9(2)",
+  "description": "竖向管井独立设置、1.00h 井壁、FM丙检查门、每层封堵与管道井 100mm 门槛测试集",
+  "cases": [
+    {
+      "case_id": "FIRE-SHAFT-001-B01",
+      "category": "boundary",
+      "name": "独立管道井壁 1.00h、FM丙检查门、每层楼板封堵、门槛恰好 100mm（全边界通过）",
+      "input": {
+        "building_category": "civil", "shaft_type": "pipe_shaft",
+        "independently_separated": true, "shaft_wall_fire_resistance_h": 1.0,
+        "has_inspection_door": true, "inspection_door_fire_rating": "FM丙",
+        "sealed_at_every_floor_slab": true, "threshold_or_raised_floor_mm": 100
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "SHAFT_FIRESTOP_DOOR_THRESHOLD_OK",
+      "rationale": "满足 18J811-1 §6.2.9(2)-(3) 与 GB 50352-2019 §6.16.2(4) 全部下限，PASS。"
+    },
+    {
+      "case_id": "FIRE-SHAFT-001-P01",
+      "category": "positive",
+      "name": "独立排烟道井壁 1.00h、无检查门、内部风道不每层封死（排烟道例外通过）",
+      "input": {
+        "building_category": "civil", "shaft_type": "smoke_exhaust_duct",
+        "independently_separated": true, "shaft_wall_fire_resistance_h": 1.0,
+        "has_inspection_door": false
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "SMOKE_DUCT_SHAFT_OK",
+      "rationale": "排烟道独立设置且井壁 >= 1.00h，不错误套用电缆/管道井每层楼板封死，PASS。"
+    },
+    {
+      "case_id": "FIRE-SHAFT-001-N01",
+      "category": "negative",
+      "name": "强电电缆井与给水管道井合设且未每层封堵（不通过）",
+      "input": {
+        "building_category": "civil", "shaft_type": "cable_shaft",
+        "independently_separated": false, "shaft_wall_fire_resistance_h": 1.0,
+        "has_inspection_door": true, "inspection_door_fire_rating": "FM丙",
+        "sealed_at_every_floor_slab": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "SHAFT_NOT_SEPARATE_OR_UNSEALED",
+      "rationale": "违反 §6.2.9(2)-(3) 独立设置及每层楼板防火封堵强条，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-SHAFT-001-N02",
+      "category": "negative",
+      "name": "电缆井检查门采用普通木门 M0718 而非丙级防火门 FM丙（不通过）",
+      "input": {
+        "building_category": "civil", "shaft_type": "cable_shaft",
+        "independently_separated": true, "shaft_wall_fire_resistance_h": 1.0,
+        "has_inspection_door": true, "inspection_door_fire_rating": "non_fire_rated",
+        "sealed_at_every_floor_slab": true
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "INSPECTION_DOOR_NOT_FM_BING",
+      "rationale": "违反 §6.2.9(2) 井壁检查门应采用丙级防火门，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-SHAFT-001-B02",
+      "category": "boundary",
+      "name": "管道井检修门门槛仅 80mm < 100mm（低 20mm 不通过）",
+      "input": {
+        "building_category": "civil", "shaft_type": "pipe_shaft",
+        "independently_separated": true, "shaft_wall_fire_resistance_h": 1.0,
+        "has_inspection_door": true, "inspection_door_fire_rating": "FM丙",
+        "sealed_at_every_floor_slab": true, "threshold_or_raised_floor_mm": 80
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "PIPE_SHAFT_THRESHOLD_BELOW_100MM",
+      "rationale": "80mm < 100mm，违反 GB 50352-2019 §6.16.2(4)，判 FAIL。"
+    },
+    {
+      "case_id": "FIRE-SHAFT-001-E01",
+      "category": "out_of_scope",
+      "name": "住宅电梯井道（非电缆/管道/排烟井道）",
+      "input": { "building_category": "civil", "shaft_type": "elevator_shaft" },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_ELEVATOR_SHAFT",
+      "rationale": "电梯井道由 §6.2.9(1)/(5) 与 GB 55038-2025 §4.2.6 单独规制，本规则判 N/A。"
+    },
+    {
+      "case_id": "FIRE-SHAFT-001-R01",
+      "category": "missing_evidence",
+      "name": "仅平面图可见管道井与 FM丙 编号，缺每层楼板封堵与门槛高度详图（缺证）",
+      "input": {
+        "building_category": "civil", "shaft_type": "pipe_shaft",
+        "independently_separated": true, "shaft_wall_fire_resistance_h": 1.0,
+        "has_inspection_door": true, "inspection_door_fire_rating": "FM丙",
+        "sealed_at_every_floor_slab": null, "threshold_or_raised_floor_mm": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_FIRESTOP_AND_THRESHOLD_EVIDENCE",
+      "rationale": "平面图无每层楼板封堵及 100mm 门槛详图依据，返回 REVIEW。"
+    }
+  ]
+}

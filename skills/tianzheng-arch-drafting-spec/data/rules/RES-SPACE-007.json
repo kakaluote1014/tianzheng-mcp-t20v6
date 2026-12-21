@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-SPACE-007",
+  "title": "住宅卧室/起居室/厨房自然通风开口面积（含外设阳台合并面积算式）",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#6.3.3",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#6.3.3",
+    "GB 55038-2025@2025#6.3.3(1)",
+    "GB 55038-2025@2025#6.3.3(2)"
+  ],
+  "clause_card_ref": "data/clauses/gb55038_2025_6_3_3.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§6.3.3（导语及第1–2款）",
+    "pdf_pages": [20, 21],
+    "printed_pages": [17, 18],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "室内环境 / 热环境 / 自然通风开口面积",
+  "scope": {
+    "building": "residential",
+    "targets": ["whole_dwelling_unit", "bedroom", "living_room", "kitchen"]
+  },
+  "scope_notes": {
+    "applies_to": "住宅套型整体、卧室、起居室、厨房的自然通风有效开口面积（含房间/厨房外设置阳台时按房间+阳台地面面积总和核验）",
+    "out_of_scope": [
+      "bathroom_or_storage（卫生间/贮藏室不在 §6.3.3 比例条款范围内，判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [],
+  "measurement": {
+    "unit": "m2",
+    "formulas": {
+      "whole_dwelling_unit": "vent_opening_area_m2 >= 0.05 * floor_area_m2",
+      "bedroom_or_living_direct": "has_exterior_balcony == false -> vent_opening_area_m2 >= 0.05 * room_floor_area_m2",
+      "bedroom_or_living_with_balcony": "has_exterior_balcony == true -> balcony_vent_opening_area_m2 >= 0.05 * (room_floor_area_m2 + balcony_floor_area_m2) AND room_to_balcony_vent_opening_area_m2 >= 0.05 * room_floor_area_m2",
+      "kitchen_direct": "has_exterior_balcony == false -> vent_opening_area_m2 >= max(0.10 * room_floor_area_m2, 0.60)",
+      "kitchen_with_balcony": "has_exterior_balcony == true -> balcony_vent_opening_area_m2 >= max(0.10 * (room_floor_area_m2 + balcony_floor_area_m2), 0.60) AND room_to_balcony_vent_opening_area_m2 >= max(0.10 * room_floor_area_m2, 0.60)"
+    },
+    "cad_model_conversion": "平面面积由 CAD 1:1 模型空间 mm² 换算为 m²（area_m2 = area_mm2 / 1e6）；有效通风开口面积须按门窗立面实际可开启扇有效面积计，非整窗洞口面积。"
+  },
+  "evidence_required": [
+    "target_type",
+    "room_floor_area_m2",
+    "has_exterior_balcony_if_room",
+    "balcony_floor_area_m2_if_balcony",
+    "vent_opening_source_type",
+    "vent_opening_area_m2",
+    "balcony_vent_opening_area_m2_if_balcony"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 target_type 不在 [whole_dwelling_unit, bedroom, living_room, kitchen] -> N/A",
+    "step_2_evidence": "若 vent_opening_source_type != 'operable_vent_area'（如仅提供整窗洞口面积 window_opening_area_only）或 room_floor_area_m2 / vent_opening_area_m2 缺失 -> REVIEW；房间类若 has_exterior_balcony 缺失 -> REVIEW；若 has_exterior_balcony == true 且 balcony_floor_area_m2 或 balcony_vent_opening_area_m2 缺失 -> REVIEW",
+    "step_3_calc": "全套 >= 5%；卧/起直接开口 >= 5% 房间面积，外设阳台时阳台开口 >= 5%（房间+阳台）；厨房直接开口 >= max(10% 厨房面积, 0.60m²)，外设阳台时阳台开口 >= max(10%（厨房+阳台）, 0.60m²)。全部满足 -> PASS，否则 -> FAIL"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁拿窗洞口总面积（宽×高）直接冒充自然通风有效开口面积（须按可开启扇有效开启面积计算，含平开窗/悬窗开启角度折算）",
+      "严禁房间或厨房外设封闭/开敞阳台时漏加阳台地面面积，或漏校厨房 0.60m² 绝对面积底线"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 55038-2025 为现行全文强制住宅项目规范；与 GB 55031-2022 自然通风通用要求的交叉核销保持 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": ["space.create", "opening.create", "document.readback"],
+    "gap_note": "space.create 可回读房间平面面积，但窗扇有效可开启通风面积与阳台连通拓扑须结合门窗立面分格与开启方式计算。"
+  },
+  "tests_ref": "tests/boundary/RES-SPACE-007.cases.json"
+}

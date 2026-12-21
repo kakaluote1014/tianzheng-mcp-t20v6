@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "RES-STAIR-002",
+  "title": "住宅公共楼梯踏步尺寸、栏杆扶手与楼梯井防坠措施",
+  "status": "approved",
+  "canonical_clause_id": "GB 55038-2025@2025#4.2.2(2)",
+  "canonical_clause_ids": [
+    "GB 55038-2025@2025#4.2.2(2)",
+    "GB 55038-2025@2025#4.2.2(3)",
+    "GB 55038-2025@2025#4.2.2(4)"
+  ],
+  "clause_card_ref": "data/clauses/gb55038_2025_4_2_2.json",
+  "source": {
+    "source_id": "gb55038_2025",
+    "doc_code": "GB 55038-2025",
+    "version": "2025",
+    "clause": "§4.2.2 第2款、第3款、第4款",
+    "pdf_pages": [14, 15],
+    "printed_pages": [11, 12],
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "建筑空间 / 公共空间 / 公共楼梯踏步与防坠防护",
+  "scope": {
+    "building": "residential",
+    "stair_type": "public_stair"
+  },
+  "scope_notes": {
+    "applies_to": "住宅建筑公共楼梯踏步宽/高与一致性、首末步标志、扶手与水平段栏杆高度、竖杆净距及楼梯井防坠防攀措施",
+    "out_of_scope": [
+      "residential_interior_private_stair（套内自用楼梯，判 N/A）",
+      "non_residential_civil_building（非住宅民用建筑，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "horizontal_railing_1200mm_only_when_length_gt_500mm（第3款水平段扶手 >= 1200mm 仅在水平段栏杆长度 > 500mm 时触发）",
+    "stairwell_fall_protection_only_when_well_width_gt_110mm（第4款防坠防攀措施在楼梯井净宽 > 110mm 时强制触发；<= 110mm 不触发第4款）"
+  ],
+  "measurement": {
+    "unit": "mm",
+    "metrics": {
+      "tread_width_mm": "踏步宽度 >= 260mm",
+      "riser_height_mm": "踏步高度 <= 175mm",
+      "uniform_within_flight": "同一梯段内踏步宽高一致",
+      "first_last_step_marked": "首步和末步设明显标志",
+      "handrail_height_mm": "楼梯扶手高度 >= 900mm",
+      "horizontal_railing_height_mm": "水平段栏杆长度 > 500mm 时高度 >= 1200mm",
+      "vertical_bar_clear_spacing_mm": "竖向杆件间净距 <= 110mm",
+      "stairwell_clear_width_mm": "楼梯井净宽 > 110mm 时必须设防止人员坠落和儿童攀登措施"
+    },
+    "cad_model_conversion": "建筑实体工程尺寸在天正/CAD 1:1 模型空间直接按 mm 计量（0.26m=260mm, 0.175m=175mm, 0.90m=900mm, 0.50m=500mm, 1.20m=1200mm, 0.11m=110mm）。"
+  },
+  "thresholds": {
+    "tread_width_min_mm": 260,
+    "riser_height_max_mm": 175,
+    "handrail_height_min_mm": 900,
+    "horizontal_railing_trigger_length_gt_mm": 500,
+    "horizontal_railing_height_min_mm": 1200,
+    "vertical_bar_clear_spacing_max_mm": 110,
+    "stairwell_trigger_clear_width_gt_mm": 110
+  },
+  "evidence_required": [
+    "tread_width_mm",
+    "riser_height_mm",
+    "uniform_within_flight",
+    "first_last_step_marked",
+    "handrail_height_mm",
+    "horizontal_railing_length_mm",
+    "horizontal_railing_height_mm_if_length_gt_500mm",
+    "vertical_bar_clear_spacing_mm",
+    "stairwell_clear_width_mm",
+    "stairwell_fall_and_climb_protection_if_well_gt_110mm"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 building != 'residential' 或 stair_type != 'public_stair' -> N/A",
+    "step_2_step_geometry": "若 tread_width_mm/riser_height_mm/uniform_within_flight/first_last_step_marked 缺失 -> REVIEW；若 tread_width_mm < 260 或 riser_height_mm > 175 或 uniform_within_flight == false 或 first_last_step_marked == false -> FAIL",
+    "step_3_railing": "若 handrail_height_mm/horizontal_railing_length_mm/vertical_bar_clear_spacing_mm 缺失 -> REVIEW；若 handrail_height_mm < 900 或 vertical_bar_clear_spacing_mm > 110 -> FAIL；若 horizontal_railing_length_mm > 500：缺失 horizontal_railing_height_mm -> REVIEW，若 < 1200 -> FAIL",
+    "step_4_stairwell": "若 stairwell_clear_width_mm 缺失 -> REVIEW；若 stairwell_clear_width_mm > 110：缺失 stairwell_fall_and_climb_protection -> REVIEW，若 == false -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁沿用旧规范 GB 50352-2019 §6.8.8 水平段栏杆 1050mm 或 §6.8.9 仅限儿童场所楼梯井 > 200mm 的旧阈值：GB 55038-2025 统一收严为水平段 >= 1200mm 与全部住宅公共楼梯井 > 110mm 防坠防攀",
+      "严禁将天正楼梯平面生成的踏步数/平面宽直接等同于剖面踏步高与扶手栏杆详图合格"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "GB 55038-2025 为现行全文强制住宅项目规范（直接覆写 GB 50352-2019 §6.8.8/§6.8.9）；与 GB 55031-2022 的交叉核销因本地缺原件保持 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": ["stair.rect_create", "document.readback"],
+    "gap_note": "平面回读可提取踏步宽与楼梯井宽，但踏步高、首末步标志、扶手/水平段栏杆净高、竖杆净距及防坠防攀构造需结合楼梯剖面与大样详图证据，缺证返 REVIEW。"
+  },
+  "tests_ref": "tests/boundary/RES-STAIR-002.cases.json"
+}

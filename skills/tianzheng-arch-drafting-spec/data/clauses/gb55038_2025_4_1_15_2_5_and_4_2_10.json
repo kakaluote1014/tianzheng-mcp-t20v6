@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 55038-2025@2025#4.1.15(3)",
+  "related_canonical_ids": [
+    "GB 55038-2025@2025#4.1.15(2)",
+    "GB 55038-2025@2025#4.1.15(4)",
+    "GB 55038-2025@2025#4.1.15(5)",
+    "GB 55038-2025@2025#4.1.12",
+    "GB 55038-2025@2025#4.2.10(1)"
+  ],
+  "source_id": "gb55038_2025",
+  "standard_code": "GB 55038-2025",
+  "version": "2025",
+  "standard_title": "住宅项目规范",
+  "effective_date": "2025-05-01",
+  "mandatory": true,
+  "is_bold_in_original": true,
+  "chapter": "4",
+  "chapter_title": "居住空间",
+  "section": "4.1",
+  "section_title": "使用空间",
+  "clause": "4.1.15 第2–5款；4.1.12（封闭阳台）；4.2.10 第1款（开敞阳台雨水立管）",
+  "source_file": {
+    "relative_path": "住宅项目规范.pdf",
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "size_bytes": 3724937,
+    "total_pdf_pages": 26,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [13, 14, 16],
+    "printed_pages": [10, 11, 13],
+    "page_offset_formula": "printed_page = pdf_page - 3",
+    "cross_page_break": "§4.1.12 及 §4.1.15 引导句在 PDF p.13（印刷页 10）；§4.1.15 第1–5款全在 p.14（印刷页 11）；§4.2.10 在 p.16（印刷页 13）"
+  },
+  "verified_clauses": {
+    "4.1.15_lead": "设有阳台时，应符合下列规定：",
+    "4.1.15(2)": "阳台栏杆有放置物品或花盆的设施时，应采取防止物品或花盆坠落的措施；",
+    "4.1.15(3)": "开敞式阳台应采取有组织排水并采取防水措施；",
+    "4.1.15(4)": "放置洗衣机的阳台地面应采取有组织排水并设置防水层；",
+    "4.1.15(5)": "各套住宅之间毗连的阳台应设分户隔板。",
+    "4.1.12_balcony_excerpt": "厨房、卫生间、封闭阳台与相邻空间地面的高差不应大于0.015m，并应以斜坡过渡；户门的门槛高度和户门内外高差均不应大于0.015m。",
+    "4.2.10(1)": "给水总立管、消防立管、雨水立管（不包括设置在开敞式阳台的雨水立管）、供暖（空调）供回水总立管、配电和弱电干线（管）等；"
+  },
+  "scope_audit_notes": [
+    "§4.1.15(1)（阳台栏杆净高 >=1.20m、竖杆净距 <=0.11m、防攀登）已由 RES-SPACE-005 独立覆盖，本卡不重复。",
+    "诚实核查确认：GB 55038-2025 全文未包含“阳台连通门净宽/开启要求”、“阳台反坎高度数值”及“严寒/寒冷地区阳台封闭构造强制条款”（§4.1.9 翻起 0.25m 仅适用于卫生间，严禁移花接木至阳台）。"
+  ],
+  "rule_ids": ["RES-BALC-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI render of PDF p.13, 14, 16 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb55038_residential_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": ["逐字完全一致；仅旧索引 4.1.15 override_note 仅摘要第1款未提及第2–5款"]
+    },
+    "cross_standard_conflict_status": "verified_mandatory_national_code_with_partial_gaps",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55030-2022_or_local_waterproofing_code"]
+  }
+}

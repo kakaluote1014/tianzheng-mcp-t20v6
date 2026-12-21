@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "ACC-DOOR-001",
+  "title": "无障碍出入口平坡/门前净深/雨篷、门通行净宽、禁旋转门与门斗净间距（GB 55019-2021 §2.4 & §2.5 全文强制）",
+  "canonical_clause_id": "GB 55019-2021@2021#2.4.1",
+  "canonical_clause_ids": [
+    "GB 55019-2021@2021#2.4.1",
+    "GB 55019-2021@2021#2.4.2",
+    "GB 55019-2021@2021#2.4.3",
+    "GB 55019-2021@2021#2.5.2",
+    "GB 55019-2021@2021#2.5.3",
+    "GB 55019-2021@2021#2.5.4",
+    "GB 55019-2021@2021#2.5.5",
+    "GB 55019-2021@2021#2.5.7"
+  ],
+  "clause_card_ref": "data/clauses/gb55019_2021_2_4_and_2_5.json",
+  "source": {
+    "source_id": "gb55019_2021",
+    "doc_code": "GB 55019-2021",
+    "version": "2021",
+    "clause": "§2.4.1–2.4.3、§2.5.2–2.5.9",
+    "pdf_pages": [6, 7],
+    "printed_pages": [3, 4],
+    "sha256": "ee78b16e1dec13b83f2361fb4a1bd6a07eb6320b6f82d9082fdbcb9f8c7416bb",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": true,
+  "category": "无障碍通行设施 / 无障碍出入口与门 / 净宽、开启空间与门斗净深",
+  "scope": {
+    "is_accessible_entrance_or_door": true
+  },
+  "scope_notes": {
+    "applies_to": "无障碍出入口（平坡 <=1:20 或台阶+坡道/升降平台；非平坡门前门全开平台净深 >=1500mm + 雨篷；闸机 >=900mm）及无障碍通行流线上的门（禁旋转门；无挡块门槛且高差 <=15mm、斜面坡度 <=1:10；新建手动门净宽 >=900mm / 改造 >=800mm / 自动门 >=1000mm；连续多道门除摆动净距 >=1500mm；全玻璃门 850~1500mm 防撞提示）",
+    "out_of_scope": [
+      "non_accessible_secondary_or_service_door（非无障碍通道上的设备间或辅助服务门，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "level_slope_entrance_no_1500mm_platform（§2.4.2：地面坡度 <=1:20 的平坡出入口不强制另设 1.50m 门前平台，但上方仍须设雨篷）",
+    "fire_door_opening_force_exempt（§2.5.4(3)：防火门豁免 <=25N 开启力限制）",
+    "existing_retrofit_manual_door_800mm（§2.5.4(1)：既有建筑改造或改建手动门开启净宽 >=800mm）"
+  ],
+  "measurement": {
+    "unit": "mm_and_ratio",
+    "flat_entrance_max_slope": 0.05,
+    "non_flat_entrance_min_platform_depth_mm": 1500,
+    "vestibule_min_clear_spacing_excl_swing_mm": 1500,
+    "manual_door_min_clear_width_mm": {"new_or_expand": 900, "retrofit": 800},
+    "auto_door_min_clear_width_mm": 1000,
+    "gate_min_clear_width_mm": 900,
+    "max_threshold_diff_mm": 15,
+    "max_threshold_bevel_slope": 0.1,
+    "cad_model_conversion": "门净宽按开启后扣除门框与门扇厚度的真实通行净宽（mm）计量；平台 1500mm 与门斗 1500mm 均须扣除门扇开启扫掠投影后实测。"
+  },
+  "evidence_required": [
+    "is_accessible_entrance_or_door",
+    "project_type",
+    "door_type",
+    "door_clear_width_mm",
+    "has_threshold_or_stop",
+    "level_diff_mm_and_bevel_slope_if_diff",
+    "is_entrance",
+    "entrance_form_and_slope_if_entrance",
+    "platform_clear_depth_excl_swing_mm_if_non_flat_entrance",
+    "has_canopy_if_entrance",
+    "has_consecutive_doors",
+    "vestibule_clear_spacing_excl_swing_mm_if_consecutive"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 is_accessible_entrance_or_door != true -> N/A",
+    "step_2_revolving_and_width": "若 door_type == 'revolving' -> FAIL（§2.5.2 禁设旋转门）；缺失 door_type / door_clear_width_mm / project_type -> REVIEW；自动门 <1000 或新建手动门 <900 或改造手动门 <800 -> FAIL",
+    "step_3_threshold": "若 has_threshold_or_stop == true -> FAIL；若 level_diff_mm > 15 或 (level_diff_mm > 0 且 bevel_slope > 0.10) -> FAIL",
+    "step_4_entrance_and_vestibule": "若 is_entrance == true：缺失 entrance_form 或 has_canopy -> REVIEW；has_canopy == false -> FAIL；平坡坡度 >0.05 -> FAIL；非平坡缺失 platform_clear_depth_excl_swing_mm -> REVIEW，<1500 -> FAIL；若 has_consecutive_doors == true：缺失 vestibule_clear_spacing_excl_swing_mm -> REVIEW，<1500 -> FAIL；全满足返 PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁把新建住宅双扇公共外门的一扇 800mm（GB 55038 §4.2.7(2)）直接当作满足新建无障碍手动门 900mm 强条（GB 55019 §2.5.4(1)）",
+      "严禁用名义门洞宽 900mm（扣框扇后仅 ~800mm）充当开启后通行净宽 >=900mm，或用 GB 50352 门斗 0.80m 替代无障碍门斗 1.50m"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "verified_mandatory_national_code",
+    "missing_local_sources": [],
+    "note": "GB 55019-2021 §2.4–§2.5 现行全文强制，原图 p.6–7 已逐字核验；直接填补 CIV-DOOR-001 旋转门/门斗及 RES-ENTRANCE-002 无障碍缺口。"
+  },
+  "mcp_binding": {
+    "status": "partial",
+    "tools": ["opening.create", "document.readback"],
+    "gap_note": "可核查门开启弧线、门斗扣除扫掠净距与门洞宽，但扣框扇净宽、25N 开启力、3s 闭门时间及雨篷需详图与门窗表。"
+  },
+  "tests_ref": "tests/boundary/ACC-DOOR-001.cases.json"
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB/T 50001-2017@2017#4.0.1",
+  "related_canonical_ids": [
+    "GB/T 50001-2017@2017#4.0.3",
+    "GB/T 50001-2017@2017#5.0.2",
+    "GB/T 50001-2017@2017#5.0.7",
+    "GB/T 50001-2017@2017#6.0.4"
+  ],
+  "source_id": "gbt50001_2017",
+  "standard_code": "GB/T 50001-2017",
+  "version": "2017",
+  "standard_title": "房屋建筑制图统一标准",
+  "effective_date": null,
+  "effective_date_note": "住建部信息公开拆分版 PDF 缺失封面与公告页，未在原件页内印出实施日期。",
+  "mandatory": false,
+  "chapter": "4、5、6",
+  "chapter_title": "图线 / 字体 / 比例",
+  "clause": "4.0.1–4.0.3、5.0.2–5.0.7、6.0.1–6.0.4",
+  "source_file": {
+    "relative_path": "房屋建筑制图统一标准.pdf",
+    "sha256": "64198fe65d7bb87033842cbb8c42df06f9eda52b24ebf94e10fd9aa430936e46",
+    "size_bytes": 14661365,
+    "total_pdf_pages": 135,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [19, 20, 21, 22, 23],
+    "printed_pages": [13, 14, 15, 16, 17],
+    "page_offset_formula": "printed_page = pdf_page - 6",
+    "cross_page_break": null
+  },
+  "verified_clauses": {
+    "4.0.1": "图线的基本线宽b，宜按照图纸比例及图纸性质从1.4mm、1.0mm、0.7mm、0.5mm线宽系列中选取。每个图样，应根据复杂程度与比例大小，先选定基本线宽b，再选用表4.0.1中相应的线宽组。",
+    "4.0.3": "同一张图纸内，相同比例的各图样应选用相同的线宽组。",
+    "5.0.2": "文字的字高，应从表5.0.2中选用。字高大于10mm的文字宜采用True type字体，如需书写更大的字，其高度应按√2的倍数递增。",
+    "5.0.3": "图样及说明中的汉字，宜优先采用True type字体中的宋体字型，采用矢量字体时应为长仿宋体字型。同一图纸字体种类不应超过两种。矢量字体的宽高比宜为0.7，且应符合表5.0.3的规定，打印线宽宜为0.25mm～0.35mm；True type字体宽高比宜为1。",
+    "5.0.7": "字母及数字的字高不应小于2.5mm。",
+    "6.0.3": "比例宜注写在图名的右侧，字的基准线应取平；比例的字高宜比图名的字高小一号或二号（图6.0.3）。",
+    "6.0.4": "绘图所用的比例应根据图样的用途与被绘对象的复杂程度，从表6.0.4中选用，并应优先采用表中常用比例。"
+  },
+  "verified_tables": {
+    "table_4_0_1_line_width_groups_mm": {
+      "basic_b_mm": [1.4, 1.0, 0.7, 0.5],
+      "ratios": ["b", "0.7b", "0.5b", "0.25b"],
+      "groups": {
+        "b_1.4": [1.4, 1.0, 0.7, 0.35],
+        "b_1.0": [1.0, 0.7, 0.5, 0.25],
+        "b_0.7": [0.7, 0.5, 0.35, 0.18],
+        "b_0.5": [0.5, 0.35, 0.25, 0.13]
+      }
+    },
+    "table_5_0_2_text_heights_mm": {
+      "cjk_vector_font": [3.5, 5, 7, 10, 14, 20],
+      "truetype_and_non_cjk_vector": [3, 4, 6, 8, 10, 14, 20]
+    },
+    "table_6_0_4_scales": {
+      "common_scales": ["1:1", "1:2", "1:5", "1:10", "1:20", "1:30", "1:50", "1:100", "1:150", "1:200", "1:500", "1:1000", "1:2000"],
+      "usable_scales": ["1:3", "1:4", "1:6", "1:15", "1:25", "1:40", "1:60", "1:80", "1:250", "1:300", "1:400", "1:600", "1:5000", "1:10000", "1:20000", "1:50000", "1:100000", "1:200000"]
+    }
+  },
+  "rule_ids": ["DRAFT-STD-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 260 DPI renders of PDF p.19-23 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": null,
+      "note": "GB/T 50001-2017 为本轮新增首蒸原件，已据原图核实表 4.0.1（无 0.35b 档）、表 5.0.2（区分矢量汉字 3.5mm 起与 TrueType 3mm 起）及表 6.0.4 常用/可用比例。"
+    },
+    "cross_standard_conflict_status": "not_applicable_drafting_representation",
+    "cross_standard_missing_sources": []
+  }
+}

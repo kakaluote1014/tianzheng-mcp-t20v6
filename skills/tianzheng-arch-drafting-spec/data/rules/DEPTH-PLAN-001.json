@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "rule_id": "DEPTH-PLAN-001",
+  "title": "施工图建筑平面图外墙三道尺寸与轴网轴号必标深度",
+  "status": "approved",
+  "canonical_clause_id": "09J801@2009#4.3.4(2)",
+  "canonical_clause_ids": [
+    "09J801@2009#4.3.4(1)",
+    "09J801@2009#4.3.4(2)",
+    "09J801@2009#4.3.4(20)",
+    "09J801@2009#4.1.1-3(1)",
+    "09J801@2009#4.1.1-4(2)"
+  ],
+  "clause_card_ref": "data/clauses/atlas_09j801_2009_4_3_4_and_4_1_1.json",
+  "source": {
+    "source_id": "atlas_09j801_hd",
+    "doc_code": "09J801",
+    "unified_id": "GJBT-1117",
+    "version": "2009",
+    "clause": "§4.3.4 第1/2/20款、补充说明 4.1.1-3(1) & 4.1.1-4(2)",
+    "pdf_pages": [15, 16],
+    "atlas_pages": ["15", "16"],
+    "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+    "verified": true
+  },
+  "level": "MUST",
+  "mandatory": false,
+  "category": "施工图深度 / 建筑平面图 / 轴网与外墙三道尺寸",
+  "scope": {
+    "drawing_type": "arch_floor_plan",
+    "design_stage": "construction_drawing"
+  },
+  "scope_notes": {
+    "applies_to": "民用建筑施工图各层建筑平面图（底层、楼层/标准层、地下室平面图）的外墙尺寸链与承重墙柱轴网轴号标注",
+    "out_of_scope": [
+      "schematic_or_preliminary_plan（方案或初步设计平面，不适用施工图深度基准，判 N/A）",
+      "roof_plan_simplified_axes（屋面平面允许按 4.1.1-5(6) 仅标端部与变化处轴线号，不适用完整外墙三道洞口尺寸，判 N/A）"
+    ]
+  },
+  "exceptions": [
+    "symmetric_plan_internal_dims_omittable（对称平面可省略对称侧内部尺寸并用对称符号表示，但轴线编号严禁省略）",
+    "upper_floor_same_as_ground_detail_dims_omittable（楼层平面除开间跨度等主要轴间尺寸及轴线编号外，与底层相同的细部洞口尺寸可省略并在图注说明）"
+  ],
+  "measurement": {
+    "required_elements": {
+      "axis_grid_and_numbers": "凡结构承重并做有基础的墙、柱均须编定位轴线与轴线号（对称平面亦不得省轴号）",
+      "three_exterior_dim_chains_order_outside_to_inside": [
+        "outer_total_dim（第一道：外包或轴线总尺寸，且须等于各轴间/分段尺寸之和）",
+        "middle_axis_dim（第二道：双向/多向轴线间尺寸）",
+        "inner_detail_dim（第三道：门窗洞口、窗间墙、变形缝细部尺寸及与轴线定位关系；楼层与底层相同者可依 4.3.4(20) 省略并附注说明）"
+      ]
+    },
+    "paper_vs_model_conversion": "标注文字高度在 AutoCAD 原生 dim.linear 受 ACAD.DWT DIMSCALE=100 乘倍须传纸面 mm（如 2.5~3.0）；axis.annotate 已自带双向轴间+总尺寸，严禁再叠 dim.linear 重复总尺寸。"
+  },
+  "evidence_required": [
+    "floor_role",
+    "has_axis_grid_and_numbers",
+    "has_outer_total_dim",
+    "has_middle_axis_dim",
+    "has_inner_opening_detail_dim",
+    "detail_dim_omission_note_if_upper_floor_omitted",
+    "dim_chain_order_valid",
+    "dim_chain_closed"
+  ],
+  "missing_evidence": "REVIEW",
+  "evaluation_logic": {
+    "step_1_scope": "若 drawing_type != 'arch_floor_plan' 或 design_stage != 'construction_drawing' 或 floor_role == 'roof_plan' -> N/A",
+    "step_2_evidence": "若 has_axis_grid_and_numbers / has_outer_total_dim / has_middle_axis_dim / has_inner_opening_detail_dim / dim_chain_order_valid / dim_chain_closed 任一缺失 -> REVIEW",
+    "step_3_axis_and_main_dims": "若 has_axis_grid_and_numbers == false 或 has_outer_total_dim == false 或 has_middle_axis_dim == false 或 dim_chain_order_valid == false 或 dim_chain_closed == false -> FAIL",
+    "step_4_detail_dim": "若 floor_role in ['ground_floor', 'basement'] 且 has_inner_opening_detail_dim == false -> FAIL；若 floor_role == 'upper_or_typical_floor' 且 has_inner_opening_detail_dim == false：缺失 detail_dim_omission_note -> REVIEW，若 == false -> FAIL",
+    "step_5_pass": "以上全部满足 -> PASS"
+  },
+  "non_normative_guard": {
+    "prohibited_substitutions": [
+      "严禁倒置三道尺寸内外顺序（将总尺寸放在最内侧或将洞口细部尺寸放在最外侧）",
+      "严禁在对称平面图省略轴线编号（4.3.4(20) 明确“但轴线号不得省略”）",
+      "严禁在 CAD 标注层用手工无关联文字冒充闭合尺寸链，亦严禁在 axis.annotate 已生成总尺寸后再叠画重复总尺寸"
+    ]
+  },
+  "cross_standard_verification": {
+    "status": "pending_source_verification",
+    "missing_local_sources": ["GB 55031-2022"],
+    "note": "09J801 依据 2008 版《深度规定》编制，三道尺寸与轴网表达仍为现行施工图行业基准；轴线编号规则配套本地 GB/T 50001-2017，通用规范衔接标 pending_source_verification。"
+  },
+  "mcp_binding": {
+    "status": "supported",
+    "tools": ["axis.create", "axis.annotate", "dim.t20_three_line", "dim.t20_wall", "dim.linear", "document.readback"],
+    "gap_note": "已具备 verified_live 轴网标注与天正三道尺寸工具，但自动校验多道尺寸链数学闭合与顺序需离线解析 DXF 标注几何。"
+  },
+  "tests_ref": "tests/boundary/DEPTH-PLAN-001.cases.json"
+}

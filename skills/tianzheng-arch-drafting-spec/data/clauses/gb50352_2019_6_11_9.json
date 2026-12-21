@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 50352-2019@2019#6.11.9",
+  "source_id": "gb50352_2019",
+  "standard_code": "GB 50352-2019",
+  "version": "2019",
+  "standard_title": "民用建筑设计统一标准",
+  "effective_date": null,
+  "effective_date_note": "住建部信息公开拆分版 PDF 缺失封面与公告页，未在原件页内印出实施日期。",
+  "mandatory": false,
+  "is_bold_in_original": false,
+  "bold_note": "原图 PDF p.43（标准页 36）导语及全部 8 款均为常规宋体（非黑体），全条于 PDF p.43 完整结束，未跨至 p.44。",
+  "chapter": "6",
+  "chapter_title": "建筑物设计",
+  "section": "6.11",
+  "section_title": "门窗",
+  "clause": "6.11.9",
+  "source_file": {
+    "relative_path": "民用建筑设计统一标准.pdf",
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "size_bytes": 11061821,
+    "total_pdf_pages": 68,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [43],
+    "printed_pages": [36],
+    "page_offset_formula": "printed_page = pdf_page - 7",
+    "cross_page_break": null
+  },
+  "lead_in": "门的设置应符合下列规定：",
+  "subclauses": [
+    {
+      "subclause": "1",
+      "canonical_id": "GB 50352-2019@2019#6.11.9(1)",
+      "pdf_pages": [43],
+      "printed_pages": [36],
+      "text": "门应开启方便、坚固耐用；",
+      "rule_ids": []
+    },
+    {
+      "subclause": "2",
+      "canonical_id": "GB 50352-2019@2019#6.11.9(2)",
+      "pdf_pages": [43],
+      "printed_pages": [36],
+      "text": "手动开启的大门扇应有制动装置，推拉门应有防脱轨的措施；",
+      "rule_ids": []
+    },
+    {
+      "subclause": "3",
+      "canonical_id": "GB 50352-2019@2019#6.11.9(3)",
+      "pdf_pages": [43],
+      "printed_pages": [36],
+      "text": "双面弹簧门应在可视高度部分装透明安全玻璃；",
+      "rule_ids": []
+    },
+    {
+      "subclause": "4",
+      "canonical_id": "GB 50352-2019@2019#6.11.9(4)",
+      "pdf_pages": [43],
+      "printed_pages": [36],
+      "text": "推拉门、旋转门、电动门、卷帘门、吊门、折叠门不应作为疏散门；",
+      "rule_ids": ["FIRE-DOOR-001"]
+    },
+    {
+      "subclause": "5",
+      "canonical_id": "GB 50352-2019@2019#6.11.9(5)",
+      "pdf_pages": [43],
+      "printed_pages": [36],
+      "text": "开向疏散走道及楼梯间的门扇开足后，不应影响走道及楼梯平台的疏散宽度；",
+      "rule_ids": ["FIRE-DOOR-001"]
+    },
+    {
+      "subclause": "6",
+      "canonical_id": "GB 50352-2019@2019#6.11.9(6)",
+      "pdf_pages": [43],
+      "printed_pages": [36],
+      "text": "全玻璃门应选用安全玻璃或采取防护措施，并应设防撞提示标志；",
+      "rule_ids": []
+    },
+    {
+      "subclause": "7",
+      "canonical_id": "GB 50352-2019@2019#6.11.9(7)",
+      "pdf_pages": [43],
+      "printed_pages": [36],
+      "text": "门的开启不应跨越变形缝；",
+      "rule_ids": []
+    },
+    {
+      "subclause": "8",
+      "canonical_id": "GB 50352-2019@2019#6.11.9(8)",
+      "pdf_pages": [43],
+      "printed_pages": [36],
+      "text": "当设有门斗时，门扇同时开启时两道门的间距不应小于0.8m；当有无障碍要求时，应符合现行国家标准《无障碍设计规范》GB 50763的规定。",
+      "rule_ids": []
+    }
+  ],
+  "full_text_verbatim": "门的设置应符合下列规定：\n1 门应开启方便、坚固耐用；\n2 手动开启的大门扇应有制动装置，推拉门应有防脱轨的措施；\n3 双面弹簧门应在可视高度部分装透明安全玻璃；\n4 推拉门、旋转门、电动门、卷帘门、吊门、折叠门不应作为疏散门；\n5 开向疏散走道及楼梯间的门扇开足后，不应影响走道及楼梯平台的疏散宽度；\n6 全玻璃门应选用安全玻璃或采取防护措施，并应设防撞提示标志；\n7 门的开启不应跨越变形缝；\n8 当设有门斗时，门扇同时开启时两道门的间距不应小于0.8m；当有无障碍要求时，应符合现行国家标准《无障碍设计规范》GB 50763的规定。",
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 300 DPI render of PDF p.43 (plus p.44 boundary check) + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50352_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": []
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55037-2022", "GB 55019-2021"]
+  }
+}

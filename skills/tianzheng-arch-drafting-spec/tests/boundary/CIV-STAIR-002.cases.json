@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "CIV-STAIR-002",
+  "canonical_clause_id": "GB 50352-2019@2019#6.8.10",
+  "description": "民建楼梯单梯段踏步级数（3~18级）与表 6.8.10（2019版12类）踏步宽高限值测试集",
+  "cases": [
+    {
+      "case_id": "CIV-STAIR-002-B01",
+      "category": "boundary",
+      "name": "人员密集且竖向交通繁忙公建楼梯：18 级、踏步 280x165mm（全边界通过）",
+      "input": {
+        "building_category": "civil", "stair_type": "civil_stair",
+        "stair_category": "crowded_public_and_highschool_college",
+        "steps_per_flight": 18, "tread_width_mm": 280, "riser_height_mm": 165
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "STAIR_STEPS_AND_TREAD_RISER_OK",
+      "rationale": "3 <= 18 <= 18，踏步 280 >= 280、165 <= 165，PASS。"
+    },
+    {
+      "case_id": "CIV-STAIR-002-B02",
+      "category": "boundary",
+      "name": "托儿所/幼儿园楼梯：3 级、踏步 260x130mm（2019版拆分边界通过）",
+      "input": {
+        "building_category": "civil", "stair_type": "civil_stair",
+        "stair_category": "nursery_kindergarten",
+        "steps_per_flight": 3, "tread_width_mm": 260, "riser_height_mm": 130
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "STAIR_STEPS_AND_TREAD_RISER_OK",
+      "rationale": "满足 2019 版表 6.8.10 托儿所/幼儿园 0.260/0.130 及 >=3 级，PASS。"
+    },
+    {
+      "case_id": "CIV-STAIR-002-B03",
+      "category": "boundary",
+      "name": "单梯段踏步 19 级（超 18 级上限，不通过）",
+      "input": {
+        "building_category": "civil", "stair_type": "civil_stair",
+        "stair_category": "other_civil",
+        "steps_per_flight": 19, "tread_width_mm": 280, "riser_height_mm": 160
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "STEPS_PER_FLIGHT_OUT_OF_RANGE_3_18",
+      "rationale": "19 级 > 18 级，违反 GB 50352-2019 §6.8.5，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-STAIR-002-B04",
+      "category": "boundary",
+      "name": "单梯段踏步 2 级（低于 3 级下限，不通过）",
+      "input": {
+        "building_category": "civil", "stair_type": "civil_stair",
+        "stair_category": "other_civil",
+        "steps_per_flight": 2, "tread_width_mm": 280, "riser_height_mm": 150
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "STEPS_PER_FLIGHT_OUT_OF_RANGE_3_18",
+      "rationale": "2 级 < 3 级，违反 §6.8.5，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-STAIR-002-N01",
+      "category": "negative",
+      "name": "老年人公共建筑楼梯踏步宽 300mm、高 150mm（误用住宅老人标准，不通过）",
+      "input": {
+        "building_category": "civil", "stair_type": "civil_stair",
+        "stair_category": "elderly_public",
+        "steps_per_flight": 10, "tread_width_mm": 300, "riser_height_mm": 150
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "TREAD_OR_RISER_VIOLATES_TABLE_6_8_10",
+      "rationale": "2019 版表 6.8.10 老年人公共建筑楼梯须 >=320mm 且 <=130mm，判 FAIL。"
+    },
+    {
+      "case_id": "CIV-STAIR-002-E01",
+      "category": "out_of_scope",
+      "name": "工业厂房钢梯（非民用建筑楼梯）",
+      "input": { "building_category": "industrial", "stair_type": "industrial_stair" },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NOT_CIVIL_STAIR",
+      "rationale": "工业楼梯不适用 GB 50352-2019，判 N/A。"
+    },
+    {
+      "case_id": "CIV-STAIR-002-R01",
+      "category": "missing_evidence",
+      "name": "仅平面图提供踏步宽 280mm 与 12 级，缺少剖面踏步高度（缺证）",
+      "input": {
+        "building_category": "civil", "stair_type": "civil_stair",
+        "stair_category": "other_civil", "steps_per_flight": 12,
+        "tread_width_mm": 280, "riser_height_mm": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_RISER_HEIGHT",
+      "rationale": "缺少剖面踏步高度参数，返回 REVIEW。"
+    }
+  ]
+}

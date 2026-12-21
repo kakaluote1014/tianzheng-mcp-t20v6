@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 50352-2019@2019#6.8.6",
+  "source_id": "gb50352_2019",
+  "standard_code": "GB 50352-2019",
+  "version": "2019",
+  "standard_title": "民用建筑设计统一标准",
+  "effective_date": null,
+  "effective_date_note": "住建部信息公开拆分版 PDF 缺失封面与公告页，未在原件页内印出实施日期。",
+  "mandatory_in_2019_original": true,
+  "is_bold_in_original": true,
+  "bold_note": "原图 PDF p.37（标准页 30）主条文以黑体印制（GB 50352-2019 原强制性条文），附注（注：...）为小号常规宋体；自 2023-03-01 起 GB 50352-2019 原强条已由 GB 55031-2022 废止并整合，因缺 GB 55031-2022 本地官方原件，现行强条状态标 pending_source_verification。",
+  "chapter": "6",
+  "chapter_title": "建筑物设计",
+  "section": "6.8",
+  "section_title": "楼梯",
+  "clause": "6.8.6",
+  "source_file": {
+    "relative_path": "民用建筑设计统一标准.pdf",
+    "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+    "size_bytes": 11061821,
+    "total_pdf_pages": 68,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [37],
+    "printed_pages": [30],
+    "page_offset_formula": "printed_page = pdf_page - 7",
+    "cross_page_break": null
+  },
+  "main_text_verbatim": "楼梯平台上部及下部过道处的净高不应小于2.0m，梯段净高不应小于2.2m。",
+  "note_text_verbatim": "注：梯段净高为自踏步前缘（包括每个梯段最低和最高一级踏步前缘线以外0.3m范围内）量至上方突出物下缘间的垂直高度。",
+  "full_text_verbatim": "楼梯平台上部及下部过道处的净高不应小于2.0m，梯段净高不应小于2.2m。\n注：梯段净高为自踏步前缘（包括每个梯段最低和最高一级踏步前缘线以外0.3m范围内）量至上方突出物下缘间的垂直高度。",
+  "rule_ids": ["CIV-STAIR-001"],
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 300 DPI render of PDF p.37 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb50352_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": [
+        "旧索引在 '2.0m' 和 '2.2m' 前加入了半角空格，原图无半角空格；旧索引缺少黑体原强条元数据标记"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022"]
+  }
+}

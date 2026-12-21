@@ -1,0 +1,677 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "generated_date": "2026-12-14",
+  "source_root": "<LOCAL_PDF_ARCHIVE_DIR>",
+  "canonical_id_spec": {
+    "pattern": "{standard_code}@{version}#{clause}({subclause})",
+    "clause_only_pattern": "{standard_code}@{version}#{clause}",
+    "examples": [
+      "GB 55038-2025@2025#4.2.7(3)",
+      "GB 55038-2025@2025#4.2.7",
+      "18J811-1@2018#4.2.7",
+      "GB 50352-2019@2019#6.8.4",
+      "09J801@2009#4.3.4"
+    ],
+    "rationale": "跨规范唯一定位主键，彻底消除 scripts/code_lookup.py --clause 4.2.7 未限定 --std 时优先命中 18J811-1 液体储罐防火间距表(§4.2.7)而非 GB 55038-2025 住宅公共出入口(§4.2.7)的串用风险。"
+  },
+  "inventory_summary": {
+    "total_local_pdfs": 21,
+    "unique_canonical_local_documents": 20,
+    "duplicate_local_pdfs": 1,
+    "duplicate_groups": [
+      {
+        "group_id": "dup_09j801",
+        "standard_code": "09J801",
+        "canonical_source_id": "atlas_09j801_hd",
+        "canonical_relative_path": "建筑施工图设计可用资料图集/09J801_民用建筑工程建筑施工图设计深度图样(高清).pdf",
+        "superseded_duplicate_paths": [
+          "09J801 民用建筑工程建筑施工图设计深度图样.pdf"
+        ],
+        "dedup_reason": "两份文件均为 62 页同版 09J801（GJBT-1117），子目录高清版无“建工行人”对角水印与文本广告层，且内置 54 条结构化书签（根目录版仅 62 条无语义 Image1..62 书签）。"
+      }
+    ],
+    "companion_standard_atlas_pairs": [
+      [
+        "gb50352_2019",
+        "atlas_20j813"
+      ],
+      [
+        "gb50016_2014_2018",
+        "atlas_18j811_1"
+      ]
+    ],
+    "missing_local_mandatory_sources": 1,
+    "legacy_indexed_count": 4
+  },
+  "local_sources": [
+    {
+      "source_id": "gb55038_2025",
+      "status": "local_verified",
+      "standard_code": "GB 55038-2025",
+      "version": "2025",
+      "standard_title": "住宅项目规范",
+      "doc_type": "mandatory_national_project_code",
+      "effective_date": "2025-05-01",
+      "effective_date_note": "住建部信息公开拆分版 PDF（缺失封面与发布公告页，元数据 44183 - 拆分版.pdf 创建于 2025-03-24）；实施日期 2025-05-01 沿用既有索引并待补封面页复核",
+      "file": {
+        "relative_path": "住宅项目规范.pdf",
+        "size_bytes": 3724937,
+        "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+        "pdf_pages": 26,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "watermark_only_image_body"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 3",
+        "offset_int": -3,
+        "verified_from_image": true,
+        "details": "PDF p.1=前言(印刷页4), PDF p.4=第1章总则(印刷页1), PDF p.15=印刷页12, PDF p.16=印刷页13, PDF p.26=印刷页23"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "gb55038_2025",
+      "indexed_in_legacy_skill": "data/gb55038_residential_index.json",
+      "pilot_relevance": "core_primary"
+    },
+    {
+      "source_id": "gb50352_2019",
+      "status": "local_verified",
+      "standard_code": "GB 50352-2019",
+      "version": "2019",
+      "standard_title": "民用建筑设计统一标准",
+      "doc_type": "national_standard",
+      "effective_date": null,
+      "effective_date_note": "住建部信息公开拆分版 PDF 缺失封面与公告页，未在原件页内印出实施日期；PDF元数据 GB18030 解码标题确认编号为 GB 50352-2019；既有原强条须与缺失原件 GB 55031-2022 复核",
+      "file": {
+        "relative_path": "民用建筑设计统一标准.pdf",
+        "size_bytes": 11061821,
+        "sha256": "b604bcf33beb7eafe63ab2cc5759c06d0929019c70a076e8b128a18c888a4b59",
+        "pdf_pages": 68,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "watermark_only_image_body"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 7",
+        "offset_int": -7,
+        "verified_from_image": true,
+        "details": "PDF p.1=前言(印刷页4), PDF p.8=第1章总则(印刷页1), PDF p.66=印刷页59"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "gb50352_2019",
+      "indexed_in_legacy_skill": "data/gb50352_index.json",
+      "pilot_relevance": "core_primary",
+      "companion_of": [
+        "atlas_20j813"
+      ]
+    },
+    {
+      "source_id": "atlas_20j813",
+      "status": "local_verified",
+      "standard_code": "20J813",
+      "version": "2020",
+      "standard_title": "《民用建筑设计统一标准》图示",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2021-05-01",
+      "effective_date_note": "目录页(PDF p.4) 实行日期：二〇二一年五月一日；替代 06SJ813",
+      "file": {
+        "relative_path": "20J813民用建筑设计统一标准图示.pdf",
+        "size_bytes": 38893142,
+        "sha256": "abeb315f20ebafddf197424c0b52e986e6e21eeb8fc327f0ddcc2fdd865f67d8",
+        "pdf_pages": 160,
+        "toc_bookmark_count": 49,
+        "text_layer_type": "ocr_embedded_text"
+      },
+      "page_offset": {
+        "formula": "section_numbered",
+        "offset_int": null,
+        "verified_from_image": false,
+        "details": "文本层与书签确认：PDF p.4=目录, p.6=编制说明(1), p.7=1 总则(1-1), p.8=2 术语(2-1)；章节按 X-Y 编号"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_20j813",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "supporting_illustration",
+      "unified_id": "GJBT-1581",
+      "companion_of": [
+        "gb50352_2019"
+      ]
+    },
+    {
+      "source_id": "atlas_18j811_1",
+      "status": "local_verified",
+      "standard_code": "18J811-1",
+      "version": "2018",
+      "standard_title": "《建筑设计防火规范》图示（按 GB 50016-2014(2018年版)编制）",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": null,
+      "effective_date_note": "本次未抽检批准通知/目录页，暂标 null 待按需核对；替代 13J811-1改；涉及现行防火强条须复核缺失原件 GB 55037-2022",
+      "file": {
+        "relative_path": "建筑施工图设计可用资料图集/18J811-1 《建筑设计防火规范》图示.pdf",
+        "size_bytes": 98423847,
+        "sha256": "6eb50c89092183dfafae620fa97eac7905c17ec313ae6cc5ee58b99ae6bc8c9c",
+        "pdf_pages": 276,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "section_numbered",
+        "offset_int": null,
+        "verified_from_image": true,
+        "details": "PDF p.1=封面, p.2=扉页, p.8=1 总则(1-1), 正文与附录 p.1-256, p.257-276 为厂商技术资料附页"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_18j811_1",
+      "indexed_in_legacy_skill": "data/gb50016_18j811_index.json",
+      "pilot_relevance": "core_fire_evacuation",
+      "companion_of": [
+        "gb50016_2014_2018"
+      ]
+    },
+    {
+      "source_id": "gb50016_2014_2018",
+      "status": "local_verified",
+      "standard_code": "GB 50016-2014",
+      "version": "2018",
+      "standard_title": "建筑设计防火规范（2018年版）",
+      "doc_type": "national_standard",
+      "effective_date": "2015-05-01",
+      "effective_date_note": "封面/扉页印明 2014-08-27 发布、2015-05-01 实施（2018年5月第2版，2018局部修订实施日期未在抽检页印出）；含第三方公众号水印；现行强条须与缺失原件 GB 55037-2022 复核",
+      "file": {
+        "relative_path": "GB 50016-2014（2018）年版 建筑设计防火规范.pdf",
+        "size_bytes": 11241153,
+        "sha256": "fe78209f06e9d7532fa3714bf458f057eb275f598a9e554116a046b6a544a6ef",
+        "pdf_pages": 352,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "watermark_only_image_body"
+      },
+      "page_offset": {
+        "formula": "pending_body_p1_check",
+        "offset_int": null,
+        "verified_from_image": false,
+        "details": "已抽检 PDF p.1=封面, p.2=扉页, p.3=版权页, p.10-12=前言(·2·..·4·, 前言偏移=-8)；正文第1页偏移待按需抽页核实"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "gb50016_2014_2018",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "core_fire_evacuation",
+      "companion_of": [
+        "atlas_18j811_1"
+      ]
+    },
+    {
+      "source_id": "atlas_09j801_hd",
+      "status": "local_verified",
+      "standard_code": "09J801",
+      "version": "2009",
+      "standard_title": "民用建筑工程建筑施工图设计深度图样",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2009-12-01",
+      "effective_date_note": "目录页(PDF p.1) 批准文号 建质[2009]161号，实行日期 2009-12-01",
+      "file": {
+        "relative_path": "建筑施工图设计可用资料图集/09J801_民用建筑工程建筑施工图设计深度图样(高清).pdf",
+        "size_bytes": 7349953,
+        "sha256": "d7957ce935cd657f3acc2515b0fa0a39053dda16d65acdd3f5c6f4ff1daeade0",
+        "pdf_pages": 62,
+        "toc_bookmark_count": 54,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "atlas_page = pdf_page",
+        "offset_int": 0,
+        "verified_from_image": true,
+        "details": "缺外封面，PDF p.1=目录(1), p.2=编制说明(2), 0 偏移，内置 54 条结构化语义书签，无第三方广告水印"
+      },
+      "duplicate_status": "canonical_of_duplicate_pair",
+      "canonical_source_id": "atlas_09j801_hd",
+      "indexed_in_legacy_skill": "data/09j801_depth_index.json",
+      "pilot_relevance": "drafting_depth_reference",
+      "unified_id": "GJBT-1117",
+      "duplicate_group": "dup_09j801",
+      "supersedes_duplicate_ids": [
+        "atlas_09j801_root_watermarked"
+      ]
+    },
+    {
+      "source_id": "atlas_09j801_root_watermarked",
+      "status": "local_verified",
+      "standard_code": "09J801",
+      "version": "2009",
+      "standard_title": "民用建筑工程建筑施工图设计深度图样",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2009-12-01",
+      "effective_date_note": "与子目录高清版同版同页码，含“建工行人”对角水印与文本广告行，书签为无语义 Image1..62",
+      "file": {
+        "relative_path": "09J801 民用建筑工程建筑施工图设计深度图样.pdf",
+        "size_bytes": 7519770,
+        "sha256": "dfe2206764ff2c97c1d92eef13cd18c11d2ee823aee72d36511a0a7dec911330",
+        "pdf_pages": 62,
+        "toc_bookmark_count": 62,
+        "text_layer_type": "watermark_only_image_body"
+      },
+      "page_offset": {
+        "formula": "atlas_page = pdf_page",
+        "offset_int": 0,
+        "verified_from_image": true,
+        "details": "缺外封面，PDF p.1=目录(1), p.2=编制说明(2), 0 偏移"
+      },
+      "duplicate_status": "duplicate_superseded",
+      "canonical_source_id": "atlas_09j801_hd",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "duplicate_do_not_distill",
+      "unified_id": "GJBT-1117",
+      "duplicate_group": "dup_09j801"
+    },
+    {
+      "source_id": "gbt50001_2017",
+      "status": "local_verified",
+      "standard_code": "GB/T 50001-2017",
+      "version": "2017",
+      "standard_title": "房屋建筑制图统一标准",
+      "doc_type": "national_standard",
+      "effective_date": null,
+      "effective_date_note": "住建部信息公开拆分版 PDF 缺失封面与公告页，原件页内未印出实施日期；PDF元数据 GB18030 解码标题确认编号为 GB/T 50001-2017",
+      "file": {
+        "relative_path": "房屋建筑制图统一标准.pdf",
+        "size_bytes": 14661365,
+        "sha256": "64198fe65d7bb87033842cbb8c42df06f9eda52b24ebf94e10fd9aa430936e46",
+        "pdf_pages": 135,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "watermark_only_image_body"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 6",
+        "offset_int": -6,
+        "verified_from_image": true,
+        "details": "PDF p.1=前言(印刷页4), p.4=目次(7), p.7=1 总则(正文第1页), p.8=2 术语(2)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "gbt50001_2017",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "drafting_conventions"
+    },
+    {
+      "source_id": "gbt50353_2013",
+      "status": "local_verified",
+      "standard_code": "GB/T 50353-2013",
+      "version": "2013",
+      "standard_title": "建筑工程建筑面积计算规范",
+      "doc_type": "national_standard",
+      "effective_date": "2014-07-01",
+      "effective_date_note": "封面/公告页(PDF p.1-3) 住建部第269号公告：2013-12-19 发布，2014-07-01 实施，废止 GB/T 50353-2005",
+      "file": {
+        "relative_path": "GBT50353-2013 建筑工程建筑面积计算规范.pdf",
+        "size_bytes": 955551,
+        "sha256": "1085092d6156121b63587a374735232d1b567ba08391d2c6df3954a31a445b6b",
+        "pdf_pages": 35,
+        "toc_bookmark_count": 45,
+        "text_layer_type": "ocr_embedded_text"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 7",
+        "offset_int": -7,
+        "verified_from_image": false,
+        "details": "文本层与书签确认：PDF p.1=封面, p.6=目次, p.8=1 总则(·1·), p.9=2 术语(·2·)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "gbt50353_2013",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "non_pilot_area_calc"
+    },
+    {
+      "source_id": "atlas_22j403_1",
+      "status": "local_verified",
+      "standard_code": "22J403-1",
+      "version": "2022",
+      "standard_title": "楼梯 栏杆 栏板（一）",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": null,
+      "effective_date_note": "PDF p.7 目录 OCR 文本识别为“实行日期 二O二年十二月一日”（OCR漏字，疑似 2022-12-01，未视觉核对原图故暂标 null）；替代 15J403-1",
+      "file": {
+        "relative_path": "建筑施工图设计可用资料图集/22J403-1楼梯、栏杆、栏板（一）(OCR带书签).pdf",
+        "size_bytes": 30985842,
+        "sha256": "156d745ead4bdf6519c3d944f27b36f21e40b93e82925343015fcc273bc17d62",
+        "pdf_pages": 208,
+        "toc_bookmark_count": 168,
+        "text_layer_type": "ocr_embedded_text"
+      },
+      "page_offset": {
+        "formula": "section_numbered",
+        "offset_int": null,
+        "verified_from_image": false,
+        "details": "内置 168 条书签：PDF p.7=目录, p.11=总说明(1), p.14=基本技术要求说明(1-1), p.21=无障碍楼梯扶手技术设计要求(1-8)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_22j403_1",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "supporting_stair_detail",
+      "unified_id": "GJBT-1606"
+    },
+    {
+      "source_id": "atlas_24j804",
+      "status": "local_verified",
+      "standard_code": "24J804",
+      "version": "2024",
+      "standard_title": "民用建筑工程总平面初步设计、施工图设计深度图样",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2024-03-01",
+      "effective_date_note": "目录页(PDF p.2) 确认实行日期 2024-03-01；替代 05J804；内置 52 条书签",
+      "file": {
+        "relative_path": "建筑施工图设计可用资料图集/24J804民用建筑工程总平面初步设计施工图设计深度图样.pdf",
+        "size_bytes": 4125975,
+        "sha256": "6b88eab83a22472d892fc6a8592d6fc633961808e6083b7668d766867301d8f5",
+        "pdf_pages": 56,
+        "toc_bookmark_count": 52,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 3",
+        "offset_int": -3,
+        "verified_from_image": true,
+        "details": "缺外封面，PDF p.1=扉页, p.2=目录(Ⅰ), p.4=编制说明(1), p.5=深度规定条文及补充说明(2)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_24j804",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "non_pilot_site_depth",
+      "unified_id": "GJBT-1640"
+    },
+    {
+      "source_id": "atlas_05sj806",
+      "status": "local_verified",
+      "standard_code": "05SJ806",
+      "version": "2005",
+      "standard_title": "民用建筑工程设计互提资料深度及图样（建筑专业）",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2005-03-01",
+      "effective_date_note": "目录页(PDF p.1) 批准文号 建质[2005]14号，实行日期 2005-03-01；缺外封面",
+      "file": {
+        "relative_path": "05SJ806 民用建筑工程设计互提资料深度及图样(建筑专业).pdf",
+        "size_bytes": 9562967,
+        "sha256": "915dde46795d47e4824e78334b769acd478d93d95b7aa45e28e373d4befa36d0",
+        "pdf_pages": 81,
+        "toc_bookmark_count": 81,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "section_numbered",
+        "offset_int": null,
+        "verified_from_image": true,
+        "details": "PDF p.1=目录(1-1), p.3=编制说明(1-3), p.4=方案设计(2-1)；内置 81 条页级书签"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_05sj806",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "non_pilot_interdiscipline",
+      "unified_id": "GJBT-783"
+    },
+    {
+      "source_id": "atlas_05sj807",
+      "status": "local_verified",
+      "standard_code": "05SJ807",
+      "version": "2005",
+      "standard_title": "民用建筑工程设计常见问题分析及图示——建筑专业",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2005-03-01",
+      "effective_date_note": "批准通知(PDF p.2) 建质[2005]14号，实行日期 2005-03-01；含“建工行人”对角水印；历史旧图集仅供参考",
+      "file": {
+        "relative_path": "05SJ807 民用建筑工程设计常见问题分析及图示(建筑专业).pdf",
+        "size_bytes": 16474497,
+        "sha256": "644a6bc206dc26cd447c9afcdd0e7b7f3d62e6e745688ad65f99ca762d80562e",
+        "pdf_pages": 147,
+        "toc_bookmark_count": 147,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 2",
+        "offset_int": -2,
+        "verified_from_image": true,
+        "details": "PDF p.1=扉页, p.2=批准通知, p.6=编制说明(印刷页4)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_05sj807",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "non_pilot_legacy_ref"
+    },
+    {
+      "source_id": "atlas_17j911",
+      "status": "local_verified",
+      "standard_code": "17J911",
+      "version": "2017 (2020-03-31版编印)",
+      "standard_title": "建筑专业设计常用数据（按2020年3月31日前出版的标准、规范编制）",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2017-09-01",
+      "effective_date_note": "批准通知(PDF p.3) 建质函[2017]228号，2017-09-01 实行，替代 08J911；封面注按 2020-03-31 前出版标准规范编制",
+      "file": {
+        "relative_path": "17J911 建筑专业设计常用数据.pdf",
+        "size_bytes": 251841051,
+        "sha256": "c2a19f221252ea9fa0de76f35eb62867714c0ef81df5eeda708886029444a54f",
+        "pdf_pages": 256,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 4",
+        "offset_int": -4,
+        "verified_from_image": true,
+        "details": "PDF p.1=封面, p.2=扉页, p.3=批准通知, p.4=编审名单, p.8=目录(印刷页4)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_17j911",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "supporting_handbook"
+    },
+    {
+      "source_id": "atlas_11j930",
+      "status": "local_verified",
+      "standard_code": "11J930",
+      "version": "2011",
+      "standard_title": "住宅建筑构造",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2011-03-01",
+      "effective_date_note": "批准通知(PDF p.4) 建质[2011]3号，实行日期 2011-03-01，替代 03J930-1；含“造价者网”水印；注意旧构造指标须服从 GB 55038-2025",
+      "file": {
+        "relative_path": "建筑施工图设计可用资料图集/11J930住宅建筑构造图集.pdf",
+        "size_bytes": 28306786,
+        "sha256": "4a56c4d74a60af4db343abfcfe59488c7904ebf191e18b0f1627c619518a043e",
+        "pdf_pages": 475,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 4",
+        "offset_int": -4,
+        "verified_from_image": true,
+        "details": "PDF p.1=封面, p.3=扉页, p.4=批准通知, p.5=目录(1), p.10=目录(6)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_11j930",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "supporting_residential_detail",
+      "unified_id": "GJBT-1153"
+    },
+    {
+      "source_id": "atlas_12j003",
+      "status": "local_verified",
+      "standard_code": "12J003",
+      "version": "2012",
+      "standard_title": "室外工程",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2012-06-01",
+      "effective_date_note": "批准通知(PDF p.3) 建质[2012]69号，实行日期 2012-06-01，替代 02J003",
+      "file": {
+        "relative_path": "建筑施工图设计可用资料图集/12J003室外工程.pdf",
+        "size_bytes": 6735520,
+        "sha256": "e102cde5d20c79376e131ced61e459be92f678f1b987e1e3fb09f376e0fce9fa",
+        "pdf_pages": 138,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 4",
+        "offset_int": -4,
+        "verified_from_image": true,
+        "details": "PDF p.1=封面, p.2=扉页, p.3=批准通知, p.4=编审名单, p.8=总说明(印刷页4)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_12j003",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "supporting_exterior_steps"
+    },
+    {
+      "source_id": "atlas_12j201",
+      "status": "local_verified",
+      "standard_code": "12J201",
+      "version": "2012",
+      "standard_title": "平屋面建筑构造",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2012-06-01",
+      "effective_date_note": "批准通知(PDF p.3) 建质[2012]69号，实行日期 2012-06-01，替代 99J201-1/99(03)J201-1",
+      "file": {
+        "relative_path": "建筑施工图设计可用资料图集/12J201平屋面建筑构造.pdf",
+        "size_bytes": 7555662,
+        "sha256": "e06112bcca4f164cfc86f7c83783f885391eb2e0fe2e48015df15277cbcf2835",
+        "pdf_pages": 154,
+        "toc_bookmark_count": 154,
+        "text_layer_type": "ocr_embedded_text"
+      },
+      "page_offset": {
+        "formula": "section_numbered",
+        "offset_int": null,
+        "verified_from_image": false,
+        "details": "文本层确认：PDF p.1=封面, p.3=批准通知, p.4=目录(1), p.8=总说明(1)；详图按 A/B/C..J 分区编号"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_12j201",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "non_pilot_roof",
+      "unified_id": "GJBT-1198"
+    },
+    {
+      "source_id": "atlas_12j304",
+      "status": "local_verified",
+      "standard_code": "12J304",
+      "version": "2012",
+      "standard_title": "楼地面建筑构造",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2012-06-01",
+      "effective_date_note": "批准通知(PDF p.3) 建质[2012]69号，实行日期 2012-06-01，替代 01J304/01(03)J304；含“造价者网”水印",
+      "file": {
+        "relative_path": "建筑施工图设计可用资料图集/12J304楼地面建筑构造图集.pdf",
+        "size_bytes": 7192490,
+        "sha256": "03272302abfb96032fb90e22dbff974c67cb662ebd4c2353368c547c5cd878bc",
+        "pdf_pages": 194,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 3",
+        "offset_int": -3,
+        "verified_from_image": true,
+        "details": "PDF p.1=封面, p.2=扉页, p.3=批准通知, p.4=目录(1), p.8=总说明(5)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_12j304",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "non_pilot_floor",
+      "unified_id": "GJBT-1199"
+    },
+    {
+      "source_id": "atlas_12j609",
+      "status": "local_verified",
+      "standard_code": "12J609",
+      "version": "2012",
+      "standard_title": "防火门窗",
+      "doc_type": "national_standard_design_atlas",
+      "effective_date": "2012-06-01",
+      "effective_date_note": "批准通知/目录确认 建质[2012]69号，实行日期 2012-06-01，替代 03J609；含“造价者网”水印",
+      "file": {
+        "relative_path": "建筑施工图设计可用资料图集/12J609防火门窗图集.pdf",
+        "size_bytes": 8717205,
+        "sha256": "3622f54c202fe74c9745e02d46c32958ce5cf8f96b429d88db4e9a74d569da19",
+        "pdf_pages": 114,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 2",
+        "offset_int": -2,
+        "verified_from_image": true,
+        "details": "PDF p.1=封面, p.2=扉页, p.3=目录(1), p.4=目录(2), p.8=总说明(6)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "atlas_12j609",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "supporting_fire_door",
+      "unified_id": "GJBT-1200"
+    },
+    {
+      "source_id": "gb55037_2022",
+      "status": "local_verified",
+      "standard_code": "GB 55037-2022",
+      "version": "2022",
+      "standard_title": "建筑防火通用规范",
+      "doc_type": "mandatory_national_general_code",
+      "effective_date": "2023-06-01",
+      "effective_date_note": "住建部信息公开拆分版 PDF（缺封面与公告页，每页含“住房城乡建设部信息公开 浏览专用”水印）；实施日期 2023-06-01 沿用既有公告登记并待补封面页复核；全文强制，覆写 GB 50016-2014(2018年版) 原防火强条",
+      "file": {
+        "relative_path": "GB 55037-2022.pdf",
+        "size_bytes": 65771834,
+        "sha256": "60c0eff56e58994803df5661e122c5ce11c1e4dfd9057225d1f3bb8c5ef142ec",
+        "pdf_pages": 66,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "scanned_image_only"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 4",
+        "offset_int": -4,
+        "verified_from_image": true,
+        "details": "PDF p.1-2=前言(1-2), p.3-4=目次(1-2), p.5=1 总则(印刷页1), p.8=2.2(4), p.14=3.4(10), p.29=6.1(25), p.37=7.1(33), p.43=7.3(39), p.66=印刷页62"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "gb55037_2022",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "core_mandatory_fire_general_code"
+    },
+    {
+      "source_id": "gb55019_2021",
+      "status": "local_verified",
+      "standard_code": "GB 55019-2021",
+      "version": "2021",
+      "standard_title": "建筑与市政工程无障碍通用规范",
+      "doc_type": "mandatory_national_general_code",
+      "effective_date": "2022-04-01",
+      "effective_date_note": "住建部信息公开拆分版 PDF（缺封面与公告页，文本层仅 37 字符浏览专用水印，正文为图像层）；实施日期 2022-04-01 沿用既有公告登记并待补封面页复核；全文强制，覆写 GB 50763-2012 原强条",
+      "file": {
+        "relative_path": "GB 55019-2021.pdf",
+        "size_bytes": 2930814,
+        "sha256": "ee78b16e1dec13b83f2361fb4a1bd6a07eb6320b6f82d9082fdbcb9f8c7416bb",
+        "pdf_pages": 20,
+        "toc_bookmark_count": 0,
+        "text_layer_type": "watermark_only_image_body"
+      },
+      "page_offset": {
+        "formula": "printed_page = pdf_page - 3",
+        "offset_int": -3,
+        "verified_from_image": true,
+        "details": "PDF p.1-2=前言(4-5), p.3=目次(6), p.4=1 总则(印刷页1), p.6=2.3-2.5(3), p.12=3.1(9), p.14=3.2(11), p.20=5(17)"
+      },
+      "duplicate_status": "unique",
+      "canonical_source_id": "gb55019_2021",
+      "indexed_in_legacy_skill": null,
+      "pilot_relevance": "core_mandatory_accessibility_general_code"
+    }
+  ],
+  "missing_sources": [
+    {
+      "source_id": "gb55031_2022",
+      "status": "missing_local_source",
+      "standard_code": "GB 55031-2022",
+      "version": "2022",
+      "standard_title": "民用建筑通用规范",
+      "doc_type": "mandatory_national_general_code",
+      "effective_date": "2023-03-01",
+      "conflict_policy": "pending_source_verification",
+      "impact_note": "已废止 GB 50352-2019 原强制性条文；本地缺官方原件，凡涉及 GB 50352-2019 与本规范冲突或覆写判定一律标记 pending_source_verification，严禁编造条款编号或原文。特别纠偏：本地 20J813 为 GB 50352-2019 配套图示（2021-05-01 实行），不是 GB 55031-2022，严禁拿 20J813 顶包替代。"
+    }
+  ]
+}

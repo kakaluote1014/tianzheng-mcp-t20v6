@@ -1,0 +1,12 @@
+{
+  "backend": "native_bridge",
+  "bridge_host": "127.0.0.1",
+  "bridge_port": 8210,
+  "progid": "AutoCAD.Application.23.1",
+  "acad_executable": "C:/Program Files/Autodesk/AutoCAD 2020/acad.exe",
+  "tianzheng_root": "C:/Tangent/TArchT20V6",
+  "tianzheng_sys": "C:/Tangent/TArchT20V6/SYS",
+  "template_dwt": "C:/Tangent/TArchT20V6/sys23x64/ACAD.DWT",
+  "workspace_root": "C:/path/to/tianzheng-mcp-t20v6",
+  "outputs_dir": "C:/path/to/tianzheng-mcp-t20v6/outputs"
+}

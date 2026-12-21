@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "rule_id": "DEPTH-DETAIL-001",
+  "canonical_clause_id": "09J801@2009#4.3.7",
+  "description": "09J801 墙身剖面与楼梯/电梯及机房详图必画必标深度测试集",
+  "cases": [
+    {
+      "case_id": "DEPTH-DETAIL-001-P01",
+      "category": "positive",
+      "name": "1:20 墙身详图完整表达基础/勒脚/门窗立樘/楼板/阳台/女儿墙屋面及节能构造材料厚度（通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "detail_type": "wall_section",
+        "scale": "1:20",
+        "has_construction_layers_and_thickness": true,
+        "has_energy_saving_details_and_materials": true,
+        "has_key_envelope_nodes": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "WALL_SECTION_DETAIL_COMPLETE",
+      "rationale": "满足 09J801 §4.3.7(1) 与 §4.4.2 墙身详图全部深度要求，PASS。"
+    },
+    {
+      "case_id": "DEPTH-DETAIL-001-P02",
+      "category": "positive",
+      "name": "消防电梯及机房详图齐全：井道机房平面与留洞、厅门立面、剖面吊钩荷载、导轨埋件、坑底集水坑与厂家确认注（通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "detail_type": "elevator_and_machine_room_detail",
+        "is_fire_elevator": true,
+        "has_shaft_and_machineroom_plan_openings": true,
+        "has_hall_door_elevation_and_opening": true,
+        "has_pit_and_floor_height_section": true,
+        "has_hoist_hook_load_and_rail_embeds": true,
+        "has_fire_pit_drainage_and_sump": true,
+        "has_final_vendor_confirmation_note": true
+      },
+      "expected_verdict": "PASS",
+      "expected_reason_code": "FIRE_ELEVATOR_DETAIL_COMPLETE",
+      "rationale": "满足 §4.4.4 全部消防电梯及机房详图必标深度，PASS。"
+    },
+    {
+      "case_id": "DEPTH-DETAIL-001-N01",
+      "category": "negative",
+      "name": "1:50 楼梯详图仅标结构毛面尺寸且漏标各梯段步数与栏杆踏步装修索引（不通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "detail_type": "stair_detail",
+        "scale": "1:50",
+        "uses_finished_surface_dimensions": false,
+        "has_axis_and_wall_thickness": true,
+        "has_flights_landings_steps_elevations": false,
+        "has_up_down_and_finish_indices": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "STAIR_DETAIL_MISSING_FINISHED_DIMS_OR_STEPS",
+      "rationale": "违反 §4.4.3 楼梯详图所注均为建筑完成面尺寸且须标步数及做法索引，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-DETAIL-001-N02",
+      "category": "negative",
+      "name": "消防电梯详图漏绘坑底排水/集水坑且未标注机房顶板预埋吊钩荷载及厂家确认注（不通过）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "detail_type": "elevator_and_machine_room_detail",
+        "is_fire_elevator": true,
+        "has_shaft_and_machineroom_plan_openings": true,
+        "has_hall_door_elevation_and_opening": true,
+        "has_pit_and_floor_height_section": true,
+        "has_hoist_hook_load_and_rail_embeds": false,
+        "has_fire_pit_drainage_and_sump": false,
+        "has_final_vendor_confirmation_note": false
+      },
+      "expected_verdict": "FAIL",
+      "expected_reason_code": "ELEVATOR_DETAIL_MISSING_HOOK_SUMP_OR_NOTE",
+      "rationale": "违反 §4.4.4 机房顶板吊钩荷载、消防电梯底坑集水坑与厂家资料施工依据声明，判 FAIL。"
+    },
+    {
+      "case_id": "DEPTH-DETAIL-001-E01",
+      "category": "out_of_scope",
+      "name": "方案设计阶段未绘制 1:20 墙身节点与电梯机房留洞详图（不适用）",
+      "input": {
+        "design_stage": "schematic_design",
+        "detail_type": "wall_section"
+      },
+      "expected_verdict": "N/A",
+      "expected_reason_code": "OUT_OF_SCOPE_NON_CD_STAGE",
+      "rationale": "09J801 详图深度仅适用于施工图设计阶段，方案阶段判 N/A。"
+    },
+    {
+      "case_id": "DEPTH-DETAIL-001-R01",
+      "category": "missing_evidence",
+      "name": "普通客梯详图未提供是否标注机房顶板预埋吊钩荷载与厂家最终资料确认注的信息（缺证）",
+      "input": {
+        "design_stage": "construction_drawing",
+        "detail_type": "elevator_and_machine_room_detail",
+        "is_fire_elevator": false,
+        "has_shaft_and_machineroom_plan_openings": true,
+        "has_hall_door_elevation_and_opening": true,
+        "has_pit_and_floor_height_section": true,
+        "has_hoist_hook_load_and_rail_embeds": null,
+        "has_final_vendor_confirmation_note": null
+      },
+      "expected_verdict": "REVIEW",
+      "expected_reason_code": "MISSING_ELEVATOR_DETAIL_EVIDENCE",
+      "rationale": "缺少吊钩荷载与厂家确认注核验结果，返回 REVIEW。"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "status": "approved",
+  "canonical_id": "GB 55038-2025@2025#4.2.2",
+  "source_id": "gb55038_2025",
+  "standard_code": "GB 55038-2025",
+  "version": "2025",
+  "standard_title": "住宅项目规范",
+  "effective_date": "2025-05-01",
+  "mandatory": true,
+  "is_bold_in_original": false,
+  "bold_note": "GB 55038-2025 为全文强制性国家标准，正文采用常规宋体，不以黑体另标强条。",
+  "chapter": "4",
+  "chapter_title": "建筑空间",
+  "section": "4.2",
+  "section_title": "公共空间",
+  "clause": "4.2.2",
+  "source_file": {
+    "relative_path": "住宅项目规范.pdf",
+    "sha256": "91ef6593dda54013affebb186735ac5df58faf0913748d70e6f377d5259c01b1",
+    "size_bytes": 3724937,
+    "total_pdf_pages": 26,
+    "text_layer_type": "watermark_only_image_body"
+  },
+  "page_anchor": {
+    "pdf_pages": [14, 15],
+    "printed_pages": [11, 12],
+    "page_offset_formula": "printed_page = pdf_page - 3",
+    "cross_page_break": {
+      "occurs_in_subclause": "3",
+      "pdf_p14_printed_p11_end_fragment": "3 楼梯扶手高度不应小于0.90m；当楼梯水平段栏杆长度",
+      "pdf_p15_printed_p12_start_fragment": "大于0.50m时，其水平段扶手高度不应小于1.20m；楼梯栏杆竖向杆件间净距不应大于0.11m。",
+      "joined_verbatim": "楼梯扶手高度不应小于0.90m；当楼梯水平段栏杆长度大于0.50m时，其水平段扶手高度不应小于1.20m；楼梯栏杆竖向杆件间净距不应大于0.11m。"
+    }
+  },
+  "lead_in": "公共楼梯的设置应符合下列规定：",
+  "subclauses": [
+    {
+      "subclause": "1",
+      "canonical_id": "GB 55038-2025@2025#4.2.2(1)",
+      "pdf_pages": [14],
+      "printed_pages": [11],
+      "text": "当最高入户层楼面距室外设计地面的高度不超过15m时，公共楼梯一边设有栏杆的，其梯段净宽不应小于1.00m；公共楼梯两侧均为墙体的，其梯段净宽不应小于1.10m。当最高入户层楼面距室外设计地面的高度超过15m时，公共楼梯的梯段净宽不应小于1.10m。",
+      "rule_ids": ["RES-STAIR-001"]
+    },
+    {
+      "subclause": "2",
+      "canonical_id": "GB 55038-2025@2025#4.2.2(2)",
+      "pdf_pages": [14],
+      "printed_pages": [11],
+      "text": "公共楼梯踏步宽度不应小于0.26m，踏步高度不应大于0.175m，且同一个楼梯梯段踏步的宽度、高度均应一致；每个梯段的首步和末步踏步均应设明显标志。",
+      "rule_ids": ["RES-STAIR-002"]
+    },
+    {
+      "subclause": "3",
+      "canonical_id": "GB 55038-2025@2025#4.2.2(3)",
+      "pdf_pages": [14, 15],
+      "printed_pages": [11, 12],
+      "text": "楼梯扶手高度不应小于0.90m；当楼梯水平段栏杆长度大于0.50m时，其水平段扶手高度不应小于1.20m；楼梯栏杆竖向杆件间净距不应大于0.11m。",
+      "rule_ids": ["RES-STAIR-002"]
+    },
+    {
+      "subclause": "4",
+      "canonical_id": "GB 55038-2025@2025#4.2.2(4)",
+      "pdf_pages": [15],
+      "printed_pages": [12],
+      "text": "楼梯井净宽大于0.11m时，必须采取防止人员坠落和儿童攀登的措施。",
+      "rule_ids": ["RES-STAIR-002"]
+    }
+  ],
+  "full_text_verbatim": "公共楼梯的设置应符合下列规定：\n1 当最高入户层楼面距室外设计地面的高度不超过15m时，公共楼梯一边设有栏杆的，其梯段净宽不应小于1.00m；公共楼梯两侧均为墙体的，其梯段净宽不应小于1.10m。当最高入户层楼面距室外设计地面的高度超过15m时，公共楼梯的梯段净宽不应小于1.10m。\n2 公共楼梯踏步宽度不应小于0.26m，踏步高度不应大于0.175m，且同一个楼梯梯段踏步的宽度、高度均应一致；每个梯段的首步和末步踏步均应设明显标志。\n3 楼梯扶手高度不应小于0.90m；当楼梯水平段栏杆长度大于0.50m时，其水平段扶手高度不应小于1.20m；楼梯栏杆竖向杆件间净距不应大于0.11m。\n4 楼梯井净宽大于0.11m时，必须采取防止人员坠落和儿童攀登的措施。",
+  "verification": {
+    "verified_from_image": true,
+    "verified_date": "2026-12-14",
+    "verified_method": "PyMuPDF 300 DPI renders of PDF p.14 and p.15 + multimodal visual verification",
+    "legacy_index_comparison": {
+      "legacy_file": "data/gb55038_residential_index.json",
+      "semantic_or_numeric_diff_count": 0,
+      "formatting_diffs": [
+        "旧索引在全部 12 处数值+单位两侧加入了半角空格（如 '不超过 15m 时'），原图按国标常规窄距排版，零语义/数值差异"
+      ]
+    },
+    "cross_standard_conflict_status": "pending_source_verification",
+    "cross_standard_missing_sources": ["GB 55031-2022", "GB 55037-2022"]
+  }
+}
